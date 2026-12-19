@@ -345,6 +345,13 @@ const pages = {
         attempt((on) => set("voice", on)),
       ),
       section("language", tr("Language"), languageName(prefs.language)),
+      prefs.platform === "win32" &&
+        toggles(
+          tr("Speak replies"),
+          tr("Read answers aloud with a voice on this PC"),
+          prefs.speakReplies,
+          attempt((on) => set("speakReplies", on)),
+        ),
       prefs.voice &&
         toggles(
           tr("Start listening when Playground Skyfall opens"),
@@ -749,6 +756,7 @@ function go(next) {
 }
 function openSettings(next = "main") {
   if (prefs?.wayland) return;
+  quietReply();
   closeSheet();
   positions.clear();
   page = "";
@@ -774,6 +782,8 @@ function settingsBack() {
 // is being typed and the focused control.
 function applyPrefs(next) {
   prefs = next;
+  if (!prefs.speakReplies) quietReply();
+  else globalThis.speechSynthesis?.getVoices();
   input.lang = prefs.language === "auto" ? "" : prefs.language;
   refresh();
   if (

@@ -462,6 +462,10 @@ const korean = {
   "Your current AI stays connected until the new one works.":
     "새 AI가 작동할 때까지 현재 AI가 유지됩니다.",
   "Say it instead of typing": "입력하는 대신 말하세요",
+  "Speak replies": "답변 읽어 주기",
+  "Speaking…": "읽는 중…",
+  "Read answers aloud with a voice on this PC":
+    "이 PC에 설치된 음성으로 답변을 읽습니다",
   "You can still type": "계속 입력할 수 있습니다",
   "Start listening when Playground Skyfall opens":
     "Playground Skyfall를 열 때 듣기 시작",
@@ -1209,6 +1213,9 @@ const simplifiedChinese = {
   "Your current AI stays connected until the new one works.":
     "新 AI 可用之前，当前的 AI 会保持连接。",
   "Say it instead of typing": "用说话代替打字",
+  "Speak replies": "朗读回复",
+  "Speaking…": "正在朗读…",
+  "Read answers aloud with a voice on this PC": "使用此电脑上的语音朗读回答",
   "You can still type": "你仍可以打字",
   "Start listening when Playground Skyfall opens":
     "打开 Playground Skyfall 时开始聆听",
@@ -2005,6 +2012,9 @@ const traditionalChinese = {
   "Your current AI stays connected until the new one works.":
     "新 AI 可用之前，目前的 AI 會保持連接。",
   "Say it instead of typing": "用說話代替打字",
+  "Speak replies": "朗讀回覆",
+  "Speaking…": "正在朗讀…",
+  "Read answers aloud with a voice on this PC": "使用此電腦上的語音朗讀回答",
   "You can still type": "你仍可以打字",
   "Start listening when Playground Skyfall opens":
     "開啟 Playground Skyfall 時開始聆聽",

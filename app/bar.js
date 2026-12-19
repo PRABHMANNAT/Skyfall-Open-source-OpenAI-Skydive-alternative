@@ -77,26 +77,79 @@ setRoom();
 function announce(text) {
   if ($("live").textContent !== text) $("live").textContent = text;
 }
+// Speak only final results. Never let the browser choose a network voice.
+let speaking,
+  speechTimer,
+  resumeMicAt = 0;
+function quietReply(cancel = true) {
+  if (!speaking) return;
+  clearTimeout(speechTimer);
+  speaking = null;
+  resumeMicAt = performance.now() + 350;
+  if (cancel) speechSynthesis.cancel();
+  refresh();
+}
+function speakReply({ kind, text, notice }) {
+  quietReply();
+  const synth = globalThis.speechSynthesis;
+  if (
+    !prefs?.speakReplies ||
+    !synth ||
+    !["reply", "done", "missed", "paused", "notice"].includes(kind)
+  )
+    return;
+  const message = (kind === "notice" ? notice?.title : text)
+    ?.slice(0, 900)
+    .replace(/https?:\/\/\S+|[`*#<>]/g, "")
+    .trim();
+  if (!message) return;
+  const language = prefs.language === "auto" ? prefs.locale : prefs.language;
+  const base = language?.split("-")[0]?.toLowerCase();
+  const voices = synth
+    .getVoices()
+    .filter(
+      (v) => v.localService && v.lang.split(/[-_]/)[0].toLowerCase() === base,
+    );
+  const selected = voices.find((v) => v.lang === language) || voices[0];
+  if (!selected) return;
+  const line = new SpeechSynthesisUtterance(message);
+  line.voice = selected;
+  line.lang = selected.lang;
+  line.volume = 0.75;
+  line.onend = line.onerror = () => {
+    if (speaking === line) quietReply(false);
+  };
+  speaking = line;
+  speechTimer = setTimeout(quietReply, 90000);
+  try {
+    synth.speak(line);
+  } catch {
+    quietReply();
+  }
+}
 function refresh() {
   const typed = !!input.value.trim();
   const idle = mode === "idle";
-  const running = voice || busy || ["listening", "working"].includes(mode);
+  const listening = mode === "listening" && !speaking;
+  const running =
+    voice || busy || !!speaking || ["listening", "working"].includes(mode);
   const recording = mode === "recording";
   panel.classList.toggle(
     "wide",
     idle && (over || typed || !$("settings").hidden),
   );
-  panel.classList.toggle("listening", mode === "listening");
-  panel.classList.toggle("heard", mode === "listening" && !!said);
+  panel.classList.toggle("listening", listening);
+  panel.classList.toggle("heard", listening && !!said);
   input.hidden = !idle;
   input.placeholder =
     !$("sheet").hidden && $("sheet").dataset.kind === "reply"
       ? tr("Ask a follow-up…")
       : hint || tr("Ask Playground Skyfall…");
-  $("words").hidden = idle || (mode === "listening" && !said);
-  $("words").textContent = said;
+  $("words").hidden = idle || (listening && !said);
+  $("words").textContent =
+    mode === "listening" && speaking ? tr("Speaking…") : said;
   $("rec").hidden = !recording;
-  $("wave").hidden = mode !== "listening";
+  $("wave").hidden = !listening;
   $("gear").hidden = !idle || !!prefs?.wayland;
   const open = !$("settings").hidden;
   $("gear").replaceChildren(draw(open ? "close" : "gear"));
@@ -117,7 +170,7 @@ function refresh() {
   $("go").replaceChildren(draw(typed ? "send" : "mic"));
   $("go").title = tr(typed ? "Send" : "Start listening");
   $("go").setAttribute("aria-label", $("go").title);
-  if (mode === "listening") wave.start();
+  if (listening) wave.start();
   else wave.stop();
   fit();
 }
@@ -128,7 +181,13 @@ function show(next, text = "") {
   said = text;
   hint = "";
   if (!["idle", "listening"].includes(next)) closeSheet();
-  announce(next === "listening" ? tr("Listening") : text);
+  announce(
+    next === "listening"
+      ? speaking
+        ? tr("Speaking…")
+        : tr("Listening")
+      : text,
+  );
   refresh();
 }
 function closeSheet() {
@@ -252,8 +311,10 @@ function fail(e) {
     right: { label: tr("OK"), act: "dismiss" },
   });
 }
-function finish({ kind, text, notice: problem }) {
+function finish(result) {
+  const { kind, text, notice: problem } = result;
   clearTimeout(startErrorTimer);
+  speakReply(result);
   if (kind === "notice") return notice(problem);
   if (kind === "paused") return show("paused", text);
   if (kind === "missed" || kind === "note") {
@@ -285,6 +346,7 @@ panel.onmouseleave = () => {
   refresh();
 };
 input.oninput = () => {
+  quietReply();
   refresh();
   if (!prefs?.wayland && input.value.length === 1) sky.send("warm");
 };
@@ -310,6 +372,7 @@ function releaseDisplay() {
   opening = null;
 }
 function reset() {
+  quietReply();
   release();
   clearTimeout(audioTimer);
   context?.close();
@@ -325,7 +388,7 @@ async function startVoice(automatic) {
   const session = await sky.invoke("voice", automatic);
   if (v !== version || !session) return;
   voice = true;
-  show("listening");
+  show("working", tr("Starting voice…"));
   const mic = await navigator.mediaDevices.getUserMedia({
     audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true },
   });
@@ -365,8 +428,13 @@ async function startVoice(automatic) {
     lastBlock = performance.now();
     if (!audioReady) {
       audioReady = true;
-      refresh();
+      if (mode === "working" && said === tr("Starting voice…"))
+        show("listening");
+      else refresh();
     }
+    // The input device must keep delivering blocks for the watchdog. Discard
+    // speaker output and the brief echo tail before it can reach recognition.
+    if (speaking || performance.now() < resumeMicAt) return;
     wave.set(loudness(data));
     sky.send("audio", data);
   };
@@ -379,6 +447,7 @@ async function startVoice(automatic) {
 }
 $("command").onsubmit = async (e) => {
   e.preventDefault();
+  quietReply();
   if (input.value.trim()) {
     clearTimeout(startErrorTimer);
     closeSheet();
@@ -396,6 +465,7 @@ let starting;
 // request may replace that error.
 let startErrorTimer;
 async function beginVoice(automatic = false) {
+  quietReply();
   if (starting === version) return;
   clearTimeout(startErrorTimer);
   if ($("sheet").dataset.kind === "offer") closeSheet();
@@ -444,11 +514,15 @@ function typeInstead(e) {
   refresh();
   input.focus();
 }
-$("stop").onclick = () => sky.send("stop");
+$("stop").onclick = () => {
+  quietReply();
+  sky.send("stop");
+};
 $("carry").onclick = () => sky.send("next", "carry");
 document.onkeydown = (e) => {
   if (e.isComposing) return;
   if (e.key !== "Escape") return typeInstead(e);
+  quietReply();
   if (!$("settings").hidden) settingsBack();
   else if (!$("sheet").hidden) {
     const { kind } = $("sheet").dataset;
@@ -578,11 +652,13 @@ sky.on("ui", async (name, data) => {
       if (!voice) beginVoice();
       break;
     case "review":
+      quietReply();
       // The question has its own window, right on top of the bar.
       if (data) show("waiting", tr("Waiting for you"));
       else if (mode === "waiting") show(voice ? "listening" : "working");
       break;
     case "status":
+      quietReply();
       clearTimeout(startErrorTimer);
       if (mode === "waiting" || mode === "recording") break;
       if (voice) waiting = false;
