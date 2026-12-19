@@ -23,6 +23,10 @@ Look for the white Playground logo on the dark rounded square in the Windows tas
 3. Try `open downloads`, then `show numbers` to label controls in the active window. Use `click 2` to select a numbered control and review the preview.
 4. Press **Esc** or **Stop** to interrupt an action. Choose **Quit Playground Skyfall** from the tray or menu bar to exit.
 
+On Windows, turn on **Settings → Voice → Speak replies** to hear answers and confirmations. Choose a language with a matching voice installed on your PC. Press the microphone and wait for the waveform before speaking. Let each reply finish before giving another command.
+
+For PhoneBox, set the Windows shortcut to run `Playground Skyfall.exe` with `--phonebox` in the arguments field. Turn on **Start listening when Playground Skyfall opens** under **Settings → Voice**. Tap the shortcut and wait for the waveform. Skyfall uses the laptop microphone, keeps listening between requests and stops when you press **Esc** or **Stop**. A new tap after Stop starts listening again.
+
 If your shortcut is taken, change it under **Settings → Shortcut**. For more control over actions, choose **Every click and keystroke** under **Settings → Ask before**.
 
 ## Build from source

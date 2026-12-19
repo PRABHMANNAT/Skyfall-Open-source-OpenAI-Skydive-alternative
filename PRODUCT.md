@@ -423,6 +423,10 @@ On a Mac and on Windows, voice works as soon as you install Playground Skyfall. 
 | **VOICE-8** | If the microphone delivers nothing for 5 seconds, for example because it was unplugged, listening ends. A quiet room is fine. |
 | **VOICE-9** | Voice is never the only way. Anything you can say, you can type. |
 | **VOICE-10** | While you pause in the middle of a request, the bar keeps listening and Stop stays in reach. Nothing goes to an AI until the pause is over. A live voice connection hears you the whole time, and decides by itself when you’re done. |
+| **VOICE-11** | On Windows, **Settings → Voice → Speak replies** reads final answers and short confirmations with an installed voice. It starts off. Stop interrupts playback. The microphone ignores playback and its echo. Replies remain visible if there’s no matching local voice. |
+| **VOICE-12** | The listening wave appears after the microphone delivers its first audio block. Local command detection adjusts to quiet rooms. Spoken approvals keep their original threshold. |
+| **VOICE-13** | With automatic listening enabled, a PhoneBox tap opens the bar without taking focus. It can start a new voice request after Stop or a pause. Tapping again during a task or review leaves it alone. |
+| **VOICE-14** | On Windows a Calculator launcher key already stuck for a second before speech does not count as typing during that command. New presses, typed requests and keyboard approval still use the normal checks. |
 
 ### Screens
 

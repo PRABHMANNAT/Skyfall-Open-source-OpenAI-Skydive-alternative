@@ -55,6 +55,10 @@ Enter a key when you connect your server, if it needs one, or set both `SKYFALL_
 
 ### Local connections
 
+With automatic listening on, a PhoneBox shortcut using `--phonebox` can start the laptop microphone even while the bar is visible. The same provider and screen sharing rules apply as when starting voice from the bar. The shortcut cannot answer an approval prompt. Use **Stop** or **Esc** to end the session.
+
+On Windows, **Speak replies** is an optional preference stored with your other settings. It uses an installed local voice for the first 900 characters of an answer, brief action confirmations and error titles. Anyone near the speakers may hear private information. Stop interrupts playback. Skyfall discards microphone blocks during playback and for 350 milliseconds afterward to reduce echo.
+
 The macOS and Windows apps include a Whisper server. It starts when you first use voice, listens only on IPv4 loopback at a random port and secret path, and exits with Playground Skyfall. It needs no network access and doesn't save your audio. The local vision server in those versions works the same way. It starts only if you choose **Keep it on this Mac** or **this PC**, and has no web page, no tools and no access to your files beyond the model.
 
 Use [trusted local servers](docs/local.md). Disable Ollama cloud features and Studio network sharing for offline use. Playground Skyfall restricts these requests to IPv4 loopback, rejects redirects and checks model metadata. The checks can catch a wrong server or model. They can’t authenticate another program running under your account. Keep other users and untrusted software away from the ports. The initial model and server downloads require internet access.
