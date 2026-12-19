@@ -2485,7 +2485,18 @@ else
         !argv.includes(LOGIN_FLAG) &&
         Boolean(data?.waylandOnly) === waylandOnly
       ) {
-        if (argv.includes("--phonebox")) openFromPhone();
+        if (argv.includes("--phonebox-toggle")) {
+          if (
+            bar.isVisible() ||
+            voice ||
+            busy ||
+            visibility.parked ||
+            reviewing()
+          ) {
+            stop();
+            app.quit();
+          } else openFromPhone();
+        } else if (argv.includes("--phonebox")) openFromPhone();
         else open();
       }
     });
@@ -2507,7 +2518,11 @@ else
         return setup.open(config.setupStep || "welcome");
       if (process.argv.includes("--settings") && !waylandOnly)
         return choose("settings");
-      if (process.argv.includes("--phonebox")) return openFromPhone();
+      if (
+        process.argv.includes("--phonebox") ||
+        process.argv.includes("--phonebox-toggle")
+      )
+        return openFromPhone();
       visibility.showOnReady(show, voice);
     });
     bar.on("closed", () => {
