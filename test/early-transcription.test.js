@@ -487,3 +487,20 @@ test("bounded local gain raises quiet voices without clipping or altering raw mi
     assert.equal(commandPcm(input), input);
   }
 });
+
+test("local command clips have a silent tail at their native sample rate", () => {
+  for (const rate of [16000, 24000]) {
+    const s = new Speech(
+      () => {},
+      () => {},
+      null,
+      rate,
+    );
+    s.useLocalTranscription(async () => "");
+    s.useCommandTiming();
+    s.parts = [Buffer.alloc(rate / 25, 50)];
+    const pcm = Buffer.from(s.clip().split(",")[1], "base64").subarray(44);
+    assert.equal(pcm.length, Math.round(rate * 0.18) * 2);
+    assert(pcm.subarray(rate / 25).every((v) => v === 0));
+  }
+});

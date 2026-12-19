@@ -77,7 +77,10 @@ class Speech {
   }
   clip() {
     const pcm = Buffer.concat(this.parts);
-    return wave(this.commandAudio ? commandPcm(pcm) : pcm, this.rate);
+    if (!this.commandAudio) return wave(pcm, this.rate);
+    // Preserve the last consonant on short words at the decoder boundary.
+    const padding = Buffer.alloc(Math.round(this.rate * 0.16) * 2);
+    return wave(Buffer.concat([commandPcm(pcm), padding]), this.rate);
   }
   discardTranscript() {
     this.pending?.controller.abort();
