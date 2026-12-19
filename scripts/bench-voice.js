@@ -121,3 +121,49 @@ function summary(results) {
   };
 }
 module.exports = { pcm, replay, mix, summary };
+
+async function main(directory, folder) {
+  const fs = require("node:fs"),
+    path = require("node:path");
+  const { WhisperServer } = require("../app/whisper");
+  const { transcribe, usePackagedWhisper } = require("../app/local-services");
+  if (!directory || !folder)
+    throw Error("Usage: npm run bench:voice -- <WAV folder> <Whisper folder>");
+  const files = fs
+    .readdirSync(directory, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && /\.wav$/i.test(entry.name));
+  if (!files.length) throw Error("No WAV samples found");
+  const server = new WhisperServer(path.resolve(folder));
+  if (!server.available()) throw Error("Incomplete Whisper folder");
+  usePackagedWhisper(server);
+  const results = [];
+  try {
+    await server.start();
+    for (const volume of [0.055, 0.5]) {
+      for (const [index, { name }] of files.entries()) {
+        const file = path.join(directory, name);
+        if (fs.statSync(file).size > 1048576)
+          throw Error("WAV files must fit in 1 MiB");
+        const sample = pcm(fs.readFileSync(file));
+        const { calls, text, ms } = await replay(
+          sample,
+          (url, signal) => transcribe(url, fetch, signal, "en"),
+          { volume },
+        );
+        const match =
+          text?.trim().toLowerCase() === name.slice(0, -4).trim().toLowerCase();
+        const row = { sample: index + 1, volume, calls, ms, match };
+        results.push(row);
+        console.log(JSON.stringify(row));
+      }
+    }
+    console.log(JSON.stringify(summary(results)));
+  } finally {
+    server.close();
+  }
+}
+if (require.main === module)
+  main(...process.argv.slice(2)).catch((error) => {
+    console.error(error.message);
+    process.exitCode = 1;
+  });

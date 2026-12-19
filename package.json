@@ -14,6 +14,7 @@
     "dist": "npm run servers && electron-builder",
     "servers": "node scripts/whisper.js && node scripts/llama.js",
     "whisper": "node scripts/whisper.js",
+    "bench:voice": "node scripts/bench-voice.js",
     "test:whisper": "node scripts/check-whisper.js",
     "test:llama": "node scripts/check-llama.js",
     "smoke": "node scripts/start.js scripts/smoke.js",
