@@ -27,3 +27,27 @@ test("invalid rates, stereo, empty and truncated samples fail before replay", ()
   ])
     assert.throws(() => pcm(input));
 });
+
+test("offline replay feeds timed frames, skips silence and never performs a command", async () => {
+  const { replay } = require("../scripts/bench-voice");
+  let clock = 0;
+  const timing = {
+    now: () => clock,
+    sleep: async (ms) => {
+      clock += ms;
+    },
+  };
+  assert.deepEqual(await replay(Buffer.alloc(16000), assert.fail, timing), {
+    calls: 0,
+    text: "",
+    ms: null,
+  });
+  const result = await replay(
+    Buffer.alloc(16000, 15),
+    async () => "Open Chrome",
+    timing,
+  );
+  assert.equal(result.calls, 1);
+  assert.equal(result.text, "Open Chrome");
+  assert(result.ms >= 260 && result.ms < 900);
+});

@@ -35,4 +35,60 @@ function pcm(wav) {
   if (!format || !data) throw Error("Missing WAV format or data");
   return data;
 }
-module.exports = { pcm };
+const { Speech } = require("../app/speech");
+const { local } = require("../app/commands");
+const { setTimeout: wait } = require("node:timers/promises");
+// Deliver the same 20 ms blocks as the microphone, without running any action.
+async function replay(
+  sample,
+  recognize,
+  { now = () => performance.now(), sleep = wait } = {},
+) {
+  let calls = 0,
+    submitted;
+  const speech = new Speech(
+    () => {},
+    (url, pending) => {
+      submitted = speech
+        .transcript(url, new AbortController().signal, pending)
+        .then(
+          (text) => ({ text }),
+          (error) => ({ error }),
+        );
+    },
+    null,
+    16000,
+  );
+  speech.useLocalTranscription(
+    async (...args) => {
+      calls++;
+      return recognize(...args);
+    },
+    () => {},
+    (text) => !!local(text),
+  );
+  speech.useCommandTiming();
+  const bytes = Buffer.concat([
+    Buffer.alloc(16000),
+    sample,
+    Buffer.alloc(36800),
+  ]);
+  const start = now();
+  try {
+    for (let i = 0; i + 640 <= bytes.length && !submitted; i += 640) {
+      speech.push(bytes.subarray(i, i + 640));
+      await sleep(Math.max(0, start + i / 32 + 20 - now()));
+    }
+    if (!submitted) return { calls, text: "", ms: null };
+    const { text, error } = await submitted;
+    if (error) throw error;
+    return {
+      calls,
+      text,
+      ms: Math.round(now() - start - 500 - sample.length / 32),
+    };
+  } finally {
+    speech.reset();
+  }
+}
+module.exports = { pcm, replay };
