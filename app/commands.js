@@ -175,8 +175,11 @@ function local(input, language, platform = process.platform) {
       text,
     );
   if (open) {
-    const name = appName(open[1]);
     const kind = open[2];
+    const full = open[1] + " app";
+    const name = appName(
+      kind === "app" && Object.hasOwn(aliases, full) ? full : open[1],
+    );
     if (
       (kind !== "app" && folders.includes(name)) ||
       (kind !== "folder" &&

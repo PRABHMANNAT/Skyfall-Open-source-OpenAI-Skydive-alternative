@@ -81,3 +81,9 @@ test("a clipped final s can only show or hide numbers, never pick a target", () 
   assert.equal(numberCommand("show number 2"), undefined);
   assert.equal(numberCommand("click number"), 0);
 });
+
+test("an app suffix can be part of an alias without changing folder rules", () => {
+  assert.deepEqual(win("open what s app"), open("whatsapp"));
+  assert.equal(win("open downloads app"), undefined);
+  assert.equal(win("launch Whats App folder"), undefined);
+});
