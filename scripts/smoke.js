@@ -1201,14 +1201,22 @@ app
     await run(
       'prefs.permissions.mic = "ready"; prefs.configured = true; prefs.autoListen = true',
     );
+    // An idle, hidden instance should wake rather than quit.
+    bar.hide();
+    secondLaunch(["--phonebox-toggle"], false);
+    await check('voice && audioReady && mode === "listening"');
+    assert(bar.isVisible());
+    await run('$("stop").click()');
+    await check("!voice && !stream");
+    const afterWake = voiceCalls;
     // A PhoneBox tap is an explicit request even if the bar is already up.
     bar.blur();
     secondLaunch(["--phonebox"], false);
     await check('voice && audioReady && mode === "listening"');
-    assert.equal(voiceCalls, callsSoFar + 1);
+    assert.equal(voiceCalls, afterWake + 1);
     secondLaunch(["--phonebox"], false);
     await wait(200);
-    assert.equal(voiceCalls, callsSoFar + 1);
+    assert.equal(voiceCalls, afterWake + 1);
     console.log(
       "PhoneBox restarts an idle bar without duplicating a microphone",
     );
@@ -1415,9 +1423,10 @@ app
       "erase",
     );
     assert.deepEqual(chosen, []);
-    app.quit();
+    bar.showInactive();
+    secondLaunch(["--phonebox-toggle"], false);
     await quitting;
-    console.log("Quit reaches app shutdown");
+    console.log("A second PhoneBox toggle reaches app shutdown");
     app.exit(process.exitCode || 0);
   })
   .catch((e) => {
