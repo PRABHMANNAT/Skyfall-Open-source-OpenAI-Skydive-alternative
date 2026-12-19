@@ -4,6 +4,15 @@ const { spoken } = require("./commands");
 function quickReply(input, { now = new Date() } = {}) {
   const text = spoken(input);
   if (
+    [
+      "voice commands",
+      "show voice commands",
+      "what can i say",
+      "skyfall help",
+    ].includes(text)
+  )
+    return "Try one command at a time.\n- Open Calculator\n- Open Downloads\n- Scroll down a little\n- New tab\n- Show numbers\n- What time is it?";
+  if (
     /^(?:what(?:'s| is) (?:today['’]s|the) date|what day is (?:it|today)|what is the date today|today['’]s date)$/.test(
       text,
     )

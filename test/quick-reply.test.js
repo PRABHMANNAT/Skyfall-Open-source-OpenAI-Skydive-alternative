@@ -22,3 +22,8 @@ test("calendar questions use today's local weekday and date", () => {
     assert.equal(quickReply(line, { now }), "Tuesday, February 3, 2026");
   assert.equal(quickReply("What day is my appointment?"), undefined);
 });
+
+test("the local command guide never executes examples", () => {
+  assert.match(quickReply("What can I say?"), /Open Calculator/);
+  assert.equal(quickReply("what can I say about this page"), undefined);
+});
