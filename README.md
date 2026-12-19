@@ -25,9 +25,34 @@ Look for the white Playground logo on the dark rounded square in the Windows tas
 
 On Windows, turn on **Settings → Voice → Speak replies** to hear answers and confirmations. Choose a language with a matching voice installed on your PC. Press the microphone and wait for the waveform before speaking. Let each reply finish before giving another command.
 
-For PhoneBox, set the Windows shortcut to run `Playground Skyfall.exe` with `--phonebox` in the arguments field. Turn on **Start listening when Playground Skyfall opens** under **Settings → Voice**. Tap the shortcut and wait for the waveform. Skyfall uses the laptop microphone, keeps listening between requests and stops when you press **Esc** or **Stop**. A new tap after Stop starts listening again.
-
 If your shortcut is taken, change it under **Settings → Shortcut**. For more control over actions, choose **Every click and keystroke** under **Settings → Ask before**.
+
+## One button on PhoneBox
+
+Use the same Playground button on your phone to start and quit the Windows app. The **laptop microphone** picks up your voice. The phone sends the shortcut.
+
+1. Finish desktop setup and allow microphone access. Under **Settings → Voice**, enable local transcription, **Start listening when Playground Skyfall opens** and **Speak replies**.
+2. In PhoneBox, point the Windows shortcut at `Playground Skyfall.exe` and set its arguments to `--phonebox-toggle`. Keep the dashboard button available on each page where you need it.
+3. Tap once, wait for the waveform, then say **“Open Calculator”**. Let the reply finish. Speak again without touching the microphone. Tap the same button to cancel pending work and quit.
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    [*] --> Closed
+    Closed --> Listening : Tap
+    Hidden --> Listening : Tap
+    Listening --> Working : Speak
+    Working --> Listening : Reply finishes
+    Listening --> Closed : Tap again
+    Working --> Closed : Tap to cancel
+    Listening --> Idle : Stop
+    Idle --> Closed : Tap while visible
+    Idle --> Hidden : Hide bar
+```
+
+**Prefer a start-only button?** Use `--phonebox`. Another tap can restart an idle bar and leaves an active task alone. Neither mode approves actions.
+
+For an existing `playground-skyfall` button pointing at `dist/win-unpacked/Playground Skyfall.exe`, run `node scripts/phonebox.js toggle` or `node scripts/phonebox.js listen` in this checkout while PhoneBox is running. The helper checks the registered path and settings version before saving.
 
 ## Build from source
 
