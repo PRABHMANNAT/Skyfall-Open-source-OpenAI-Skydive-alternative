@@ -14,6 +14,8 @@ The floating bar is 34 pixels tall at rest. The weekday and time follow your com
   <img src="docs/screenshots/bar.png" width="320" alt="The compact Playground Skyfall command bar">
 </p>
 
+[PhoneBox setup](#one-button-on-phonebox) · [Reduce ChatGPT usage](#use-fewer-chatgpt-requests) · [Troubleshoot voice](#if-skyfall-misses-a-command) · [Benchmark](#voice-performance-on-windows)
+
 ## Quick start
 
 Look for the white Playground logo on the dark rounded square in the Windows taskbar or system tray. On macOS, look in the Dock or menu bar.
@@ -23,7 +25,7 @@ Look for the white Playground logo on the dark rounded square in the Windows tas
 3. Try `open downloads`, then `show numbers` to label controls in the active window. Use `click 2` to select a numbered control and review the preview.
 4. Press **Esc** or **Stop** to interrupt an action. Choose **Quit Playground Skyfall** from the tray or menu bar to exit.
 
-On Windows, turn on **Settings → Voice → Speak replies** to hear answers and confirmations. Choose a language with a matching voice installed on your PC. Press the microphone and wait for the waveform before speaking. Let each reply finish before giving another command.
+On Windows, turn on **Settings → Voice → Speak replies** to hear answers and confirmations. Choose a language with a matching voice installed on your PC. If automatic listening is off, press the microphone. Wait for the waveform before speaking. Let each reply finish before giving another command.
 
 If your shortcut is taken, change it under **Settings → Shortcut**. For more control over actions, choose **Every click and keystroke** under **Settings → Ask before**.
 
@@ -86,6 +88,19 @@ flowchart TD
 | **Show usage** | Read this app's ChatGPT request and image counts since launch. |
 
 The two **Ask ChatGPT** examples assume the switch is on. With it off, start directly with **Quick question** or **Explain this window**. Earlier messages and images can remain in the same conversation. Counts exclude other apps and do not estimate your bill or remaining tokens. [More commands](docs/commands.md) · [Privacy details](SECURITY.md#chatgpt-voice-controls)
+
+## If Skyfall misses a command
+
+| What you notice | What to try |
+| --- | --- |
+| The bar opens without a waveform | Finish setup and allow the desktop app to use the microphone. Check **Settings → Voice** and wait for the waveform before speaking. Cold starts can take a few seconds. |
+| The waveform barely moves | In Windows **Settings → System → Sound → Input**, choose the laptop or headset microphone you intend to use and check its input meter. PhoneBox does not relay phone audio. |
+| A brief “Didn’t catch that” appears | Skyfall keeps listening quietly. Wait for playback to end, then say “Open Calculator” once. Check the speech language if words are consistently wrong. |
+| The words look right but nothing happens | Try the same words as text. If **Require “Ask ChatGPT”** is on, start non-local requests with “Ask ChatGPT”. Check the bar for a pending approval. |
+| “Paused. You took over.” appears | Release any held key or mouse button and check which window is active. Resume only if the intended target is still there. The pause protects against input reaching the wrong window. |
+| A reply appears without sound | Enable **Speak replies**, check the Windows output device and choose a language with an installed local voice. |
+
+For a simple check, say **“Show usage”**, then **“Open Calculator”**, then **“Show usage”** again. The counts should stay the same. Press **Esc** at any time to stop listening.
 
 ## Build from source
 
