@@ -561,7 +561,14 @@ function change(name, value) {
   if (name === "show") applyPresence();
   // These shape a session, so the next request starts a new one.
   if (
-    ["language", "preferences", "speed", "localVoice", "voice"].includes(name)
+    [
+      "language",
+      "preferences",
+      "speed",
+      "localVoice",
+      "voice",
+      "requireWakePhrase",
+    ].includes(name)
   )
     stop();
   refreshSettings();
@@ -616,6 +623,7 @@ function settings() {
     startedAtLogin,
     voice: config.voice !== false,
     speakReplies: config.speakReplies === true,
+    requireWakePhrase: config.requireWakePhrase === true,
     autoListen: listensOnOpen(config, {
       voiceHere: !!whisper,
       direct: hearsDirectly(),
@@ -1841,6 +1849,9 @@ function connect() {
     audioEnabled: !!config.routerAudio,
     localVoice: mode === "chatgpt" && !!config.localVoice,
     deferConnection: mode === "chatgpt",
+    requireWakePhrase: mode === "chatgpt" && config.requireWakePhrase === true,
+    onLocalOnly: () =>
+      finish(tr("Say “Ask ChatGPT” before your question."), "missed"),
     language: languageCode(config.language),
     preferences: [languageInstructions(config.language), config.preferences]
       .filter(Boolean)

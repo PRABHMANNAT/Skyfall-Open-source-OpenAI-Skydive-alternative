@@ -7,6 +7,7 @@ const flag = (value) => typeof value === "boolean";
 const options = {
   voice: flag,
   speakReplies: flag,
+  requireWakePhrase: flag,
   autoListen: flag,
   localVoice: flag,
   slow: flag,

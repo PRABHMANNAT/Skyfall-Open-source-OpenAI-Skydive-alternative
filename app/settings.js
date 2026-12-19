@@ -363,6 +363,15 @@ const pages = {
           prefs.autoListen,
           attempt((on) => set("autoListen", on)),
         ),
+      prefs.voice &&
+        prefs.provider === "chatgpt" &&
+        prefs.hears === "here" &&
+        toggles(
+          tr("Require “Ask ChatGPT”"),
+          tr("Keep other voice commands local"),
+          prefs.requireWakePhrase,
+          attempt((on) => set("requireWakePhrase", on)),
+        ),
       hearing(),
     ];
   },

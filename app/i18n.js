@@ -464,6 +464,11 @@ const korean = {
   "Say it instead of typing": "입력하는 대신 말하세요",
   "Speak replies": "답변 읽어 주기",
   "Speaking…": "읽는 중…",
+  "Require “Ask ChatGPT”": "“Ask ChatGPT”로 시작",
+  "Keep other voice commands local":
+    "다른 음성 명령은 이 기기에서만 처리합니다",
+  "Say “Ask ChatGPT” before your question.":
+    "질문 앞에 “Ask ChatGPT”라고 말하세요.",
   "Read answers aloud with a voice on this PC":
     "이 PC에 설치된 음성으로 답변을 읽습니다",
   "You can still type": "계속 입력할 수 있습니다",
@@ -1215,6 +1220,9 @@ const simplifiedChinese = {
   "Say it instead of typing": "用说话代替打字",
   "Speak replies": "朗读回复",
   "Speaking…": "正在朗读…",
+  "Require “Ask ChatGPT”": "需要先说“Ask ChatGPT”",
+  "Keep other voice commands local": "其他语音指令仅在本地处理",
+  "Say “Ask ChatGPT” before your question.": "请在问题前说“Ask ChatGPT”。",
   "Read answers aloud with a voice on this PC": "使用此电脑上的语音朗读回答",
   "You can still type": "你仍可以打字",
   "Start listening when Playground Skyfall opens":
@@ -2014,6 +2022,9 @@ const traditionalChinese = {
   "Say it instead of typing": "用說話代替打字",
   "Speak replies": "朗讀回覆",
   "Speaking…": "正在朗讀…",
+  "Require “Ask ChatGPT”": "需要先說「Ask ChatGPT」",
+  "Keep other voice commands local": "其他語音指令僅在本機處理",
+  "Say “Ask ChatGPT” before your question.": "請在問題前說「Ask ChatGPT」。",
   "Read answers aloud with a voice on this PC": "使用此電腦上的語音朗讀回答",
   "You can still type": "你仍可以打字",
   "Start listening when Playground Skyfall opens":
