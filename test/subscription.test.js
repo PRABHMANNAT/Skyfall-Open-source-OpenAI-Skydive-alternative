@@ -668,3 +668,18 @@ test("usage counts accepted turns and only images included in replies", async ()
   ]);
   bot.close();
 });
+
+test("closing from the phone stops account startup before it opens a thread", async () => {
+  const gate = Promise.withResolvers();
+  class Waiting extends Mock {
+    account() {
+      return gate.promise;
+    }
+  }
+  const { bot } = client(Waiting);
+  bot.close();
+  gate.resolve(true);
+  await bot.ready;
+  assert.deepEqual(bot.server.messages, []);
+  assert.equal(bot.threadId, undefined);
+});

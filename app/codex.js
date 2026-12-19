@@ -231,7 +231,9 @@ class Subscription {
 
     if (!(await this.server.account()))
       throw Error("Sign in with ChatGPT in Playground Skyfall Settings.");
+    if (this.closed) return;
     const { data } = await this.server.request("model/list");
+    if (this.closed) return;
     const models = require("./providers").codexModels(data);
     const model = this.model
       ? models.find((m) => m.id === this.model)
@@ -264,7 +266,7 @@ class Subscription {
         },
       ],
     });
-    this.threadId = thread.id;
+    if (!this.closed) this.threadId = thread.id;
   }
   async voiceReady() {
     if (this.localVoice) return ready("whisper", this.request);
