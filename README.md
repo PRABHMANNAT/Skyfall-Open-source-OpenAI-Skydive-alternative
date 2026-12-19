@@ -139,6 +139,28 @@ The original project's recordings show the desktop workflows behind Playground S
 
 [Shopping by voice](docs/demo/shopping.mp4) · [Desktop walkthrough](docs/demo/stargazing.mp4)
 
+## Voice performance on Windows
+
+A local test replayed six synthetic English phrases at two volume levels with fixed background noise. Each run used a warm Whisper server on the same laptop.
+
+| Measurement across 12 samples | Earlier speech path | Updated speech path |
+| --- | ---: | ---: |
+| Exact transcripts, ignoring case | 11 / 12 | 12 / 12 |
+| Local recognition calls | 26 | 12 |
+| Median time from sample end to transcript | 1,385 ms | 567 ms |
+
+These are recognition measurements. They exclude launch, desktop actions, network time and spoken playback. Your microphone, accent and room can change the results. Local recognition calls do not consume ChatGPT turns.
+
+### Test your own samples
+
+Put short English WAV files in a separate folder. Use mono 16 kHz, 16-bit PCM, at most 15 seconds and 1 MiB per file. Name each file with the expected phrase, such as `Open Calculator.wav`. On Windows, after building Whisper, run the following from the repository.
+
+```sh
+npm run bench:voice -- "C:/Voice samples" vendor/whisper/win-x64
+```
+
+The benchmark replays audio locally at 5.5% and 50% amplitude, without opening the microphone or executing commands. Each row reports a sample number, volume, decoder calls, elapsed milliseconds and a match flag. A missing detection counts as a miss and has no latency. [Timing and test method](docs/fast-voice.md)
+
 ## Development
 
 | Command | Purpose |

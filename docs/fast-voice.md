@@ -1,4 +1,18 @@
-# How I got a page to scroll in 266 ms
+# Voice recognition and desktop latency
+
+## Current bundled speech path
+
+Each frame covers 20 ms. The detector retains up to 40 frames while waiting for speech, so a quiet first word can survive until the louder part of the phrase. Six voiced frames within eight can start a command. The local decoder receives bounded gain and a short silent tail. Processing the clip does not change the microphone threshold for authorizing an action.
+
+Whisper can start work after 11 quiet frames. A complete shortcut can finish after 13 if its words are ready. Incomplete phrases get up to 45 quiet frames. Preview transcription waits for sustained speech so it does not compete with most short commands. Stop cancels pending work.
+
+### Repeating the Windows comparison
+
+The [README benchmark](../README.md#voice-performance-on-windows) used synthetic readings of “Label Hello”, “Open Calculator”, “Open Chrome”, “Press Enter”, “Scroll down” and “Show numbers”. The same source clips were replayed with 500 ms of leading silence and 1,150 ms of trailing silence. A seeded signal added about ±43 PCM units of noise to every frame. Each run warmed the bundled base model before measuring.
+
+The [replay script](../scripts/bench-voice.js) sends 20 ms blocks on a timer and treats each exact local match as a complete request for this test. It measures transcript availability relative to the end of the WAV, including any silence in the file. Trim long tails before comparing runs. The app waits longer when a request could still continue, including some key presses. The benchmark never injects input. The historical test below measures a different interval, through the first changed pixels.
+
+## Earlier scroll experiment · 266 ms
 
 When I say “scroll down”, my computer already knows which window has focus. Sending a picture of it to a model adds a round trip. I let Whisper start transcribing the command during the pause at the end of my sentence. By the time Playground Skyfall decides I’ve stopped speaking, the words are usually ready.
 
@@ -56,7 +70,7 @@ Setup builds whisper.cpp and downloads the multilingual `base` weights (148 MB).
 
 ![Two routes through Playground Skyfall. Local speech recognition starts during the pause and either runs a built-in action or asks a model. Gemini Live streams audio and samples the screen while acting.](voice-paths.svg)
 
-The [speech detector](../app/speech.js) works in 20 ms blocks. On the local speech path it needs 13 quiet blocks, 260 ms, to end a command. Six blocks in, it can start Whisper. That gives transcription **140 ms** to run while the detector waits for the rest of the pause.
+In this experiment, the [speech detector](../app/speech.js) works in 20 ms blocks. On the local speech path it needs 13 quiet blocks, 260 ms, to end a command. Six blocks in, it can start Whisper. That gives transcription **140 ms** to run while the detector waits for the rest of the pause.
 
 **What you’ve said so far decides how long it waits.** If the words are a whole command that runs on this computer, such as “scroll down”, “open Chrome” or “new tab”, it goes straight to the desktop controller after those 260 ms. Anything else could be half a sentence, so Playground Skyfall waits for **900 ms** of quiet before it takes the model route. Go on within that time and it stays one request. That includes “click”, typing and keys such as Return, because “click” is often followed by what to click. The bar keeps listening during the pause, with **Stop** in reach, and nothing goes to an AI until it’s over.
 
