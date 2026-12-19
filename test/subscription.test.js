@@ -631,3 +631,20 @@ test("explicit voice routing blocks ambient speech and accepts an intentional re
     bot.close();
   }
 });
+
+test("requiring a voice prefix never blocks built-ins, typed input or an explicit text-only question", async () => {
+  const { bot, events } = withWhisper((n) =>
+    n === 1 ? "Open Chrome" : "Ask ChatGPT quick question, explain Wi-Fi",
+  );
+  bot.requireWakePhrase = true;
+  bot.onLocalOnly = assert.fail;
+  await bot.ask(null, "data:audio/wav;base64,AA==");
+  assert.equal(events[0][0].text, "chrome");
+  await bot.ask(null, "data:audio/wav;base64,AA==");
+  assert(!events.includes("frame"));
+  assert.equal(bot.server.messages.at(-1).p.input.length, 1);
+  bot.interrupt();
+  await bot.ask("Read the window");
+  assert(events.includes("frame"));
+  bot.close();
+});
