@@ -606,3 +606,28 @@ test("quick questions omit screenshots and reject desktop tools", async () => {
   assert.deepEqual(events, []);
   bot.close();
 });
+
+test("explicit voice routing blocks ambient speech and accepts an intentional request", async () => {
+  for (const phrase of [
+    "hello everyone",
+    "ask ChatGPT",
+    "don't ask ChatGPT to click",
+    "Ask Chat GPT, find the settings button",
+  ]) {
+    const { bot, events } = withWhisper(() => phrase);
+    bot.requireWakePhrase = true;
+    bot.onLocalOnly = () => events.push("local");
+    await bot.ask(null, "data:audio/wav;base64,AA==");
+    if (phrase.startsWith("Ask ")) {
+      assert.deepEqual(events, ["frame"]);
+      assert.equal(
+        bot.server.messages.at(-1).p.input.at(-1).text,
+        "find the settings button",
+      );
+    } else {
+      assert.deepEqual(events, ["local"]);
+      assert(!bot.server.messages.some((m) => m.method === "turn/start"));
+    }
+    bot.close();
+  }
+});

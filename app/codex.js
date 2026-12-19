@@ -323,6 +323,16 @@ class Subscription {
       }
       if (this.closed || g !== this.generation) return;
       audio = null;
+      if (this.requireWakePhrase) {
+        const explicit = /^ask chat\s*g\s*p\s*t[,:.]?\s+([\s\S]+)$/i.exec(
+          text.trim(),
+        );
+        if (!explicit) {
+          this.onLocalOnly?.();
+          return;
+        }
+        text = explicit[1];
+      }
     }
     if (!this.threadId) this.status("Connecting to ChatGPT…");
     await this.connect();
