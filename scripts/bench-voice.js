@@ -42,7 +42,7 @@ const { setTimeout: wait } = require("node:timers/promises");
 async function replay(
   sample,
   recognize,
-  { now = () => performance.now(), sleep = wait } = {},
+  { volume, now = () => performance.now(), sleep = wait } = {},
 ) {
   let calls = 0,
     submitted;
@@ -73,6 +73,7 @@ async function replay(
     sample,
     Buffer.alloc(36800),
   ]);
+  if (volume !== undefined) mix(bytes, volume);
   const start = now();
   try {
     for (let i = 0; i + 640 <= bytes.length && !submitted; i += 640) {
@@ -91,4 +92,32 @@ async function replay(
     speech.reset();
   }
 }
-module.exports = { pcm, replay };
+// A fixed noise floor makes level sweeps reproducible across runs.
+function mix(bytes, volume) {
+  let seed = 177;
+  for (let i = 0; i < bytes.length; i += 2) {
+    seed = (seed * 16807) % 2147483647;
+    const value = Math.round(
+      bytes.readInt16LE(i) * volume + (seed / 2147483647 - 0.5) * 86,
+    );
+    bytes.writeInt16LE(Math.min(32767, Math.max(-32768, value)), i);
+  }
+}
+function summary(results) {
+  const times = results
+    .map((r) => r.ms)
+    .filter(Number.isFinite)
+    .sort((a, b) => a - b);
+  const middle = Math.floor(times.length / 2);
+  return {
+    samples: results.length,
+    exact: results.filter((r) => r.match).length,
+    decodes: results.reduce((n, r) => n + r.calls, 0),
+    medianMs: !times.length
+      ? null
+      : times.length % 2
+        ? times[middle]
+        : (times[middle - 1] + times[middle]) / 2,
+  };
+}
+module.exports = { pcm, replay, mix, summary };
