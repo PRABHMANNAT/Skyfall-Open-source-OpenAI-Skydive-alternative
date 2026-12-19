@@ -172,6 +172,7 @@ class Speech {
     this.parts = [];
     this.loud = 0;
     this.recentVoice = 0;
+    this.voicedBlocks = 0;
     this.quiet = 0;
     this.active = false;
     this.floor = 150;
@@ -193,9 +194,10 @@ class Speech {
       this.loud = loud ? this.loud + 1 : 0;
       // At low volumes a consonant can fall below the gate for a frame.
       // Require more total voiced blocks than a single bump produces.
+      this.voicedBlocks += Number(loud) - (this.recentVoice >>> 7);
       this.recentVoice = ((this.recentVoice << 1) | Number(loud)) & 255;
       const voiced = this.commandAudio
-        ? loud && this.recentVoice.toString(2).replaceAll("0", "").length >= 6
+        ? loud && this.voicedBlocks >= 6
         : this.loud >= 4;
       if (voiced) {
         const prefix = this.parts;

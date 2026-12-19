@@ -538,3 +538,14 @@ test("silence after a blank bundled transcript cannot cause duplicate inference"
   assert.equal(await result, "");
   assert.equal(calls, 1);
 });
+
+test("separated bursts and resets cannot accumulate into a command", () => {
+  const s = new Speech(assert.fail, assert.fail, null, 16000);
+  s.useLocalTranscription(async () => "");
+  s.useCommandTiming();
+  for (let n = 0; n < 10; n++) {
+    for (const v of [12, 12, 12, 12, 12, 0, 0, 0, 0])
+      s.push(Buffer.alloc(640, v));
+    if (n === 5) s.reset();
+  }
+});
