@@ -157,3 +157,30 @@ test("punctuation and music noise stay local while words in other scripts surviv
     );
   }
 });
+
+test("discard partial vocabulary echoes even when punctuation changes", async () => {
+  for (const text of [
+    "chrome calculator notepad",
+    "Settings. Desktop. Downloads.",
+    "Desktop, downloads, documents, space, enter, tab",
+  ]) {
+    assert.equal(
+      await transcribe(
+        wav,
+        async () => ok({ text }),
+        new AbortController().signal,
+        "en",
+      ),
+      "",
+    );
+  }
+  assert.equal(
+    await transcribe(
+      wav,
+      async () => ok({ text: "Open Calculator" }),
+      new AbortController().signal,
+      "en",
+    ),
+    "Open Calculator",
+  );
+});

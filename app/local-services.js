@@ -292,7 +292,20 @@ async function transcribe(wav, request, signal, language, tr) {
     .replace(/[.!?。]+$/u, "")
     .trim();
   if (!/[\p{L}\p{N}]/u.test(trimmed)) return "";
-  if (hint && hint.replace(/[.。]+$/u, "") === trimmed) return "";
+  if (hint) {
+    const words = (s) =>
+      s
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}]+/gu, " ")
+        .trim();
+    const candidate = words(trimmed);
+    if (
+      candidate === words(hint) ||
+      (candidate.split(" ").length >= 3 &&
+        (" " + words(hint) + " ").includes(" " + candidate + " "))
+    )
+      return "";
+  }
   return /^(?:\[.*\]|\(.*\)|♪.*|you|thank you|thanks for watching)$/i.test(
     trimmed,
   )
