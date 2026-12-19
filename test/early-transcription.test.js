@@ -431,3 +431,29 @@ test("a remote audio provider gets no speculative request", async () => {
   assert.equal(signals.length, 0);
   assert.deepEqual(actions, []);
 });
+
+test("short commands on the bundled server never queue a partial decode", async () => {
+  const clips = [];
+  const results = [];
+  const s = new Speech(
+    () => {},
+    (audio, pending) => results.push(pending.text),
+    null,
+    16000,
+  );
+  s.useLocalTranscription(
+    async (clip) => {
+      clips.push(clip);
+      return "Open Chrome";
+    },
+    assert.fail,
+    () => true,
+  );
+  s.useCommandTiming();
+  for (let i = 0; i < 48; i++) s.push(Buffer.alloc(640, 15));
+  assert.equal(clips.length, 0);
+  for (let i = 0; i < 13; i++) s.push(Buffer.alloc(640));
+  await tick();
+  assert.equal(clips.length, 1);
+  assert.deepEqual(results, ["Open Chrome"]);
+});

@@ -1825,7 +1825,7 @@ function connect() {
       settled = delay(55);
     }
   }
-  return (live = new Client(key, {
+  live = new Client(key, {
     prepare,
     tr: trace,
     provider: mode,
@@ -1905,7 +1905,9 @@ function connect() {
         : "";
     },
     arm,
-  }));
+  });
+  if (whisper) live.speech?.useCommandTiming?.();
+  return live;
 }
 ipcMain.handle("settings", settings);
 const links = {

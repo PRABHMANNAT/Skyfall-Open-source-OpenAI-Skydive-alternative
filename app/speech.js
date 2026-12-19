@@ -38,6 +38,7 @@ class Speech {
   constructor(start, submit, prepare, rate = 24000) {
     this.rate = rate;
     // The shortest pause that can end a request.
+    this.previewBlocks = 15;
     this.pauseBlocks = 18;
     this.prepare = prepare;
     this.start = start;
@@ -51,6 +52,11 @@ class Speech {
     this.recognize = recognize;
     this.onPartial = onPartial;
     this.complete = complete;
+  }
+  // The bundled server decodes one clip at a time. Previewing just the
+  // first syllable holds up the real command even after we cancel the fetch.
+  useCommandTiming() {
+    if (this.recognize) this.previewBlocks = 70;
   }
   discardTranscript() {
     this.pending?.controller.abort();
@@ -178,7 +184,7 @@ class Speech {
       if (!loud) this.discardPartial();
       if (talking && !this.partialRequest) {
         this.partialBlocks++;
-        if (this.partialBlocks >= 15) {
+        if (this.partialBlocks >= this.previewBlocks) {
           this.partialBlocks = 0;
           this.startPartial();
         }
