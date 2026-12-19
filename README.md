@@ -54,6 +54,39 @@ stateDiagram-v2
 
 For an existing `playground-skyfall` button pointing at `dist/win-unpacked/Playground Skyfall.exe`, run `node scripts/phonebox.js toggle` or `node scripts/phonebox.js listen` in this checkout while PhoneBox is running. The helper checks the registered path and settings version before saving.
 
+## Use fewer ChatGPT requests
+
+Choose **ChatGPT** with **Turn speech into text on this computer**. Skyfall checks local commands first. For more control, enable **Settings → Voice → Require “Ask ChatGPT”**. With that switch on, use the prefix for spoken questions that need ChatGPT. Typed input still works normally.
+
+```mermaid
+flowchart TD
+    A[Speak into the laptop mic] --> B[Local Whisper]
+    B --> C{Recognized words?}
+    C -->|No| D[Keep listening quietly]
+    C -->|Yes| E{Built-in command?}
+    E -->|Yes| F[Answer or act locally]
+    E -->|No| G{Prefix required and missing?}
+    G -->|Yes| D
+    G -->|No| H{Quick question?}
+    H -->|Yes| I[ChatGPT receives text only]
+    H -->|No| J[ChatGPT receives text and screen]
+    J --> K[Review actions when required]
+    I --> L[Show or speak reply]
+    F --> L
+    K --> L
+```
+
+| Try saying | What happens |
+| --- | --- |
+| **Open Calculator** · **Open Downloads** | Launch a known app or folder locally. |
+| **Scroll down a little** · **Switch to the third tab** | Navigate in the focused app. |
+| **What time is it?** · **What can I say?** | Read the clock or list examples locally. |
+| **Ask ChatGPT, quick question, why is the sky blue?** | Send text without a new screenshot. Desktop actions are blocked for that turn. |
+| **Ask ChatGPT, explain this window** | Send a screen image for visual help. |
+| **Show usage** | Read this app's ChatGPT request and image counts since launch. |
+
+The two **Ask ChatGPT** examples assume the switch is on. With it off, start directly with **Quick question** or **Explain this window**. Earlier messages and images can remain in the same conversation. Counts exclude other apps and do not estimate your bill or remaining tokens. [More commands](docs/commands.md) · [Privacy details](SECURITY.md#chatgpt-voice-controls)
+
 ## Build from source
 
 Install Git and Node.js 24 with npm. Linux users should also install the [desktop tools](docs/linux.md). Run these commands in a terminal.
