@@ -38,7 +38,7 @@ const {
   whisperLanguage,
 } = require("./languages");
 const { LocalCommands, folders, programs, validate } = require("./commands");
-const { quickReply } = require("./quick-reply");
+const { quickReply, stopListening } = require("./quick-reply");
 const { windowsApps, openWindowsApp } = require("./windows-apps");
 const Live = require("./realtime");
 const { Gemini } = require("./gemini");
@@ -1850,6 +1850,10 @@ function connect() {
     workflow: (text) => {
       request = text;
       acted = false;
+      if (stopListening(text)) {
+        stop();
+        return Promise.resolve("");
+      }
       const answer = quickReply(text);
       if (answer) {
         shortcuts.reset();
@@ -2211,6 +2215,7 @@ ipcMain.on("next", (event, act) => {
 });
 async function run(input) {
   acted = false;
+  if (stopListening(input)) return stop();
   const answer = quickReply(input);
   if (answer && !busy && !reviewing()) {
     shortcuts.reset();

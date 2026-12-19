@@ -1,6 +1,11 @@
 const { spoken } = require("./commands");
 // Only whole requests belong here. Leave references to a screen or a
 // different time zone intact for the user's chosen provider.
+function stopListening(input) {
+  return /^(?:stop listening|turn off the microphone|stop the microphone)$/.test(
+    spoken(input),
+  );
+}
 function quickReply(input, { now = new Date() } = {}) {
   const text = spoken(input);
   if (
@@ -11,7 +16,7 @@ function quickReply(input, { now = new Date() } = {}) {
       "skyfall help",
     ].includes(text)
   )
-    return "Try one command at a time.\n- Open Calculator\n- Open Downloads\n- Scroll down a little\n- New tab\n- Show numbers\n- What time is it?";
+    return "Try one command at a time.\n- Open Calculator\n- Open Downloads\n- Scroll down a little\n- New tab\n- Show numbers\n- What time is it?\n- Stop listening";
   if (
     /^(?:what(?:'s| is) (?:today['’]s|the) date|what day is (?:it|today)|what is the date today|today['’]s date)$/.test(
       text,
@@ -33,4 +38,4 @@ function quickReply(input, { now = new Date() } = {}) {
       minute: "2-digit",
     });
 }
-module.exports = { quickReply };
+module.exports = { quickReply, stopListening };

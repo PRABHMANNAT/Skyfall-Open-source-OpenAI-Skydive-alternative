@@ -27,3 +27,10 @@ test("the local command guide never executes examples", () => {
   assert.match(quickReply("What can I say?"), /Open Calculator/);
   assert.equal(quickReply("what can I say about this page"), undefined);
 });
+
+test("stop listening is a whole phrase, not an instruction inside dictation", () => {
+  const { stopListening } = require("../app/quick-reply");
+  assert(stopListening("Skyfall, stop listening."));
+  assert(!stopListening("type stop listening"));
+  assert(!stopListening("do not stop listening"));
+});
