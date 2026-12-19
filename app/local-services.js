@@ -291,6 +291,7 @@ async function transcribe(wav, request, signal, language, tr) {
     .trim()
     .replace(/[.!?。]+$/u, "")
     .trim();
+  if (!/[\p{L}\p{N}]/u.test(trimmed)) return "";
   if (hint && hint.replace(/[.。]+$/u, "") === trimmed) return "";
   return /^(?:\[.*\]|\(.*\)|♪.*|you|thank you|thanks for watching)$/i.test(
     trimmed,

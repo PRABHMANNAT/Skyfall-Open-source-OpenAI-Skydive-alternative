@@ -132,3 +132,28 @@ test("transcribe keeps the original error when the caller cancelled", async () =
     (error) => error === timedOut,
   );
 });
+
+test("punctuation and music noise stay local while words in other scripts survive", async () => {
+  for (const text of ["...", "—", "！！！", "♪♫♪", " , "]) {
+    assert.equal(
+      await transcribe(
+        wav,
+        async () => ok({ text }),
+        new AbortController().signal,
+        "en",
+      ),
+      "",
+    );
+  }
+  for (const text of ["فتح", "关闭", "3", "डाउन"]) {
+    assert.equal(
+      await transcribe(
+        wav,
+        async () => ok({ text }),
+        new AbortController().signal,
+        "auto",
+      ),
+      text,
+    );
+  }
+});
