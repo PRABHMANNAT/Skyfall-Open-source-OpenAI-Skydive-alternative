@@ -932,6 +932,31 @@ function open() {
   if (setup.active) return setup.returnToWindow();
   return setup.open(config.setupStep || "welcome");
 }
+// A remote tap must not activate the bar over the target window. A second
+// tap during an action or review cannot restart it or answer a question.
+function openFromPhone() {
+  if (
+    !bar ||
+    bar.isDestroyed() ||
+    busy ||
+    reviewing() ||
+    executing !== undefined ||
+    confirmUpdate
+  )
+    return;
+  if (
+    waylandOnly ||
+    !config.onboarded ||
+    setup?.active ||
+    config.voice === false ||
+    !config.autoListen
+  )
+    return open();
+  if (!bar.isFocused()) previous = driver.active?.();
+  if (!bar.isVisible()) bar.showInactive();
+  guard.access.warm?.();
+  ui("opened", "phonebox");
+}
 // What the menu says. Trouble comes first, with the way to fix it.
 function presenceState() {
   const state = {
@@ -2459,8 +2484,10 @@ else
       else if (
         !argv.includes(LOGIN_FLAG) &&
         Boolean(data?.waylandOnly) === waylandOnly
-      )
-        open();
+      ) {
+        if (argv.includes("--phonebox")) openFromPhone();
+        else open();
+      }
     });
     function displayChanged(_, display, metrics) {
       if (bar.isDestroyed()) return;
@@ -2480,6 +2507,7 @@ else
         return setup.open(config.setupStep || "welcome");
       if (process.argv.includes("--settings") && !waylandOnly)
         return choose("settings");
+      if (process.argv.includes("--phonebox")) return openFromPhone();
       visibility.showOnReady(show, voice);
     });
     bar.on("closed", () => {

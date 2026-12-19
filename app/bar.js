@@ -489,9 +489,25 @@ let opened = false,
   waiting = false;
 async function listenOnOpen() {
   if (!opened || !settled) return;
+  const phone = opened === "phonebox";
   opened = false;
   if (!prefs.onboarded || !prefs.configured || !prefs.autoListen) return;
   if (!["ready", "test"].includes(prefs.permissions.mic)) return;
+  if (phone) {
+    if (
+      busy ||
+      !$("settings").hidden ||
+      input.value ||
+      starting !== undefined ||
+      !["idle", "paused", "done", "listening"].includes(mode) ||
+      (mode === "listening" && said) ||
+      $("sheet").dataset.kind === "update"
+    )
+      return;
+    quietReply();
+    closeSheet();
+    show(voice ? "listening" : "idle");
+  }
   if (voice || busy || mode !== "idle" || input.value) return;
   if (!$("settings").hidden || !$("sheet").hidden) return;
   waiting = true;
@@ -640,8 +656,8 @@ sky.on("ui", async (name, data) => {
       break;
     case "opened":
       // Opening the bar again starts something new.
-      if (mode === "paused") show("idle");
-      opened = true;
+      if (mode === "paused" && data !== "phonebox") show("idle");
+      opened = data === "phonebox" ? "phonebox" : true;
       listenOnOpen();
       break;
     case "draft":
