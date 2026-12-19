@@ -568,3 +568,29 @@ test("a local-only session can finish without starting any ChatGPT process", asy
   assert.equal(opened, 0);
   assert.deepEqual(events[0], [{ action: "scroll", dy: 600 }]);
 });
+
+test("a deferred connection is shared and a cancelled request cannot capture a screen", async () => {
+  const gate = Promise.withResolvers();
+  let opened = 0;
+  class Deferred extends Mock {
+    account() {
+      opened++;
+      return gate.promise;
+    }
+  }
+  const { bot, events } = client(Deferred, {
+    localVoice: true,
+    deferConnection: true,
+  });
+  const first = bot.ask("cancel this");
+  bot.interrupt();
+  const second = bot.ask("real request");
+  gate.resolve(true);
+  await Promise.all([first, second]);
+  assert.equal(opened, 1);
+  assert.deepEqual(events, ["frame"]);
+  const turns = bot.server.messages.filter((m) => m.method === "turn/start");
+  assert.equal(turns.length, 1);
+  assert.equal(turns[0].p.input.at(-1).text, "real request");
+  bot.close();
+});
