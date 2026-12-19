@@ -92,6 +92,7 @@
       ]
     },
     "win": {
+      "icon": "assets/playground.ico",
       "extraResources": [
         {
           "from": "vendor/whisper/win-${arch}",
@@ -177,7 +178,8 @@
     "electron": "^45.7.0",
     "electron-builder": "^26.18.0",
     "marked": "18.4.1",
-    "prettier": "^3.10.3"
+    "prettier": "^3.10.3",
+    "resedit": "1.7.2"
   },
   "dependencies": {
     "@tesseract.js-data/eng": "1.0.0",

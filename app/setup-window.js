@@ -8,6 +8,7 @@ const {
 } = require("electron");
 const path = require("node:path");
 const { Speech } = require("./speech");
+const branding = require("./branding");
 const { everywhere } = require("./visibility");
 
 const mac = process.platform === "darwin";
@@ -87,6 +88,7 @@ class Setup {
   }
   create(file, options) {
     const win = new BrowserWindow({
+      icon: branding.icon,
       frame: false,
       transparent: true,
       resizable: false,
@@ -281,7 +283,7 @@ class Setup {
   drag(event) {
     if (event.sender !== this.helper?.webContents) return;
     const icon = nativeImage
-      .createFromPath(path.join(__dirname, "../assets/icon.png"))
+      .createFromPath(branding.icon)
       .resize({ width: 74, height: 74 });
     event.sender.startDrag({ file: this.bundle(), icon });
   }

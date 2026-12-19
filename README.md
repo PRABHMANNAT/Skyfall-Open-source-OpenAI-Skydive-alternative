@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/social.png" width="740" alt="Playground Skyfall, a voice and text assistant for your desktop">
+  <img src="assets/icon.png" width="104" height="104" alt="Playground Skyfall app icon">
 </p>
 
 # Playground Skyfall
@@ -15,6 +15,8 @@ The floating bar is 34 pixels tall at rest. The weekday and time follow your com
 </p>
 
 ## Quick start
+
+Look for the white Playground logo on the dark rounded square in the Windows taskbar or system tray. On macOS, look in the Dock or menu bar.
 
 1. [Run Playground Skyfall from source](#build-from-source). Choose **Decide later** in setup to try built-in commands without an account.
 2. Open the bar with **Ctrl+Space** or **Ask Playground Skyfall** in the tray or menu bar. Type `label Hello` and press Enter.
@@ -38,6 +40,10 @@ npm start
 The first start downloads Electron. To build the optional local speech and vision helpers on Windows or macOS, install CMake and a C++ toolchain, then run `npm run servers` and restart Playground Skyfall. The speech build downloads Whisper weights. Choose **Keep it on this PC** or **Keep it on this Mac** to download the separate vision model.
 
 To preview the project website locally, run `python -m http.server 8000 --bind 127.0.0.1 --directory docs` and open [localhost:8000](http://localhost:8000/). The desktop assistant runs through Electron.
+
+### App icon
+
+The [original Playground logo](assets/playground-logo-white.png) is the source for the [desktop icon](assets/icon.png), [Windows icon](assets/playground.ico), tray icon and website favicon. Run `npm run assets` after changing the logo, then restart the app. Windows builds embed the icon in the executable. If a pinned shortcut still shows the old icon, unpin it and pin the updated app.
 
 ## Choose a connection
 

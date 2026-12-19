@@ -9,6 +9,7 @@ const {
 } = require("electron");
 const path = require("node:path");
 const { everywhere } = require("./visibility");
+const branding = require("./branding");
 
 const mac = process.platform === "darwin";
 const win = process.platform === "win32";
@@ -139,9 +140,17 @@ class Presence {
       resizable: true,
       show: false,
       title: "Playground Skyfall",
-      icon: path.join(__dirname, "../assets/icon.png"),
+      icon: branding.icon,
       webPreferences: { sandbox: true, contextIsolation: true },
     }));
+    if (!app.isPackaged) {
+      anchor.setAppDetails({
+        appId: branding.developmentId,
+        appIconPath: branding.shellIcon(app, process.execPath),
+        relaunchCommand: `"${process.execPath}" "${app.getAppPath()}"`,
+        relaunchDisplayName: "Playground Skyfall",
+      });
+    }
     anchor.setOpacity(0);
     anchor.minimize();
     const back = () => {
@@ -174,7 +183,7 @@ class Presence {
       arguments: (app.isPackaged ? "" : `"${app.getAppPath()}" `) + "--" + id,
       title,
       description: title,
-      iconPath: process.execPath,
+      iconPath: branding.shellIcon(app, process.execPath),
       iconIndex: 0,
     });
     app.setUserTasks([
@@ -203,6 +212,7 @@ class Presence {
   }
   createMenu() {
     const menu = (this.menu = new BrowserWindow({
+      icon: branding.icon,
       width,
       height: 10,
       frame: false,

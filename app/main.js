@@ -82,6 +82,7 @@ const codex = require("./codex");
 const { OnDevice } = require("./on-device");
 const { Setup } = require("./setup-window");
 const { Presence } = require("./presence");
+const branding = require("./branding");
 const { normalizeBaseUrl } = require("./gateway-url");
 const { Updates } = require("./updates");
 const { permissions, requestMicrophone, OldAccess } = require("./permissions");
@@ -2270,6 +2271,7 @@ async function run(input) {
 }
 function windowFor(file, options) {
   const win = new BrowserWindow({
+    icon: branding.icon,
     frame: false,
     transparent: true,
     resizable: false,
@@ -2327,6 +2329,9 @@ if (relaunch) {
   app.quit();
 else
   app.whenReady().then(() => {
+    if (process.platform === "win32" && !app.isPackaged)
+      app.setAppUserModelId(branding.developmentId);
+    if (mac && !app.isPackaged) app.dock?.setIcon(branding.icon);
     startedAtLogin = login.launchedAtLogin();
     locale = language(app.getPreferredSystemLanguages()[0] || app.getLocale());
     configPath = path.join(app.getPath("userData"), "preferences.json");

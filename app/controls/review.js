@@ -7,6 +7,7 @@ const {
   nativeImage,
 } = require("electron");
 const { question } = require("./question");
+const branding = require("../branding");
 const { everywhere, onTop } = require("../visibility");
 
 // Compare the same patch of the proposed and current view. This catches a
@@ -148,6 +149,7 @@ function approve(
     const center = anchor?.center ?? x + workArea.width / 2;
     const top = anchor?.top ?? y + 7;
     const panel = new BrowserWindow({
+      icon: branding.icon,
       focusable: false,
       frame: false,
       transparent: true,

@@ -80,16 +80,22 @@ test("the menu opens next to its icon and stays on that screen", () => {
   );
   assert(above.y + size.height <= 852 - 10);
 });
-test("the hidden window behind the Windows taskbar button lets Playground Skyfall quit", () => {
+test("the Windows taskbar uses the Playground icon and lets the app quit", () => {
   const app = new EventEmitter();
+  app.getAppPath = () => path.resolve(__dirname, "..");
+  app.setUserTasks = (tasks) => (app.tasks = tasks);
   const windows = [];
   const electron = {
     app,
     ipcMain: new EventEmitter(),
     BrowserWindow: class extends EventEmitter {
-      constructor() {
+      constructor(options) {
         super();
+        this.options = options;
         windows.push(this);
+      }
+      setAppDetails(details) {
+        this.details = details;
       }
       setOpacity() {}
       minimize() {}
@@ -110,12 +116,32 @@ test("the hidden window behind the Windows taskbar button lets Playground Skyfal
     path.dirname(file),
   );
   const chosen = [];
-  new module.exports.Presence({
+  const presence = new module.exports.Presence({
     state: () => ({}),
     choose: (id) => chosen.push(id),
     open() {},
     tr,
-  }).taskbar(true);
+  });
+  presence.taskbar(true);
+  presence.tasks();
+  const icon = path.join(app.getAppPath(), "assets", "playground.ico");
+  assert.equal(windows[0].details?.appIconPath, icon);
+  assert.equal(windows[0].details.appId, "app.playground.skyfall.dev");
+  const { build } = require("../package.json");
+  assert.equal(path.resolve(app.getAppPath(), build.win.icon), icon);
+  const { IconFile } = require("resedit").Data;
+  const sizes = IconFile.from(readFileSync(icon)).icons.map(
+    ({ width }) => width || 256,
+  );
+  for (const size of [16, 32, 48, 256]) assert(sizes.includes(size));
+  assert.equal(
+    windows[0].options.icon,
+    path.join(app.getAppPath(), "assets", "icon.png"),
+  );
+  assert(app.tasks.every((task) => task.iconPath === icon));
+  app.isPackaged = true;
+  presence.tasks();
+  assert(app.tasks.every((task) => task.iconPath === "Playground Skyfall.exe"));
   const close = () => {
     let stayed = false;
     windows[0].emit("close", { preventDefault: () => (stayed = true) });

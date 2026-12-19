@@ -815,7 +815,7 @@ Settings open inside the bar, one page at a time. There’s no Save button, exce
 
 ## Menus, shortcut and login
 
-Playground Skyfall lives where you’d look for it: in the menu bar and the Dock on a Mac, or in the tray and the taskbar on Windows. The menu says what’s going on and has the few things people open it for. If something needs you, that comes first.
+Look for the white Playground logo in the menu bar and Dock on a Mac or in the tray and taskbar on Windows. The same mark identifies the app during setup. The menu shows what Playground Skyfall is doing and puts anything that needs your attention first.
 
 The shortcut is Ctrl + Space. If that isn’t free, Playground Skyfall tries Alt + Space and then Ctrl + Alt + Space. On GNOME with Wayland, Hyprland, niri and Sway, people set the shortcut [in their desktop](docs/linux.md).
 

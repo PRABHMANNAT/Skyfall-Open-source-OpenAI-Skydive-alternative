@@ -1,4 +1,4 @@
-// Draws the link preview, also the README header, from the website's opening view.
+// Draws the link preview from the website's opening view.
 const { app, BrowserWindow } = require("electron");
 const { writeFileSync } = require("node:fs");
 const { join } = require("node:path");
