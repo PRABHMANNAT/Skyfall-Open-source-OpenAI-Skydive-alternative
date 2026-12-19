@@ -64,6 +64,16 @@ function loadBar(options = {}) {
     getTracks: () => [],
   };
   const sandbox = {
+    speechSynthesis: options.synth,
+    SpeechSynthesisUtterance: class {
+      constructor(text) {
+        this.text = text;
+      }
+    },
+    applyPrefs: (data) => {
+      sandbox.saved = data;
+      vm.runInContext("prefs = saved", sandbox);
+    },
     document: {
       getElementById: get,
       querySelector: () => null,
@@ -126,7 +136,8 @@ function loadBar(options = {}) {
     openSettings() {},
   };
   const source = fs.readFileSync(path.join(__dirname, "../app/bar.js"), "utf8");
-  vm.runInNewContext(source, sandbox, { filename: "bar.js" });
+  vm.createContext(sandbox);
+  vm.runInContext(source, sandbox, { filename: "bar.js" });
   const text = (node) =>
     typeof node === "string"
       ? node
@@ -144,9 +155,64 @@ function loadBar(options = {}) {
   };
 }
 
-test("spoken words show in the bar and never land in the typed draft", async () => {
-  const { get, sent, ui, submit } = loadBar();
+test("only final replies use a local voice, with no mic echo or stale playback", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout", "Date"] });
+  const local = { localService: true, lang: "en-US" };
+  const played = [];
+  let cancelled = 0;
+  const { ui, get, sent, processors, submit } = loadBar({
+    synth: {
+      getVoices: () => [{ localService: false, lang: "en-US" }, local],
+      speak: (u) => played.push(u),
+      cancel: () => cancelled++,
+    },
+  });
+  await ui("end", { kind: "reply", text: "Off by default" });
+  await ui("prefs", { speakReplies: true, language: "en" });
   await submit();
+  const audio = () =>
+    processors[0].port.onmessage({ data: new ArrayBuffer(960) });
+  audio();
+  await ui("answering", "Partial");
+  assert.equal(played.length, 0);
+  await ui("end", { kind: "reply", text: "**Hello** there" });
+  assert.equal(played[0].voice, local);
+  assert.equal(played[0].text, "Hello there");
+  assert.equal(get("wave").hidden, true);
+  assert.equal(get("words").textContent, "Speaking…");
+  assert.equal(get("stop").hidden, false);
+  audio();
+  played[0].onend();
+  assert.equal(get("wave").hidden, false);
+  audio();
+  assert.equal(sent.length, 1);
+  t.mock.timers.tick(500);
+  audio();
+  assert.equal(sent.length, 2);
+  await ui("end", { kind: "done", text: "Done" });
+  assert.equal(played[1].text, "Done");
+  await ui("reset");
+  assert.equal(cancelled, 1);
+});
+
+test("a cloud-only voice never receives a reply", async () => {
+  const { ui } = loadBar({
+    synth: {
+      getVoices: () => [{ localService: false, lang: "en-US" }],
+      speak: assert.fail,
+    },
+  });
+  await ui("prefs", { speakReplies: true, language: "en" });
+  await ui("end", { kind: "reply", text: "Local only" });
+});
+
+test("spoken words show in the bar and never land in the typed draft", async () => {
+  const { get, sent, ui, submit, processors } = loadBar();
+  await submit();
+  assert.equal(get("wave").hidden, true);
+  assert.equal(get("words").textContent, "Starting voice…");
+  processors[0].port.onmessage({ data: new ArrayBuffer(960) });
+  assert.equal(sent.shift()[0], "audio");
   assert.equal(get("wave").hidden, false);
   assert.equal(get("stop").hidden, false);
   await ui("partial", "open calculator");
@@ -160,8 +226,10 @@ test("spoken words show in the bar and never land in the typed draft", async () 
 });
 
 test("a typed draft survives a voice session and submits as typed", async () => {
-  const { get, sent, ui, submit } = loadBar();
+  const { get, sent, ui, submit, processors } = loadBar();
   await submit();
+  processors[0].port.onmessage({ data: new ArrayBuffer(960) });
+  assert.equal(sent.shift()[0], "audio");
   get("prompt").value = "my draft";
   await ui("partial", "click save");
   assert.equal(get("words").textContent, "click save");
