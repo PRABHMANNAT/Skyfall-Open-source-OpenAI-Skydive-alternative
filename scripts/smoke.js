@@ -761,7 +761,10 @@ app
     // An invisible larger window could still intercept desktop clicks.
     await run('over = false; closeSheet(); show("idle")');
     await check(
-      "innerWidth === 240 && panel.offsetHeight === 34 && innerHeight >= 34",
+      "innerWidth === 320 && panel.offsetHeight === 34 && innerHeight >= 34",
+    );
+    await check(
+      '$("clock").querySelector("time").dateTime && $("clock").querySelector("bdi").textContent && $("clock").getBoundingClientRect().right <= innerWidth',
     );
     if (process.platform === "win32") {
       // Windows pads short windows. Verify the interactive region in pixels.
@@ -775,12 +778,12 @@ app
       const scale = await run("devicePixelRatio");
       assert.deepEqual(
         [box.readInt32LE(8), box.readInt32LE(12)],
-        [Math.round(240 * scale), Math.ceil(34 * scale)],
+        [Math.round(320 * scale), Math.ceil(34 * scale)],
       );
     } else {
       assert.deepEqual(
         [bar.getBounds().width, bar.getBounds().height],
-        [240, 34],
+        [320, 34],
       );
     }
     await run('finish({ kind: "reply", text: "مرحبا ".repeat(200) })');
@@ -838,13 +841,13 @@ app
     await until(() => !bar.isVisible(), "Esc to close the reply, then hide");
     secondLaunch([], false);
     await check(
-      '$("sheet").hidden && innerWidth === 240 && panel.offsetHeight === 34 && innerHeight >= 34',
+      '$("sheet").hidden && innerWidth === 320 && panel.offsetHeight === 34 && innerHeight >= 34',
     );
     await run('$("gear").click()');
     await check('innerWidth === 352 && page === "main"');
     await run('$("gear").click()');
     await check(
-      "innerWidth === 240 && panel.offsetHeight === 34 && innerHeight >= 34 && document.activeElement === input",
+      "innerWidth === 320 && panel.offsetHeight === 34 && innerHeight >= 34 && document.activeElement === input",
     );
     console.log("Compact bar, long reply and settings round trip passed");
     await send("label مرحبًا");

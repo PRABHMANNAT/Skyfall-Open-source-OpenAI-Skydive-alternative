@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../tokens.css" />
     <link rel="stylesheet" href="../ui.css" />
     <link rel="stylesheet" href="review.css" />
+    <link rel="stylesheet" href="../clock.css" />
     <title>Playground Skyfall</title>
   </head>
   <body>
@@ -22,6 +23,7 @@
         <img alt="" src="../../assets/playground-logo-white.png" />
         <span id="waiting"></span>
         <canvas id="wave" hidden></canvas>
+        <sky-clock></sky-clock>
         <button id="stop" class="rnd stop" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect
@@ -48,6 +50,7 @@
         <p id="how"></p>
       </section>
     </main>
+    <script src="../clock.js"></script>
     <script src="../wave.js"></script>
     <script src="wave-view.js"></script>
   </body>

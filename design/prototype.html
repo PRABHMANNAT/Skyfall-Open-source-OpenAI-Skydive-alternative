@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Playground Skyfall design prototype</title>
+    <link rel="stylesheet" href="../app/clock.css" />
     <style>
       /* tokens:start */
       /* Generated from design/tokens.json by `npm run design`. Do not edit. */
@@ -521,10 +522,13 @@
         border-radius: var(--radius-window);
         padding: 0 8px 0 9px;
         font-size: var(--size-lead);
-        width: calc(var(--w) * 1px);
+        width: calc(var(--w) * 1px + 90px);
         transition: width 0.4s var(--ease-out);
       }
 
+      .bar > button {
+        order: 1;
+      }
       .bar > img,
       .mark {
         width: 36px;
@@ -611,19 +615,23 @@
       }
       #dock .glass {
         background: var(--surface);
-        backdrop-filter: blur(22px) saturate(155%);
+        backdrop-filter: blur(22px) saturate(85%);
         box-shadow:
           inset 0 1px 0 var(--color-outline),
           inset 0 0 0 1px var(--color-line),
           0 8px 24px var(--color-shadow);
       }
+      #dock .bar input.ask1 {
+        font-size: var(--size-caption);
+        letter-spacing: -0.025em;
+      }
       #dock .bar {
         height: 34px;
         border-radius: var(--radius-sheet);
-        gap: 9px;
-        padding: 0 6px 0 7px;
+        gap: 6px;
+        padding: 0 4px;
         font-size: var(--size-label);
-        width: calc(var(--w) * 0.8px);
+        width: calc(var(--w) * 0.8px + 80px);
       }
       #dock .bar > img {
         width: 22px;
@@ -654,6 +662,7 @@
         mask: radial-gradient(circle, transparent 6.5px, #000 7px);
       }
       .ask1 {
+        padding: 0;
         background: none;
         border: 0;
         outline: 0 !important;
@@ -677,7 +686,7 @@
       }
       #dock > .bar .gearb {
         width: 0;
-        margin-left: -9px;
+        margin-left: -6px;
         opacity: 0;
         overflow: hidden;
       }
@@ -716,7 +725,7 @@
       .daily #tray.in1 {
         display: grid;
       }
-      #tray svg {
+      #tray img {
         width: 17px;
       }
       #tray.open,
@@ -2954,10 +2963,7 @@
             aria-label="Playground Skyfall in the taskbar"
           ></button
           ><button id="tray" data-a="tray" aria-label="Playground Skyfall menu">
-            <svg viewBox="14 22 98 78">
-              <path fill="#fff" d="M18 87 65 29q4-5 7 1l37 57-38-24z" />
-              <path fill="#ffffffa6" d="m38 95 33-24 23 17-24-6z" />
-            </svg></button
+            <img src="../assets/playground-logo-white.png" alt="" /></button
           ><i>9:41</i>
         </div>
         <div id="daily" hidden>
@@ -3316,7 +3322,7 @@
 
       /* ---------- pieces ---------- */
       const bar = (st, txt = "", o = {}) =>
-        `<div class="bar glass ${st}" style="--w:${o.w || (st === "listen" ? 264 : 300)}">${img}${st === "listen" ? `<canvas class="rw"></canvas><span class="t"></span><button class="rnd stop" data-a="stop" aria-label="Stop">${I.stop}</button>` : st === "talk" ? `<span class="t caret">${txt}</span><canvas class="rw" style="width:76px"></canvas>` : st === "work" ? `<span class="t">${txt}</span><span class="st go"></span><button class="rnd stop" data-a="stop" aria-label="Stop">${I.stop}</button>` : st === "rec" ? `<span class="rdot"></span><span class="t">${txt}</span><button class="rnd stop" data-a="stop" aria-label="Stop recording">${I.stop}</button>` : st === "hold" ? `<span class="t">${txt}</span><button class="btn pri" data-m="${o.m || "work"}">${o.b || "Carry on"}</button>` : st === "miss" ? `<span class="t">${txt}</span><button class="rnd mic" data-a="mic" aria-label="Start listening">${I.mic}</button>` : st === "wait" ? `<span class="t">${txt}</span>${S.voice ? '<canvas class="rw" style="width:76px"></canvas>' : ""}<button class="rnd stop" data-a="stop" aria-label="Stop">${I.stop}</button>` : st === "ok" ? `<span class="t">${txt}</span><span class="st ok" style="margin-right:8px"></span>` : `<input class="t ask1" aria-label="Ask Playground Skyfall" placeholder="${txt || "Ask Playground Skyfall…"}" autocomplete="off" spellcheck="false">${o.close ? `<button class="rnd" data-m="idle" aria-label="Close">${I.close}</button>` : ""}${o.gear ? `<button class="rnd gearb" data-a="settings" aria-label="Settings">${I.gear}</button>` : ""}<button class="rnd mic" data-a="mic" aria-label="Start listening">${I.mic}</button>`}</div>`;
+        `<div class="bar glass ${st}" style="--w:${o.w || (st === "listen" ? 264 : 300)}">${img}${st === "listen" ? `<canvas class="rw"></canvas><span class="t"></span><button class="rnd stop" data-a="stop" aria-label="Stop">${I.stop}</button>` : st === "talk" ? `<span class="t caret">${txt}</span><canvas class="rw" style="width:76px"></canvas>` : st === "work" ? `<span class="t">${txt}</span><span class="st go"></span><button class="rnd stop" data-a="stop" aria-label="Stop">${I.stop}</button>` : st === "rec" ? `<span class="rdot"></span><span class="t">${txt}</span><button class="rnd stop" data-a="stop" aria-label="Stop recording">${I.stop}</button>` : st === "hold" ? `<span class="t">${txt}</span><button class="btn pri" data-m="${o.m || "work"}">${o.b || "Carry on"}</button>` : st === "miss" ? `<span class="t">${txt}</span><button class="rnd mic" data-a="mic" aria-label="Start listening">${I.mic}</button>` : st === "wait" ? `<span class="t">${txt}</span>${S.voice ? '<canvas class="rw" style="width:76px"></canvas>' : ""}<button class="rnd stop" data-a="stop" aria-label="Stop">${I.stop}</button>` : st === "ok" ? `<span class="t">${txt}</span><span class="st ok" style="margin-right:8px"></span>` : `<input class="t ask1" aria-label="Ask Playground Skyfall" placeholder="${txt || "Ask Playground Skyfall…"}" autocomplete="off" spellcheck="false">${o.close ? `<button class="rnd" data-m="idle" aria-label="Close">${I.close}</button>` : ""}${o.gear ? `<button class="rnd gearb" data-a="settings" aria-label="Settings">${I.gear}</button>` : ""}<button class="rnd mic" data-a="mic" aria-label="Start listening">${I.mic}</button>`}<sky-clock><bdi>Mon</bdi><time>9:41 AM</time></sky-clock></div>`;
       const dock = (h) => {
         const d = $("#dock");
         if (h == null) return d.classList.add("up");
@@ -5633,7 +5639,7 @@
             [
               "bar",
               "Idle",
-              "240 by 34. Widens when pointed at.",
+              "320 by 34. Widens when pointed at.",
               () => mode("idle"),
             ],
             [

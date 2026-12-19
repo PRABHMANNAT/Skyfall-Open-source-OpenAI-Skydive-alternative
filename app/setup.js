@@ -183,6 +183,7 @@ const screens = {
       text,
       canvas,
       mark,
+      h("sky-clock"),
       stop,
     );
     show(

@@ -233,7 +233,7 @@
 
 ### Idle
 
-`bar` · 240 by 34. Widens when pointed at.
+`bar` · 320 by 34. Widens when pointed at.
 
 <img src="screens/bar.jpg" width="500" alt="Idle" />
 

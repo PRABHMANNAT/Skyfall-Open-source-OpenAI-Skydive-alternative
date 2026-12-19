@@ -8,10 +8,10 @@
 
 Playground Skyfall is an open-source desktop assistant for Windows, macOS and Linux. Press **Ctrl+Space**, type or speak a request, and keep working in the app you already have open. Playground Skyfall can open folders, find controls, explain a screen and carry out approved actions.
 
-The floating bar is 34 pixels tall at rest. Drag the Playground logo to move it. Hover over the bar to reveal Settings. The bar, setup cards and menus share translucent surfaces, with solid backgrounds for higher contrast and support for reduced motion.
+The floating bar is 34 pixels tall at rest. The weekday and time follow your computer’s clock. Hover over the time for the full date. Drag the Playground logo to move it. Hover over the bar to reveal Settings. The bar, setup cards and menus share translucent surfaces, with solid backgrounds for higher contrast and support for reduced motion.
 
 <p align="center">
-  <img src="docs/screenshots/bar.png" width="240" alt="The compact Playground Skyfall command bar">
+  <img src="docs/screenshots/bar.png" width="320" alt="The compact Playground Skyfall command bar">
 </p>
 
 ## Quick start
@@ -54,6 +54,8 @@ To preview the project website locally, run `python -m http.server 8000 --bind 1
 **Live conversations can share your microphone and primary screen with the selected provider, including during pauses.** Check **Settings → Voice** before speaking and keep private windows closed. [Local setup](docs/local.md) · [What leaves your computer](SECURITY.md#what-leaves-your-computer) · [Cost estimates](docs/costs.md)
 
 ## Inside Playground Skyfall
+
+Browse the [desktop screenshots](docs/screenshots/), [component sheet](docs/screenshots/components.png) and [106 design previews](design/SCREENS.md). The desktop screenshots use a sample account and example tasks.
 
 | Ask a question | Choose what to approve |
 | --- | --- |

@@ -2,9 +2,11 @@
 //   npm run design:screens                 all screens
 //   npm run design:screens -- bar ask-     only names that start with these
 //   npm run design:screens -- --boards DIR also makes contact sheets in DIR
-const { app, BrowserWindow } = require("electron");
+//   npm run design:screens -- --boards DIR --boards-only reuses existing images
+const { app, BrowserWindow, nativeImage } = require("electron");
 const fs = require("node:fs");
 const os = require("node:os");
+const { pathToFileURL } = require("node:url");
 const path = require("node:path");
 const { file, read, screens } = require("./design");
 
@@ -19,6 +21,18 @@ app.setPath("userData", profile);
 app.commandLine.appendSwitch("force-device-scale-factor", "2");
 app.commandLine.appendSwitch("force-color-profile", "srgb");
 app.on("window-all-closed", () => {});
+
+async function capture(win, box) {
+  // The Windows compositor can cap even offscreen windows to the monitor.
+  // Capture the full document rectangle, including rows below the viewport.
+  const client = win.webContents.debugger;
+  if (!client.isAttached()) client.attach();
+  const { data } = await client.sendCommand("Page.captureScreenshot", {
+    captureBeyondViewport: true,
+    clip: { ...box, scale: 1 },
+  });
+  return nativeImage.createFromBuffer(Buffer.from(data, "base64"));
+}
 
 async function photograph() {
   const window = new BrowserWindow({
@@ -58,7 +72,7 @@ async function photograph() {
       "[...document.querySelectorAll('#stage .sheet,#stage .card,#view h1,#view .sub,#stage .menu')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.className||e.tagName).join()",
     );
     if (wide) errors.push(`${screen.id}: content is cut off in ${wide}`);
-    const image = await window.webContents.capturePage(box);
+    const image = await capture(window, box);
     fs.writeFileSync(
       file("screens", `${screen.id}.jpg`),
       image.resize({ width: 1000, quality: "best" }).toJPEG(80),
@@ -90,11 +104,16 @@ async function sheets(groups) {
     const page = path.join(profile, "board.html");
     fs.writeFileSync(
       page,
-      `<meta charset="utf-8"><style>body{margin:0;background:#0c111b;color:#eef4ff;font:500 21px system-ui;padding:36px 40px}h1{font-size:36px;margin:0 0 28px;line-height:1.2}main{display:grid;grid-template-columns:repeat(${columns},1fr);gap:0 28px}figure{margin:0;height:${width * 0.9 + 64}px}img{width:100%;border-radius:12px;display:block}figcaption{padding-top:11px;color:#c3d1e8}</style><h1>${group}</h1><main>${items.map((item) => `<figure><img src="file://${file("screens", `${item.id}.jpg`)}"><figcaption>${item.title}</figcaption></figure>`).join("")}</main>`,
+      `<meta charset="utf-8"><style>body{box-sizing:border-box;width:1800px;margin:0;background:#101010;color:#ffffff;font:500 21px system-ui;padding:36px 40px}h1{font-size:36px;margin:0 0 28px;line-height:1.2}main{display:grid;grid-template-columns:repeat(${columns},1fr);gap:0 28px}figure{margin:0;height:${width * 0.9 + 64}px}img{width:100%;border-radius:12px;display:block}figcaption{padding-top:11px;color:#dadada}</style><h1>${group}</h1><main>${items.map((item) => `<figure><img src="${pathToFileURL(file("screens", item.id + ".jpg")).href}"><figcaption>${item.title}</figcaption></figure>`).join("")}</main>`,
     );
     await window.loadFile(page);
     await wait(900);
-    const image = await window.webContents.capturePage();
+    const image = await capture(window, {
+      x: 0,
+      y: 0,
+      width: 1800,
+      height: Math.ceil(130 + rows * (width * 0.9 + 64)),
+    });
     const name = group.toLowerCase().replace(/[^a-z]+/g, "-");
     fs.writeFileSync(
       path.join(boards, `${String(index + 1).padStart(2, "0")}-${name}.jpg`),
@@ -107,7 +126,10 @@ async function sheets(groups) {
 app.whenReady().then(async () => {
   let code = 0;
   try {
-    const { groups, errors } = await photograph();
+    const { groups, errors } =
+      boards && args.includes("--boards-only")
+        ? { groups: screens(read("prototype.html")), errors: [] }
+        : await photograph();
     if (boards) await sheets(groups);
     const total = groups.flatMap((group) => group.items).length;
     console.log(`${total} screens, ${errors.length} problems`);

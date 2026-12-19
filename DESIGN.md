@@ -31,7 +31,7 @@ Cite these by number in reviews.
 6. **Stop is always one step away** while Playground Skyfall is listening, working, recording or waiting. It’s a white circle in the same place every time.
 7. **Say where things go.** When a voice, screen, key or message leaves the computer, name who receives it on the same screen.
 8. **Whole rows are buttons.** If a row has a switch or a “Turn on”, clicking anywhere on it works, including the circle.
-9. **Small until needed.** The bar is 240 by 34. It grows only to show something, and shrinks back.
+9. **Small until needed.** The bar is 320 by 34. It grows only to show something, and shrinks back.
 10. **No raw values.** Colors, text sizes and corners come from the tokens. If none fits, change the tokens in their own commit and say why.
 11. **Nothing smaller than 13 px,** nothing below 4.5:1 contrast for words, and no meaning carried by color alone.
 12. **Feel native.** Use each system’s words, menus and keys. Keep the same round glass surfaces on every platform. Never draw a fake system dialog in the real app.
@@ -185,7 +185,7 @@ Checked in December 2026 against the earlier app and the first version of this p
 | Nearly every click needed approval, so people would stop reading | Asks only when a mistake would cost something |
 | While waiting for approval, Playground Skyfall stopped listening | Say “Allow” or the other button |
 | “No” at a system prompt left people stuck | Every refusal has its own way back |
-| A 360 by 62 bar covered what people were working on | 240 by 34, wider only when you point at it |
+| A 360 by 62 bar covered what people were working on | 320 by 34, wider only when you point at it |
 | On Windows, only in the tray. On a Mac, always in two places | People choose |
 | 18 text sizes and 26 corner sizes | 7 and 7, from the tokens |
 | White text on two blues that were too light to read | One darker `accent` for anything with words |

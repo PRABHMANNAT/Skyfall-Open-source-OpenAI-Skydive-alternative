@@ -346,7 +346,7 @@ Playground Skyfall can only see and click if your computer allows it. Each syste
 
 ## The bar
 
-The bar is Playground Skyfall, most of the time. It’s a small strip near the top of the screen, 240 by 34, with a translucent graphite surface and a highlighted rim. It gets bigger only when it has something to show, and it shrinks back.
+The bar is Playground Skyfall, most of the time. It’s a small strip near the top of the screen, 320 by 34, with a translucent graphite surface and a highlighted rim. The bar displays the local weekday and time beside the controls. It refreshes each minute and when the bar becomes visible. Hover over the clock for the full date. It gets bigger only when it has something to show, and it shrinks back.
 
 Press <kbd>Ctrl</kbd> + <kbd>Space</kbd> (<kbd>⌃</kbd> <kbd>Space</kbd> on a Mac) and it opens and starts listening. Talk, or just type and it stops listening. Drag it where you like.
 

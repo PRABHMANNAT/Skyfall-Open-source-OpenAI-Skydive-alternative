@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Playground Skyfall · Components</title>
+    <link rel="stylesheet" href="../app/tokens.css" />
+    <link rel="stylesheet" href="../app/ui.css" />
+    <link rel="stylesheet" href="../app/clock.css" />
+    <style>
+      body {
+        background:
+          radial-gradient(ellipse at 15% 0%, #454545, transparent 55%),
+          linear-gradient(135deg, #191919, #090909 75%, #262626);
+        min-height: 100vh;
+        overflow: auto;
+        padding: 36px;
+      }
+      header,
+      .line {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      header {
+        margin-bottom: 28px;
+      }
+      header img {
+        width: 42px;
+      }
+      h1 {
+        font-size: 25px;
+        font-weight: 600;
+        letter-spacing: -0.04em;
+      }
+      header span {
+        margin-left: auto;
+        color: var(--color-text-3);
+      }
+      main {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 16px;
+      }
+      section {
+        padding: 20px 24px;
+        border-radius: 22px;
+        min-height: 169px;
+      }
+      h2 {
+        font-size: 15px;
+        letter-spacing: -0.01em;
+        font-weight: 600;
+        margin-bottom: 16px;
+      }
+      .line + .line,
+      .line + .two,
+      .field + .line {
+        margin-top: 16px;
+      }
+      .caps {
+        height: 68px;
+        margin: 0;
+      }
+      .spread {
+        justify-content: space-between;
+      }
+      .prog {
+        margin: 14px 0;
+      }
+      .line .i {
+        width: 18px;
+      }
+      .line sky-clock {
+        margin-left: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img alt="" src="../assets/playground-logo-white.png" />
+      <h1>Playground Skyfall</h1>
+      <span>Interface components</span>
+    </header>
+    <main>
+      <section class="surface">
+        <h2>Command bar</h2>
+        <div class="line" id="controls"><sky-clock></sky-clock></div>
+        <div class="line spread" id="icons"></div>
+      </section>
+      <section class="surface">
+        <h2>Text and actions</h2>
+        <input
+          aria-label="Question"
+          class="field"
+          placeholder="Ask Playground Skyfall…"
+        />
+        <div class="two" style="margin-top: 12px">
+          <button class="btn sec">Cancel</button
+          ><button class="btn pri">Continue</button>
+        </div>
+      </section>
+      <section class="surface" id="preferences"><h2>Preferences</h2></section>
+      <section class="surface" id="models"><h2>Voice processing</h2></section>
+      <section class="surface">
+        <h2>Status and progress</h2>
+        <div class="line"><i class="st go"></i>Downloading voice model</div>
+        <div class="prog"><i style="width: 64%"></i></div>
+        <div class="line">
+          <i class="st ok"></i>Ready<i
+            class="st no"
+            style="margin-left: 10px"
+          ></i
+          >Unavailable
+        </div>
+      </section>
+      <section class="surface" id="keyboard">
+        <h2>Keyboard shortcut</h2>
+      </section>
+    </main>
+    <script src="../app/ui.js"></script>
+    <script src="../app/clock.js"></script>
+    <script>
+      const sample = () => {};
+      const get = (id) => document.getElementById(id);
+      get("controls").prepend(
+        ...["mic", "gear", "send", "stop"].map((name) =>
+          round(name === "send" ? "stop" : "", name, name, sample),
+        ),
+      );
+      get("icons").append(
+        ...["back", "chat", "key", "lock", "here", "server", "close", "go"].map(
+          draw,
+        ),
+      );
+      get("preferences").append(
+        toggles("Open at login", "", true, sample),
+        row(
+          "Show icon in",
+          "",
+          segments(
+            "Location",
+            [
+              ["tray", "Tray"],
+              ["task", "Taskbar"],
+              ["both", "Both"],
+            ],
+            "both",
+            sample,
+          ),
+        ),
+      );
+      get("models").append(
+        choices(
+          "Voice processing",
+          [
+            {
+              value: "local",
+              title: "On this PC",
+              detail: "Turn speech into text locally",
+            },
+            { value: "live", title: "Live voice" },
+          ],
+          "local",
+          sample,
+        ),
+      );
+      get("keyboard").append(caps(["Ctrl", "Space"]));
+    </script>
+  </body>
+</html>

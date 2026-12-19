@@ -30,22 +30,24 @@ video.muted = true;
 
 // The window is transparent, so it must never be larger than what is drawn.
 // Grow it before the bar grows and shrink it after, or the edges are cut off.
-let size = { width: 240, height: 34 },
+let size = { width: 320, height: 34 },
   shrink;
 const measure = document.createElement("canvas").getContext("2d");
 function wantedWidth() {
   if (!$("sheet").hidden || !$("settings").hidden) return 352;
   if (mode === "idle" && (!hint || input.value))
-    return over || input.value ? 320 : 240;
-  if (mode === "listening" && !said) return 190;
+    return over || input.value ? 400 : 320;
+  if (mode === "listening" && !said) return 288;
   const style = getComputedStyle(input);
   measure.font = style.font || style.fontSize + " sans-serif";
   const extra = { listening: 180, paused: 88 + $("carry").offsetWidth };
   return Math.min(
-    400,
+    480,
     Math.max(
-      220,
-      Math.ceil(measure.measureText(said || hint).width) + (extra[mode] || 118),
+      320,
+      Math.ceil(measure.measureText(said || hint).width) +
+        (extra[mode] || 118) +
+        $("clock").offsetWidth,
     ),
   );
 }

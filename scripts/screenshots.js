@@ -64,6 +64,16 @@ require("../app/login").Login.prototype.status = () => ({
   enabled: false,
   error: "",
 });
+// Keep the sample shortcut and storage readings independent of this computer.
+require("../app/hotkey").Hotkey.prototype.start = async function () {
+  this.current = process.platform === "darwin" ? "Alt+Space" : "Control+Space";
+  return this.current;
+};
+const { OnDevice } = require("../app/on-device");
+const localState = OnDevice.prototype.state;
+OnDevice.prototype.state = function () {
+  return { ...localState.call(this), memory: 16, storage: 128 };
+};
 // Show sample permissions without prompting or opening external pages.
 shell.openExternal = async () => {};
 if (process.platform === "darwin") {
@@ -82,6 +92,14 @@ fs.writeFileSync(
     localVoice: true,
   }),
 );
+// Do not take keyboard or pointer input while photographing sample windows.
+app.on("browser-window-created", (_, win) => {
+  if (win.webContents.isOffscreen()) return;
+  win.setIgnoreMouseEvents(true);
+  win.setFocusable(false);
+  win.setOpacity(0);
+  win.webContents.setBackgroundThrottling(false);
+});
 require("../app/main");
 app
   .whenReady()
@@ -98,29 +116,100 @@ app
       const area = await win.webContents.executeJavaScript(
         "(() => { const main = document.querySelector('main'); return {x: main.offsetLeft, y: main.offsetTop, width: main.offsetWidth, height: main.offsetHeight}; })()",
       );
+      if (name.startsWith("settings-")) {
+        const current = await win.webContents.executeJavaScript("page");
+        if (area.height <= 34 || name !== "settings-" + current)
+          throw Error("Settings changed during capture: " + name);
+      }
       const png = await win.webContents.capturePage(area);
       if (png.isEmpty()) throw Error("Empty capture: " + name);
       fs.writeFileSync(path.join(output, name + ".png"), png.toPNG());
       console.log(name, png.getSize());
     }
+    const components = new BrowserWindow({
+      width: 860,
+      height: 740,
+      useContentSize: true,
+      show: false,
+      webPreferences: { offscreen: true, sandbox: true },
+    });
+    await components.loadFile(
+      path.resolve(__dirname, "../design/components.html"),
+    );
+    await wait(500);
+    const height = await components.webContents.executeJavaScript(
+      "Math.ceil(document.querySelector('main').getBoundingClientRect().bottom) + 36",
+    );
+    const sheet = await components.webContents.capturePage({
+      x: 0,
+      y: 0,
+      width: 860,
+      height,
+    });
+    if (sheet.isEmpty()) throw Error("Empty component sheet");
+    fs.writeFileSync(path.join(output, "components.png"), sheet.toPNG());
+    components.destroy();
+    // Switching to another application must not close the sample settings.
+    await find("bar").webContents.executeJavaScript(
+      'window.removeEventListener("blur", leaveSettings)',
+    );
     await shot("bar", "bar", "over = false; refresh(); input.blur()");
     await shot(
       "bar-typing",
       "bar",
       'input.value="Where did I go over budget?";refresh();input.blur()',
     );
+    // Render voice and task states without starting an actual capture.
+    await shot(
+      "bar-listening",
+      "bar",
+      'input.value="";show("listening");wave.set(0.44)',
+    );
+    await shot("bar-working", "bar", 'show("working","Reading your budget")');
+    await shot("bar-paused", "bar", 'show("paused","Paused for you")');
+    await shot(
+      "bar-recording",
+      "bar",
+      'show("recording","Recording, 0:04 of 0:10")',
+    );
+    await shot("bar-done", "bar", 'show("done","Saved to Downloads")');
+    await find("bar").webContents.executeJavaScript('show("idle")');
     await shot(
       "bar-reply",
       "bar",
       'input.value="";finish({kind:"reply",text:"You’re over in two places:\\n- **Groceries** by 142\\n- **Eating out** by 141\\n\\nThe rest is on track."});input.blur()',
     );
-    for (const page of ["main", "ai", "voice", "ask", "access", "more"])
+    for (const page of [
+      "main",
+      "ai",
+      "models",
+      "switch",
+      "voice",
+      "language",
+      "ask",
+      "access",
+      "shortcut",
+      "more",
+      "commands",
+      "instructions",
+      "updates",
+    ])
       await shot("settings-" + page, "bar", `openSettings("${page}")`);
     await find("bar").webContents.executeJavaScript(
       'closeSettings();sky.invoke("openSetup","welcome");0',
     );
     await wait(1200);
-    for (const step of ["welcome", "ai", "key", "access", "shortcut", "ready"])
+    for (const step of [
+      "welcome",
+      "mic",
+      "ai",
+      "local",
+      "key",
+      "server",
+      "access",
+      "shortcut",
+      "ready",
+    ])
       await shot("setup-" + step, "setup", `go("${step}")`);
     app.exit();
   })

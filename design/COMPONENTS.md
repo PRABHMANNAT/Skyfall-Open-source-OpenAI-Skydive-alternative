@@ -25,13 +25,13 @@ Every component needs a hover, pressed, focused and disabled state, and works wi
 Playground Skyfall’s home. Everything in daily use grows out of it and returns to it.
 
 ```
-[ logo 26 ] 6 [ words or voice shape ] 6 [ state ] [ round button 26 ]
+[ logo 26 ] 6 [ words or voice shape ] 6 [ state ] [ day and time ] [ round button 26 ]
 ```
 
 | Property | Value |
 | --- | --- |
 | Height | 34 |
-| Width | 240 idle, 320 pointed at or typing, otherwise fitted to its words, 400 at most |
+| Width | 320 idle, 400 pointed at or typing, otherwise fitted to its words, 480 at most |
 | Corner | `sheet` |
 | Fill | `surface-top` to `surface-bottom`, edge `line` |
 | Text | `label`, cut with … only as a last resort |

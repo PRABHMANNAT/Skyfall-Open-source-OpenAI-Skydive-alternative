@@ -218,14 +218,14 @@ h1 {
   gap: 9px;
   height: 36px;
   padding: 0 5px 0 7px;
-  width: 372px;
+  width: 466px;
 }
 .sample img {
   border-radius: var(--radius-small);
   height: 24px;
   width: 24px;
 }
-.sample span {
+.sample > span {
   flex: 1;
   font-size: var(--size-body);
   overflow: hidden;
