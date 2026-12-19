@@ -29,3 +29,14 @@ test("launch and start only accept listed application and folder names", () => {
   ])
     assert.equal(win(invalid), undefined);
 });
+
+test("split application names from speech map to the same Windows targets", () => {
+  phrases([
+    ["open note pad", open("notepad")],
+    ["launch Whats App", open("whatsapp")],
+    ["Open V S Code", open("vscode")],
+    ["Open Windows Explorer", open("files")],
+    ["Open Google Chrome browser", open("chrome")],
+  ]);
+  assert.equal(local("open Whats App", "en", "linux"), undefined);
+});
