@@ -526,3 +526,22 @@ test("ChatGPT routes numbered Whisper commands locally", async () => {
   assert.deepEqual(events, ["Local: Show numbers"]);
   assert(!bot.server.messages.some((m) => m.method === "turn/start"));
 });
+
+test("local voice opens and runs a desktop command before an account lookup finishes", async () => {
+  const gate = Promise.withResolvers();
+  class Slow extends VisionOnly {
+    account() {
+      return gate.promise;
+    }
+  }
+  const { bot, events } = withWhisper(() => "Open Calculator", Slow);
+  const opening = bot.voiceReady().then(() => events.push("ready"));
+  await tick();
+  assert.deepEqual(events, ["ready"]);
+  const request = bot.ask(null, "data:audio/wav;base64,AA==");
+  await tick();
+  assert.deepEqual(events[1], [{ action: "open", text: "calculator" }]);
+  gate.resolve(true);
+  await Promise.all([opening, request]);
+  bot.close();
+});

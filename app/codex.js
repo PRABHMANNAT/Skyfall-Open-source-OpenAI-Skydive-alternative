@@ -258,8 +258,8 @@ class Subscription {
     this.threadId = thread.id;
   }
   async voiceReady() {
-    await this.ready;
     if (this.localVoice) return ready("whisper", this.request);
+    await this.ready;
     if (!this.hasAudio)
       throw Error(
         "This ChatGPT model can’t hear you. Open Settings → Voice and turn speech into text on this computer.",
@@ -277,11 +277,8 @@ class Subscription {
         ? (pending?.controller ?? new AbortController())
         : null;
     if (turnController) this.voiceTurn = turnController;
-    if (!this.threadId) this.status("Connecting to ChatGPT…");
-    await this.ready;
-    if (this.closed || g !== this.generation) return;
-    this.arm();
     if (turnController) {
+      this.arm();
       this.status("Transcribing locally…");
       text = await this.speech.transcript(
         audio,
@@ -318,6 +315,10 @@ class Subscription {
       if (this.closed || g !== this.generation) return;
       audio = null;
     }
+    if (!this.threadId) this.status("Connecting to ChatGPT…");
+    await this.ready;
+    if (this.closed || g !== this.generation) return;
+    this.arm();
     this.status("Looking…");
     const url = await this.frame();
     if (this.closed || g !== this.generation) return;
