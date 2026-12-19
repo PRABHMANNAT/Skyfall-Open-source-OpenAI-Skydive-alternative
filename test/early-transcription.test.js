@@ -516,3 +516,25 @@ test("brief dropouts in quiet speech are tolerated while four-frame bumps are ig
   for (const v of [10, 10, 0, 10, 10, 0, 10, 10]) s.push(Buffer.alloc(640, v));
   assert.equal(starts, 1);
 });
+
+test("silence after a blank bundled transcript cannot cause duplicate inference", async () => {
+  let calls = 0;
+  let result;
+  const s = new Speech(
+    () => {},
+    (wav, p) => {
+      result = s.transcript(wav, new AbortController().signal, p);
+    },
+    null,
+    16000,
+  );
+  s.useLocalTranscription(async () => {
+    calls++;
+    return "";
+  });
+  s.useCommandTiming();
+  for (let i = 0; i < 30; i++) s.push(Buffer.alloc(640, i < 10 ? 12 : 0));
+  await tick();
+  assert.equal(await result, "");
+  assert.equal(calls, 1);
+});

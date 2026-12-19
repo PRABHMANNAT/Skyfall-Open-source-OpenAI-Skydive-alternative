@@ -114,7 +114,7 @@ class Speech {
       // A timed-out clip already used the full Whisper budget. Other failures
       // get one more try.
       if (error && (last || error.cause?.name === "TimeoutError")) throw error;
-      if (text || last) return text;
+      if (text || last || (this.commandAudio && !error)) return text;
     }
     return this.recognize(audio, signal);
   }
@@ -144,7 +144,12 @@ class Speech {
     const { text, error, last } = pending;
     if (text) {
       if (this.complete(text)) this.end(true);
-    } else if (last || error?.cause?.name === "TimeoutError") this.end();
+    } else if (
+      last ||
+      (this.commandAudio && !error) ||
+      error?.cause?.name === "TimeoutError"
+    )
+      this.end();
     else this.hear(true);
   }
   end(command) {
