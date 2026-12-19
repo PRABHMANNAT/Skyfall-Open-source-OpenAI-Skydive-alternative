@@ -13,6 +13,8 @@ test("only Windows advertises and accepts these installed apps", () => {
     ["Microsoft Edge", "edge"],
     ["WhatsApp", "whatsapp"],
     ["Microsoft Excel", "excel"],
+    ["Microsoft PowerPoint", "powerpoint"],
+    ["Power Point", "powerpoint"],
     ["Word", "word"],
     ["Microsoft Teams", "teams"],
     ["VS Code", "vscode"],

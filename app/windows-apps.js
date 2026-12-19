@@ -13,6 +13,7 @@ const apps = {
     paths: ["Microsoft/Edge/Application/msedge.exe"],
   },
   word: { label: "Word", paths: office("WINWORD.EXE") },
+  powerpoint: { label: "PowerPoint", paths: office("POWERPNT.EXE") },
   excel: { label: "Excel", paths: office("EXCEL.EXE") },
   vscode: {
     label: "VS Code",
