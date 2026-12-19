@@ -1201,8 +1201,17 @@ app
     await run(
       'prefs.permissions.mic = "ready"; prefs.configured = true; prefs.autoListen = true',
     );
-    bar.webContents.send("ui", "opened");
+    // A PhoneBox tap is an explicit request even if the bar is already up.
+    bar.blur();
+    secondLaunch(["--phonebox"], false);
     await check('voice && audioReady && mode === "listening"');
+    assert.equal(voiceCalls, callsSoFar + 1);
+    secondLaunch(["--phonebox"], false);
+    await wait(200);
+    assert.equal(voiceCalls, callsSoFar + 1);
+    console.log(
+      "PhoneBox restarts an idle bar without duplicating a microphone",
+    );
     // Listening is visible and Stop is always in reach.
     await check(
       'panel.offsetHeight === 34 && innerHeight >= 34 && !$("wave").hidden && !$("stop").hidden && $("stop").getBoundingClientRect().right <= innerWidth',
