@@ -87,3 +87,11 @@ test("an app suffix can be part of an alias without changing folder rules", () =
   assert.equal(win("open downloads app"), undefined);
   assert.equal(win("launch Whats App folder"), undefined);
 });
+
+test("common browser phrases take the local path", () => {
+  phrases([
+    ["create a new tab", press("primary+t")],
+    ["go to the address bar", press("primary+l")],
+    ["find in page", press("primary+f")],
+  ]);
+});

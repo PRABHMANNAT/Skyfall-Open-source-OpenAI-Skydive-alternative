@@ -1,6 +1,11 @@
 // Each phrase maps to one action. Keep unrecognized clauses intact for the model.
 const keys = {
   "new tab": "primary+t",
+  "create a new tab": "primary+t",
+  "open another tab": "primary+t",
+  "go to the address bar": "primary+l",
+  "focus address bar": "primary+l",
+  "find in page": "primary+f",
   "open a new tab": "primary+t",
   "open new tab": "primary+t",
   "next tab": "ctrl+tab",
