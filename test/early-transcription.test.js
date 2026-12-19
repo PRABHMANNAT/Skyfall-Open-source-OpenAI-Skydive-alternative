@@ -549,3 +549,31 @@ test("separated bursts and resets cannot accumulate into a command", () => {
     if (n === 5) s.reset();
   }
 });
+
+test("a settled local shortcut encodes its command audio only once", async () => {
+  let clips = 0,
+    result;
+  const s = new Speech(
+    () => {},
+    (url) => {
+      result = url;
+    },
+    null,
+    16000,
+  );
+  s.useLocalTranscription(
+    async () => "Open Chrome",
+    null,
+    () => true,
+  );
+  s.useCommandTiming();
+  const clip = s.clip.bind(s);
+  s.clip = () => {
+    clips++;
+    return clip();
+  };
+  for (let i = 0; i < 23; i++) s.push(Buffer.alloc(640, i < 10 ? 12 : 0));
+  await tick();
+  assert.match(result, /^data:audio/);
+  assert.equal(clips, 1);
+});

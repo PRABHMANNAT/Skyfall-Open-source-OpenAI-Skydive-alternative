@@ -123,7 +123,11 @@ class Speech {
     const controller = new AbortController();
     const pending = { controller, last };
     this.pending = pending;
-    pending.result = this.recognize(this.clip(), controller.signal)
+    if (this.commandAudio) pending.clip = this.clip();
+    pending.result = this.recognize(
+      pending.clip ?? this.clip(),
+      controller.signal,
+    )
       .then(
         (text) => (pending.text = text),
         (error) => (pending.error = error),
@@ -157,7 +161,11 @@ class Speech {
     // The submitted turn now owns cancellation of the local request.
     const { pending } = this;
     this.pending = null;
-    const audio = this.clip();
+    // The settled decoder has already consumed the same speech. Only silence followed.
+    const audio =
+      pending?.settled && !pending.error && pending.clip
+        ? pending.clip
+        : this.clip();
     this.reset();
     // The bar leaves the picture only now. Until here it shows that Playground Skyfall is
     // still listening, with Stop in reach.
