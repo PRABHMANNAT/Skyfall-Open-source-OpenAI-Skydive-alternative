@@ -3,6 +3,7 @@ const ffi = require("koffi");
 const {
   windowsKeys,
   windowsTyping,
+  voiceKeyState,
   windowsClick,
   countPresses,
   countStrokes,
@@ -166,6 +167,7 @@ function windows() {
       );
     },
     typing: () => windowsTyping(held),
+    voiceKeys: voiceKeyState(held),
     pressing: () => [1, 2, 4].some((button) => held(button) < 0),
     clicks: () => held.clicks(),
     strokes,

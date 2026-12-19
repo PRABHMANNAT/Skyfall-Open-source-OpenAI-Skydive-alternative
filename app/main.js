@@ -1197,6 +1197,8 @@ const pointer = new Pointer({
 const tookMouse = (from, to) =>
   !ownPointer && movedDuringAction(config.pointerMode, from, to);
 let monitor;
+const typingNow = () =>
+  voice && driver.voiceKeys ? driver.voiceKeys.typing() : driver.typing();
 function disarm() {
   clearInterval(monitor);
   monitor = null;
@@ -1221,11 +1223,7 @@ function arm() {
       }
       if (id !== monitor) return;
       if (bar.isDestroyed()) return disarm();
-      if (
-        (!ownPointer && moved(current)) ||
-        driver.typing() ||
-        bar.isFocused()
-      ) {
+      if ((!ownPointer && moved(current)) || typingNow() || bar.isFocused()) {
         live?.interrupt();
         finish(tr("Paused. You took over."), "paused");
       }
@@ -1467,7 +1465,7 @@ async function execute(steps, localOnly, resolveStep) {
     const current = await cursor();
     if (reviewed && !ownPointer) last = current;
     if (token !== epoch) throw Error("Cancelled");
-    if (tookMouse(last, current) || bar.isFocused() || driver.typing())
+    if (tookMouse(last, current) || bar.isFocused() || typingNow())
       throw Error("Paused · You took control");
     return current;
   };
@@ -1924,6 +1922,7 @@ ipcMain.on("hide", () => {
 ipcMain.on("audio", (_, bytes) => {
   if (setup?.trial) return setup.audio(bytes);
   if (!voice) return;
+  driver.voiceKeys?.sample(!busy && !reviewing() && executing === undefined);
   // While a question is open, nothing said reaches the AI.
   if (reviewing()) answer?.audio(bytes);
   else live?.audio(bytes);
@@ -2018,6 +2017,7 @@ async function startListening(requested, automatic) {
     stop("Paused · Click the window you want to use, then try again.");
     return;
   }
+  driver.voiceKeys?.reset();
   voice = true;
   ui("busy", false);
   presence?.setToolTip(listeningTip());

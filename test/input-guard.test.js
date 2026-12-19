@@ -6,6 +6,7 @@ const {
   watchMovement,
   alignWindowsPointer,
   windowsTyping,
+  voiceKeyState,
   windowsClick,
   countPresses,
   countStrokes,
@@ -15,6 +16,28 @@ const {
 } = require("../app/input-guard");
 
 const point = (x, y = 0) => ({ x, y });
+
+test("only a stale app-launch key from before speech can be discounted", () => {
+  const launch = 0xb7;
+  const down = new Set([launch]);
+  const held = (key) => (down.has(key) ? -32768 : 0);
+  const keys = voiceKeyState(held);
+  keys.sample(true, 0);
+  assert.equal(keys.typing(), true);
+  keys.sample(true, 1500);
+  keys.sample(false, 1600);
+  assert.equal(keys.typing(), false);
+  assert.equal(windowsTyping(held), true);
+  down.add(65);
+  assert.equal(keys.typing(), true);
+  down.clear();
+  keys.sample(false, 1700);
+  down.add(launch);
+  keys.sample(false, 4000);
+  assert.equal(keys.typing(), true);
+  keys.sample(true, 5000);
+  assert.equal(keys.typing(), true);
+});
 
 test("Windows gamepad state cannot masquerade as typing or mask real keys", () => {
   const held = new Set();

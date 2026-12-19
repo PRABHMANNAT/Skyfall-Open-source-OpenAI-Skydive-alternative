@@ -70,6 +70,42 @@ function windowsTyping(held) {
   return !windowsKeys(held).next().done;
 }
 
+// Some Windows keyboards leave VK_LAUNCH_APP2 (Calculator) latched. Only
+// discount it if it was already down for a second of idle mic input before
+// speech. Keep raw keys for approval, stroke counts and typed requests.
+function voiceKeyState(held) {
+  const launcher = 0xb7;
+  let since,
+    stale = false;
+  function reset() {
+    since = undefined;
+    stale = false;
+  }
+  function read() {
+    const state = held(launcher);
+    if (state >= 0 || state & 1) reset();
+    return state;
+  }
+  return {
+    reset,
+    sample(idle, now = performance.now()) {
+      if (read() >= 0) return;
+      if (!idle) {
+        since = undefined;
+        return;
+      }
+      since ??= now;
+      if (now - since >= 1000) stale = true;
+    },
+    typing() {
+      const state = read();
+      return windowsTyping((key) =>
+        key === launcher ? (stale ? 0 : state) : held(key),
+      );
+    },
+  };
+}
+
 // MOUSEINPUT records: one that places the pointer, then each press and release.
 // Windows counts positions across all displays in 65,536 steps. Rounding up
 // lands on the same pixel when Windows rounds down.
@@ -255,6 +291,7 @@ module.exports = {
   alignWindowsPointer,
   windowsKeys,
   windowsTyping,
+  voiceKeyState,
   windowsClick,
   countPresses,
   countStrokes,
