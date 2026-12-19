@@ -30,6 +30,19 @@ function noTranscript(client) {
   const message = "Whisper didn’t recognize a command. Try again or type it.";
   client.done(client.tr?.(message) ?? message);
 }
+// Scale an isolated command, never the input used for activity detection
+// or approval. A hard gain limit leaves near-silence near silent.
+function commandPcm(data) {
+  let peak = 0;
+  for (let i = 0; i < data.length; i += 2)
+    peak = Math.max(peak, Math.abs(data.readInt16LE(i)));
+  if (peak < 256 || peak >= 12000) return data;
+  const gain = Math.min(6, 12000 / peak);
+  const output = Buffer.alloc(data.length);
+  for (let i = 0; i < data.length; i += 2)
+    output.writeInt16LE(Math.round(data.readInt16LE(i) * gain), i);
+  return output;
+}
 // How long somebody can think in the middle of a sentence, in 20 ms blocks.
 // Only local speech can wait this long, because it knows the words by then and
 // doesn't keep a finished command waiting.
@@ -58,8 +71,13 @@ class Speech {
   // first syllable holds up the real command even after we cancel the fetch.
   useCommandTiming() {
     if (!this.recognize) return;
+    this.commandAudio = true;
     this.previewBlocks = 70;
     this.earlyBlocks = 11;
+  }
+  clip() {
+    const pcm = Buffer.concat(this.parts);
+    return wave(this.commandAudio ? commandPcm(pcm) : pcm, this.rate);
   }
   discardTranscript() {
     this.pending?.controller.abort();
@@ -75,10 +93,7 @@ class Speech {
     const controller = new AbortController();
     const request = { controller };
     this.partialRequest = request;
-    this.recognize(
-      wave(Buffer.concat(this.parts), this.rate),
-      controller.signal,
-    )
+    this.recognize(this.clip(), controller.signal)
       .then((text) => {
         if (this.partialRequest === request && text && text.trim())
           this.onPartial(text.trim());
@@ -105,10 +120,7 @@ class Speech {
     const controller = new AbortController();
     const pending = { controller, last };
     this.pending = pending;
-    pending.result = this.recognize(
-      wave(Buffer.concat(this.parts), this.rate),
-      controller.signal,
-    )
+    pending.result = this.recognize(this.clip(), controller.signal)
       .then(
         (text) => (pending.text = text),
         (error) => (pending.error = error),
@@ -137,7 +149,7 @@ class Speech {
     // The submitted turn now owns cancellation of the local request.
     const { pending } = this;
     this.pending = null;
-    const audio = wave(Buffer.concat(this.parts), this.rate);
+    const audio = this.clip();
     this.reset();
     // The bar leaves the picture only now. Until here it shows that Playground Skyfall is
     // still listening, with Stop in reach.
@@ -212,4 +224,4 @@ class Speech {
     }
   }
 }
-module.exports = { Speech, wave, isLoud, noTranscript };
+module.exports = { Speech, commandPcm, wave, isLoud, noTranscript };

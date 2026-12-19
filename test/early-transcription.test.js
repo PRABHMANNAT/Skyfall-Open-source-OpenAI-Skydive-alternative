@@ -471,3 +471,19 @@ test("an ordinary gap between two words does not occupy the bundled decoder", ()
   assert.equal(calls, 0);
   s.reset();
 });
+
+test("bounded local gain raises quiet voices without clipping or altering raw microphone blocks", () => {
+  const { commandPcm } = require("../app/speech");
+  const input = Buffer.alloc(4);
+  input.writeInt16LE(600);
+  input.writeInt16LE(-900, 2);
+  const out = commandPcm(input);
+  assert.equal(out.readInt16LE(), 3600);
+  assert.equal(out.readInt16LE(2), -5400);
+  assert.equal(input.readInt16LE(), 600);
+  for (const sample of [0, 100, -32768, 28500]) {
+    input.writeInt16LE(sample);
+    input.writeInt16LE(0, 2);
+    assert.equal(commandPcm(input), input);
+  }
+});
