@@ -48,3 +48,13 @@ test("sentence breaks after the assistant name preserve negations and command bo
   ]);
   assert.equal(win("Skyfall. Would you not open Chrome"), undefined);
 });
+
+test("spoken tab numbers and ordinals select bounded tab shortcuts", () => {
+  phrases([
+    ["go to tab two", press("primary+2")],
+    ["switch to the third tab", press("primary+3")],
+    ["tab number eight", press("primary+8")],
+  ]);
+  assert.equal(win("tab ten"), undefined);
+  assert.equal(win("second tab from the right"), undefined);
+});

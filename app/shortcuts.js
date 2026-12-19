@@ -43,6 +43,9 @@ const navigation = {
   "select previous word": ["alt+shift+left", "ctrl+shift+left"],
   "select next word": ["alt+shift+right", "ctrl+shift+right"],
 };
+const ordinals =
+  "first second third fourth fifth sixth seventh eighth ninth".split(" ");
+const digits = "one two three four five six seven eight nine".split(" ");
 const press = (text) => ({ action: "press", text });
 function shortcut(text, platform) {
   if (Object.hasOwn(navigation, text))
@@ -51,6 +54,14 @@ function shortcut(text, platform) {
   const relative =
     /^(?:go|switch) to (?:the )?((?:next|previous|last) tab)$/.exec(text);
   if (relative) return press(keys[relative[1]]);
+  const words =
+    /^(?:go to |switch to |select )?(?:the )?(?:tab (?:number )?([a-z]+)|([a-z]+) tab)$/.exec(
+      text,
+    );
+  if (words) {
+    const i = words[1] ? digits.indexOf(words[1]) : ordinals.indexOf(words[2]);
+    if (i >= 0) return press("primary+" + (i + 1));
+  }
   const tab = /^(?:go to |switch to )?tab ([1-9])$/.exec(text);
   if (tab) return press("primary+" + tab[1]);
   const arrow = /^press (?:the )?(left|right|up|down) arrow(?: key)?$/.exec(
