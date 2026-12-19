@@ -7,6 +7,32 @@ const { Vercel, CustomGateway } = require("../app/vercel");
 const { OpenRouter } = require("../app/openrouter");
 const { complete } = require("../app/complete");
 const { LocalCommands } = require("../app/commands");
+const { Speech } = require("../app/speech");
+
+test("quiet local speech starts after a quiet lead-in, not on a single spike or during approvals", () => {
+  for (const local of [false, true]) {
+    let starts = 0;
+    const s = new Speech(
+      () => starts++,
+      () => {},
+      undefined,
+      16000,
+    );
+    if (local) s.useLocalTranscription(async () => "");
+    const feed = (level, n) => {
+      const b = Buffer.alloc(640);
+      for (let i = 0; i < 640; i += 2)
+        b.writeInt16LE(i % 4 ? level : -level, i);
+      for (let i = 0; i < n; i++) s.push(b);
+    };
+    feed(38, 25);
+    feed(700, 1);
+    feed(38, 20);
+    assert.equal(starts, 0);
+    feed(230, 8);
+    assert.equal(starts, local ? 1 : 0);
+  }
+});
 
 function setup(Client, recognize, partial) {
   const actions = [],

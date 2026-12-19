@@ -15,10 +15,13 @@ function wave(data, rate = 24000) {
   h.writeUInt32LE(data.length, 40);
   return "data:audio/wav;base64," + Buffer.concat([h, data]).toString("base64");
 }
-function isLoud(data) {
+function level(data) {
   let power = 0;
   for (let i = 0; i < data.length; i += 2) power += data.readInt16LE(i) ** 2;
-  return power > (data.length / 2) * 380 ** 2;
+  return Math.sqrt(power / (data.length / 2));
+}
+function isLoud(data) {
+  return level(data) > 380;
 }
 function noTranscript(client) {
   // Clear any provisional words so they don't look like an accepted command.
@@ -141,11 +144,19 @@ class Speech {
     this.loud = 0;
     this.quiet = 0;
     this.active = false;
+    this.floor = 150;
   }
   push(bytes) {
     const data = Buffer.from(bytes);
     if (data.length !== this.rate / 25) return;
-    const loud = isLoud(data);
+    // Only lower the threshold after quiet input on the local command path.
+    // Direct audio and spoken approvals retain their original threshold.
+    const rms = level(data);
+    const threshold = this.recognize
+      ? Math.max(145, Math.min(380, this.floor * 3))
+      : 380;
+    const loud = rms > threshold;
+    if (!this.active && !loud) this.floor += (rms - this.floor) * 0.12;
     this.parts.push(data);
     if (!this.active) {
       if (this.parts.length > 14) this.parts.shift();
