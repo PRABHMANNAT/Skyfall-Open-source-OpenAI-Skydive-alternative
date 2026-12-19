@@ -457,3 +457,17 @@ test("short commands on the bundled server never queue a partial decode", async 
   assert.equal(clips.length, 1);
   assert.deepEqual(results, ["Open Chrome"]);
 });
+
+test("an ordinary gap between two words does not occupy the bundled decoder", () => {
+  const s = new Speech(() => {}, assert.fail, null, 16000);
+  let calls = 0;
+  s.useLocalTranscription(async () => {
+    calls++;
+    return "";
+  });
+  s.useCommandTiming();
+  for (const v of [14, 0, 16, 0])
+    for (let i = 0; i < 10; i++) s.push(Buffer.alloc(640, v));
+  assert.equal(calls, 0);
+  s.reset();
+});

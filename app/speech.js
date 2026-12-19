@@ -39,6 +39,7 @@ class Speech {
     this.rate = rate;
     // The shortest pause that can end a request.
     this.previewBlocks = 15;
+    this.earlyBlocks = 6;
     this.pauseBlocks = 18;
     this.prepare = prepare;
     this.start = start;
@@ -56,7 +57,9 @@ class Speech {
   // The bundled server decodes one clip at a time. Previewing just the
   // first syllable holds up the real command even after we cancel the fetch.
   useCommandTiming() {
-    if (this.recognize) this.previewBlocks = 70;
+    if (!this.recognize) return;
+    this.previewBlocks = 70;
+    this.earlyBlocks = 11;
   }
   discardTranscript() {
     this.pending?.controller.abort();
@@ -195,7 +198,7 @@ class Speech {
       // server during longer dictation.
       if (
         this.recognize &&
-        this.quiet === this.pauseBlocks - 7 &&
+        this.quiet === this.earlyBlocks &&
         this.parts.length <= 150 &&
         this.attempts < 2
       ) {
