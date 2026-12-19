@@ -55,12 +55,12 @@ app
       `navigator.mediaDevices.getDisplayMedia=()=>Promise.reject(Error('Real capture disabled'));media=async()=>"${image}";0`,
     );
     await run(
-      "sky.send('command','Name the dominant color of this icon in one word. Do not act.')",
+      "sky.send('command','What color is the starburst at the center of this icon? Answer with one word. Do not act.')",
     );
     for (let i = 0; i < 250; i++) {
       await wait(100);
       const answer = await run('$("sheet").innerText');
-      if (/blue/i.test(answer)) {
+      if (/\bwhite\b/i.test(answer)) {
         console.log("Received correct icon color");
         await run("sky.send('stop')");
         await wait(100);
