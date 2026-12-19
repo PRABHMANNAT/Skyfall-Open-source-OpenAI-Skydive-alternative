@@ -8,7 +8,7 @@ $speech = 'resources\whisper\whisper-server.exe'
 
 function Get-AuthenticodeSignature([string]$LiteralPath) {
   $kind = Get-Content -LiteralPath $LiteralPath
-  $signer = [pscustomobject]@{ Subject = "Monstar Lab Pte Ltd" }
+  $signer = [pscustomobject]@{ Subject = "Prabhmannat Singh" }
   if ($kind -eq 'Vendor') { $signer.Subject = "Microsoft Corporation" }
   $signer | Add-Member ScriptMethod GetNameInfo { $this.Subject }
   [pscustomobject]@{
@@ -33,7 +33,7 @@ try {
   [IO.Directory]::CreateDirectory((Split-Path $koffi)) | Out-Null
   [IO.Directory]::CreateDirectory((Join-Path $fixture (Split-Path $speech))) | Out-Null
   [IO.Directory]::CreateDirectory((Join-Path $fixture 'resources\llama')) | Out-Null
-  foreach ($name in 'Opensky.exe', 'dxcompiler.dll', 'ffmpeg.dll', 'Opensky_wer.dll',
+  foreach ($name in 'Playground Skyfall.exe', 'dxcompiler.dll', 'ffmpeg.dll', 'Playground Skyfall_wer.dll',
                      'vk_swiftshader.dll', 'vulkan-1.dll', $speech,
                      'resources\whisper\whisper-server-compat.exe',
                      'resources\llama\llama-server.exe', $native) {
@@ -41,14 +41,14 @@ try {
   }
   Set-Content -LiteralPath (Join-Path $fixture 'd3dcompiler_47.dll') -Value 'Vendor'
   & $verify -Path $fixture
-  & $verify -Path (Join-Path $fixture 'Opensky.exe')
+  & $verify -Path (Join-Path $fixture 'Playground Skyfall.exe')
   $nested = Join-Path $fixture 'resources\d3dcompiler_47.dll'
   Set-Content -LiteralPath $nested -Value 'Vendor'
-  Expect-Failure 'Monstar Lab.*d3dcompiler_47'
+  Expect-Failure 'Prabhmannat Singh.*d3dcompiler_47'
   Remove-Item -LiteralPath $nested
   foreach ($kind in 'Unsigned', 'Untimed', 'Vendor') {
     Set-Content -LiteralPath $koffi -Value $kind
-    Expect-Failure 'Monstar Lab.*koffi.node'
+    Expect-Failure 'Prabhmannat Singh.*koffi.node'
   }
   Set-Content -LiteralPath $koffi -Value 'Valid'
   Remove-Item -LiteralPath (Join-Path $fixture $speech)

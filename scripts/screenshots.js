@@ -1,24 +1,35 @@
-// Render only the isolated Opensky windows. Never capture the user's desktop.
-const { app, BrowserWindow, shell, systemPreferences } = require("electron");
+// Render only the isolated Playground Skyfall windows. Never capture the user's desktop.
+const {
+  app,
+  BrowserWindow,
+  shell,
+  session,
+  systemPreferences,
+} = require("electron");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const { setTimeout: wait } = require("node:timers/promises");
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), "opensky-gallery-"));
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), "skyfall-gallery-"));
 app.setPath("userData", dir);
+app.whenReady().then(() => {
+  session.defaultSession.setPermissionRequestHandler((_, __, reply) =>
+    reply(false),
+  );
+});
 app.setVersion(require("../package.json").version);
 app.getPreferredSystemLanguages = () => ["en-US"];
 for (const name of [
   "OPENAI_API_KEY",
   "AI_GATEWAY_API_KEY",
-  "OPENSKY_CUSTOM_API_KEY",
-  "OPENSKY_CUSTOM_BASE_URL",
+  "SKYFALL_CUSTOM_API_KEY",
+  "SKYFALL_CUSTOM_BASE_URL",
   "OPENROUTER_API_KEY",
   "DEEPSEEK_API_KEY",
   "TRUSTEDROUTER_API_KEY",
   "GEMINI_API_KEY",
   "HYPRLAND_INSTANCE_SIGNATURE",
-  "OPENSKY_MODEL",
+  "SKYFALL_MODEL",
 ])
   delete process.env[name];
 const output =
@@ -53,7 +64,7 @@ require("../app/login").Login.prototype.status = () => ({
   enabled: false,
   error: "",
 });
-// Every permission looks granted. Nothing asks the system or opens a page.
+// Show sample permissions without prompting or opening external pages.
 shell.openExternal = async () => {};
 if (process.platform === "darwin") {
   systemPreferences.getMediaAccessStatus = () => "granted";
@@ -63,6 +74,7 @@ fs.writeFileSync(
   path.join(dir, "preferences.json"),
   JSON.stringify({
     onboarded: true,
+    autoListen: false,
     provider: "chatgpt",
     models: { chatgpt: "gpt-6.1-terra" },
     model: "gpt-6.1-terra",
@@ -83,12 +95,15 @@ app
       const win = find(page);
       await win.webContents.executeJavaScript(code + ";0", true);
       await wait(1600);
-      const png = await win.webContents.capturePage();
+      const area = await win.webContents.executeJavaScript(
+        "(() => { const main = document.querySelector('main'); return {x: main.offsetLeft, y: main.offsetTop, width: main.offsetWidth, height: main.offsetHeight}; })()",
+      );
+      const png = await win.webContents.capturePage(area);
       if (png.isEmpty()) throw Error("Empty capture: " + name);
       fs.writeFileSync(path.join(output, name + ".png"), png.toPNG());
       console.log(name, png.getSize());
     }
-    await shot("bar", "bar", "input.blur()");
+    await shot("bar", "bar", "over = false; refresh(); input.blur()");
     await shot(
       "bar-typing",
       "bar",

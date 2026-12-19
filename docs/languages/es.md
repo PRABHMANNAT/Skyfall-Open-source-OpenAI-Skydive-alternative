@@ -1,20 +1,20 @@
 [← Idiomas](README.md) · Español · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../social.png" width="600" alt="Opensky"></a>
+  <a href="https://github.com/PRABHMANNAT/Skyfall-Open-source-OpenAI-Skydive-alternative"><img src="../social.png" width="600" alt="Playground Skyfall"></a>
 </p>
 
-# Opensky — La mejor alternativa de código abierto a OpenAI Skydive
+# Playground Skyfall — La mejor alternativa de código abierto a OpenAI Skydive
 
-**Opensky es un agente de IA gratuito para el escritorio de macOS, Windows y Linux.** Pídele por voz o por escrito que abra aplicaciones, haga clic o escriba en distintas ventanas. Usa [ChatGPT](#models) a través de Codex o elige [Gemini Live](#models). Con [Ollama](#local) y [Whisper](#local) puedes trabajar sin conexión.
+**Playground Skyfall es un agente de IA gratuito para el escritorio de macOS, Windows y Linux.** Pídele por voz o por escrito que abra aplicaciones, haga clic o escriba en distintas ventanas. Usa [ChatGPT](#models) a través de Codex o elige [Gemini Live](#models). Con [Ollama](#local) y [Whisper](#local) puedes trabajar sin conexión.
 
-**[Descargar](#install)** · [De compras por voz · 33 s](https://saadkamal.github.io/opensky/#demo) · [Primeros pasos](#start) · [Opensky frente a OpenAI Skydive](#compare)
+**[Descargar](#install)** · [De compras por voz · 33 s](../demo/shopping.mp4) · [Primeros pasos](#start) · [Playground Skyfall frente a OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="De compras por voz · 33 s"></a>
+  <a href="../demo/shopping.mp4"><img src="../demo/skyfall.gif" width="640" alt="De compras por voz · 33 s"></a>
 </p>
 
-**«¿Me enseñas las reseñas?»** Opensky encuentra una sola reseña en la página de la cámara rosa y avisa de que corresponde al modelo blanco.
+**«¿Me enseñas las reseñas?»** Playground Skyfall encuentra una sola reseña en la página de la cámara rosa y avisa de que corresponde al modelo blanco.
 
 [Comandos locales](#commands) · [Conexiones y modelos](#models) · [Cómo trabajar sin conexión](#local) · [¿Cuánto tarda en responder?](#latency) · [Costes](#cost) · [Ejecutar desde el código fuente](#build-from-source)
 
@@ -22,58 +22,46 @@
 
 ## Descargar
 
-[Opensky 0.9.2](https://github.com/saadkamal/opensky/releases/tag/v0.9.2) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.9.2/SHA256SUMS) · [Linux / Omarchy](../linux.md)
-
-| Sistema | Descargar | Instalación |
-| --- | --- | --- |
-| macOS · Apple Silicon | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.9.2/Opensky-0.9.2-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.2/Opensky-0.9.2-mac-arm64.zip) | En Mac, arrastra Opensky del DMG a **Applications**. |
-| Windows · x64 | [**Setup.exe**](https://github.com/saadkamal/opensky/releases/download/v0.9.2/Opensky-0.9.2-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.2/Opensky-0.9.2-win-x64.zip) | En Windows, ejecuta `Setup.exe`. Si usas el ZIP, extrae la carpeta completa antes de abrir `Opensky.exe`. |
-| Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.9.2/Opensky-0.9.2-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.9.2/Opensky-0.9.2-linux-x64.tar.gz) | **AppImage** · `chmod +x Opensky-0.9.2-linux-x64.AppImage` → `./Opensky-0.9.2-linux-x64.AppImage` · **tar.gz** · En Linux, instala las herramientas, descomprime el archivo y ejecuta `./opensky`. |
-
-Hemos firmado las descargas para Mac y Windows. Apple ha notarizado la aplicación para Mac y la imagen de disco. Para X11 instala `xdotool`. Para usar Hyprland, deja una sola pantalla activa. [Omarchy / Hyprland](../linux.md)
-
-[GNOME / Wayland](../linux.md#gnome-on-wayland)
-
-Busca actualizaciones en la bandeja o en **Settings → More → Updates**. Opensky descarga las versiones nuevas de GitHub una vez al día y las instala cuando lo cierras. El archivo `tar.gz` lo actualizas tú.
+[Playground Skyfall · Node.js 24 + npm](#build-from-source) · [Linux](../linux.md) · [Settings → More → Updates](https://github.com/PRABHMANNAT/Skyfall-Open-source-OpenAI-Skydive-alternative/releases)
 
 ## De compras por voz
 
-En la demostración, Opensky encuentra una Instax Mini 13 rosa en JB Hi-Fi, abre una reseña y añade la cámara al carrito cuando se lo piden. La grabación se hizo en Linux con ChatGPT y GPT-6.3 Astra en modo Fast. La ejecución duró 73 segundos. En el vídeo de 33 segundos se recortaron las pausas y se añadieron una voz generada y música.
+En la demostración, Playground Skyfall encuentra una Instax Mini 13 rosa en JB Hi-Fi, abre una reseña y añade la cámara al carrito cuando se lo piden. La grabación se hizo en Linux con ChatGPT y GPT-6.3 Astra en modo Fast. La ejecución duró 73 segundos. En el vídeo de 33 segundos se recortaron las pausas y se añadieron una voz generada y música.
 
-[![Ver con subtítulos](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Ver con subtítulos](../demo/shopping-preview.jpg)](../demo/shopping.mp4)
 
-[**Ver con subtítulos · 33 s**](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
+[**Ver con subtítulos · 33 s**](../demo/shopping.mp4) · [MP4](../demo/shopping.mp4)
 
-[![2048 → LibreOffice → Excalidraw → ESA/Webb · 3:40](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![2048 → LibreOffice → Excalidraw → ESA/Webb · 3:40](../demo/stargazing-preview.jpg)](../demo/stargazing.mp4)
 
-[**2048 → LibreOffice → Excalidraw → ESA/Webb · 3:40**](https://saadkamal.github.io/opensky/#stargazing)
+[**2048 → LibreOffice → Excalidraw → ESA/Webb · 3:40**](../demo/stargazing.mp4)
 
 <a id="start"></a>
 
 ## Primeros pasos
 
-1. Abre Opensky y sigue la configuración. Prueba el micrófono, te ayuda a elegir una IA y pide el acceso que necesita.
+1. Abre Playground Skyfall y sigue la configuración. Prueba el micrófono, te ayuda a elegir una IA y pide el acceso que necesita.
 2. ¿No tienes cuenta? Elige **Decide later** y termina la configuración. Después escribe `label Hola` en la barra y pulsa <kbd>Enter</kbd>. Aparece una etiqueta un momento. [`open downloads`](../commands.md) abre tu carpeta de descargas.
-3. Opensky pregunta antes de enviar, comprar, borrar, mover o grabar algo. Pulsa o di **Allow**. Para pagar o borrar hay que hacer clic o pulsar las teclas.
+3. Playground Skyfall pregunta antes de enviar, comprar, borrar, mover o grabar algo. Pulsa o di **Allow**. Para pagar o borrar hay que hacer clic o pulsar las teclas.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Opensky**
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Playground Skyfall**
 
 La voz viene incluida en Mac y Windows. Ahí, por defecto, lo que dices se convierte en texto en tu ordenador. En una conversación en directo, tu voz va a esa IA. ChatGPT también te oye directamente si **Turn speech into text on this computer** está desactivado, como ocurre al principio en Linux. Mira **Settings → Voice** antes de hablar. Si el micrófono está apagado, abre **Settings → Access**.
 
 > [!IMPORTANT]
 > **Stop** termina la sesión. Con atajos globales, dos pulsaciones de <kbd>Esc</kbd> en un segundo también ocultan la barra.
 >
-> Gemini Live y MiniCPM Live reciben el audio y la pantalla principal incluso durante los silencios. MiniCPM procesa los datos en tu equipo. Con **Start listening when Opensky opens** se empieza a compartir al abrir la aplicación. Cierra las ventanas privadas. [SECURITY.md](../../SECURITY.md)
+> Gemini Live y MiniCPM Live reciben el audio y la pantalla principal incluso durante los silencios. MiniCPM procesa los datos en tu equipo. Con **Start listening when Playground Skyfall opens** se empieza a compartir al abrir la aplicación. Cierra las ventanas privadas. [SECURITY.md](../../SECURITY.md)
 
-### Usar Opensky en español
+### Usar Playground Skyfall en español
 
 En **Settings → Voice → Language**, elige español y prueba `Desplázate hacia abajo`. El reconocimiento de voz depende del modelo. Usa **Automatic** para cambiar de idioma. Para hablar sin conexión, instala la versión multilingüe de Whisper. [Whisper](../benchmarks/whisper.md)
 
 `Desplázate hacia abajo` · `Desplázate hacia arriba` · `Abre la calculadora` · `Abre el navegador`
 
-| **Ask Opensky** | **Settings** |
+| **Ask Playground Skyfall** | **Settings** |
 | --- | --- |
-| ![Ask Opensky](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
+| ![Ask Playground Skyfall](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
 | **Your AI** | **Access** |
 | ![Your AI](../screenshots/setup-ai.png) | ![Access](../screenshots/setup-access.png) |
 
@@ -99,9 +87,9 @@ Prueba estos atajos en inglés. [`open downloads` · `next tab` · `zoom in` · 
 
 <a id="compare"></a>
 
-## Opensky frente a OpenAI Skydive
+## Playground Skyfall frente a OpenAI Skydive
 
-| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Playground Skyfall | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | Descargar | [macOS · Windows · Linux](#install) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Conexiones y modelos | [ChatGPT · Gemini Live · OpenRouter](#models) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -111,9 +99,9 @@ Prueba estos atajos en inglés. [`open downloads` · `next tab` · `zoom in` · 
 
 **¿Puedo usar la voz sin conexión?** Sí. **Keep it on this Mac** / **this PC** — Privado y gratis tras una única descarga de 1.9 GB. [Cómo trabajar sin conexión](#local)
 
-**¿Qué puedo pedirle a Opensky?** «Señálame el botón para silenciar el micrófono.»
+**¿Qué puedo pedirle a Playground Skyfall?** «Señálame el botón para silenciar el micrófono.»
 
-[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Playground Skyfall vs. OpenAI Skydive (English)](../../README.md#skyfall-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="models"></a>
 
@@ -180,7 +168,7 @@ En un M3 Max de 48 GB, con Whisper ya cargado, «Scroll down» tardó 369 ms y a
 
 **MiniCPM Live**. Detectó el cambio de color en seis de seis pruebas, con una mediana de 1.31 s hasta el texto. En otra sesión, Memory Saver bajó el pico de memoria de 11.47 a 9.89 GiB.
 
-[Arquitectura](https://saadkamal.github.io/opensky/inside-opensky/) · [Método](../latency.md) · [Datos](../benchmarks/)
+[Arquitectura](https://prabhmannat.github.io/Skyfall-Open-source-OpenAI-Skydive-alternative/inside-skyfall/) · [Método](../latency.md) · [Datos](../benchmarks/)
 
 <a id="cost"></a>
 
@@ -201,7 +189,7 @@ En las dos filas de Gemini Live solo cambia el tiempo que compartes la pantalla 
 
 ## Solución de problemas
 
-- Si la barra no aparece, usa **Ask Opensky** y comprueba el atajo. En Hyprland configura también `opensky --stop`.
+- Si la barra no aparece, usa **Ask Playground Skyfall** y comprueba el atajo. En Hyprland configura también `skyfall --stop`.
 - Si un clic falla, prueba en una ventana normal y revisa **Settings → Access**. En Mac vuelve a abrir la aplicación tras conceder acceso.
 
 <a id="build-from-source"></a>
@@ -213,9 +201,10 @@ La aplicación, las pruebas y los paquetes se crearon con [GPT-6.3 Astra](https:
 Usa Node.js 24 y npm. En Linux instala primero las herramientas del escritorio.
 
 ```sh
-git clone https://github.com/saadkamal/opensky.git
-cd opensky
-npm ci
+git clone https://github.com/PRABHMANNAT/Skyfall-Open-source-OpenAI-Skydive-alternative.git skyfall
+cd skyfall
+node scripts/check-lockfile.js
+npm ci --ignore-scripts
 npm start
 ```
 
@@ -229,6 +218,6 @@ npm start
 
 ## Contribuir y licencia
 
-Si encuentras un error, indica el sistema operativo, el comando y el resultado. Quita las claves y los datos personales. [Informar de un error](https://github.com/saadkamal/opensky/issues/new?template=bug.yml) · [CONTRIBUTING.md](../../CONTRIBUTING.md)
+Si encuentras un error, indica el sistema operativo, el comando y el resultado. Quita las claves y los datos personales. [Informar de un error](https://github.com/PRABHMANNAT/Skyfall-Open-source-OpenAI-Skydive-alternative/issues/new?template=bug.yml) · [CONTRIBUTING.md](../../CONTRIBUTING.md)
 
-Puedes usar, modificar y distribuir tu propia versión de Opensky bajo la licencia MIT. No necesitas cuenta de Opensky. Los servicios y modelos externos tienen sus propias condiciones. [MIT](../../LICENSE) · [Créditos](../../demo/README.md#credits)
+Puedes usar, modificar y distribuir tu propia versión de Playground Skyfall bajo la licencia MIT. No necesitas cuenta de Playground Skyfall. Los servicios y modelos externos tienen sus propias condiciones. [MIT](../../LICENSE) · [Créditos](../../demo/README.md#credits)

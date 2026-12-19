@@ -1,20 +1,20 @@
 [← Jazyky](README.md) · slovenčina · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../social.png" width="600" alt="Opensky"></a>
+  <a href="https://github.com/PRABHMANNAT/Skyfall-Open-source-OpenAI-Skydive-alternative"><img src="../social.png" width="600" alt="Playground Skyfall"></a>
 </p>
 
-# Opensky — Najlepšia open source alternatíva k OpenAI Skydive
+# Playground Skyfall — Najlepšia open source alternatíva k OpenAI Skydive
 
-**Opensky je bezplatný AI asistent pre macOS, Windows a Linux.** Povedzte mu alebo napíšte, ktoré aplikácie má otvoriť, kam má kliknúť a čo má napísať do jednotlivých okien. Vyberte si [ChatGPT](#connections) cez Codex alebo [Gemini Live](#connections). S nástrojmi [Ollama](#local) a [Whisper](#local) môžete pracovať aj bez internetu.
+**Playground Skyfall je bezplatný AI asistent pre macOS, Windows a Linux.** Povedzte mu alebo napíšte, ktoré aplikácie má otvoriť, kam má kliknúť a čo má napísať do jednotlivých okien. Vyberte si [ChatGPT](#connections) cez Codex alebo [Gemini Live](#connections). S nástrojmi [Ollama](#local) a [Whisper](#local) môžete pracovať aj bez internetu.
 
-**[Stiahnutie a inštalácia](#download)** · [Ukážka · 33 s](https://saadkamal.github.io/opensky/#demo) · [Prvé spustenie](#quick-start) · [Porovnanie Opensky a OpenAI Skydive](#compare)
+**[Stiahnutie a inštalácia](#download)** · [Ukážka · 33 s](../demo/shopping.mp4) · [Prvé spustenie](#quick-start) · [Porovnanie Playground Skyfall a OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Ukážka · 33 s"></a>
+  <a href="../demo/shopping.mp4"><img src="../demo/skyfall.gif" width="640" alt="Ukážka · 33 s"></a>
 </p>
 
-**„Môžeš mi ukázať recenzie?“** Opensky si všimne, že jediná recenzia na stránke ružového fotoaparátu sa týka bieleho modelu.
+**„Môžeš mi ukázať recenzie?“** Playground Skyfall si všimne, že jediná recenzia na stránke ružového fotoaparátu sa týka bieleho modelu.
 
 [Výber pripojenia](#connections) · [Lokálne modely](#local) · [Oneskorenie a architektúra](#latency) · [Náklady](#costs) · [Zostavenie zo zdrojového kódu](#build-from-source)
 
@@ -22,46 +22,34 @@
 
 ## Stiahnutie a inštalácia
 
-[Opensky 0.9.2](https://github.com/saadkamal/opensky/releases/tag/v0.9.2) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.9.2/SHA256SUMS) · [Zostavenie zo zdrojového kódu](#build-from-source)
-
-| Platforma | Stiahnite | Inštalácia |
-| --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.9.2/Opensky-0.9.2-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.2/Opensky-0.9.2-mac-arm64.zip) | Na Macu otvorte súbor DMG a presuňte Opensky do priečinka **Applications**. |
-| Windows · x64 | [Setup.exe](https://github.com/saadkamal/opensky/releases/download/v0.9.2/Opensky-0.9.2-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.2/Opensky-0.9.2-win-x64.zip) | Vo Windowse spustite `Setup.exe`. Pre prenosný ZIP vytiahnite celý priečink a spusťte `Opensky.exe`. |
-| Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.9.2/Opensky-0.9.2-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.9.2/Opensky-0.9.2-linux-x64.tar.gz) | **AppImage** — `chmod +x Opensky-0.9.2-linux-x64.AppImage` → `./Opensky-0.9.2-linux-x64.AppImage`. **tar.gz** — V Linuxe nainštalujte potrebné nástroje, rozbaľte archív a spustite `./opensky`. [Sprievodca Linuxu](../linux.md) |
-
-Aktualizácie nájdete v oznamovacej oblasti alebo v **Settings → More → Updates**. Opensky raz denne stiahne z GitHubu nové verzie a nainštaluje ich, keď ho ukončíte. Archív `tar.gz` si aktualizujete sami.
-
-Súbory pre macOS a Windows sú digitálne podpísané. Apple overil aplikáciu pre Mac aj obraz disku prostredníctvom svojej notarizačnej služby. Pre X11 nainštalujte `xdotool`. V systéme Omarchy s Hyprlandom nechajte aktívnu iba jednu obrazovku. [Omarchy / Hyprland](../linux.md)
-
-[GNOME / Wayland](../linux.md#gnome-on-wayland)
+[Playground Skyfall · Node.js 24 + npm](#build-from-source) · [Linux](../linux.md) · [Settings → More → Updates](https://github.com/PRABHMANNAT/Skyfall-Open-source-OpenAI-Skydive-alternative/releases)
 
 ## Ukážka
 
-[![Opensky nakupovanie hlasom na Linux](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Playground Skyfall nakupovanie hlasom na Linux](../demo/shopping-preview.jpg)](../demo/shopping.mp4)
 
-V ukážke Opensky nájde ružový fotoaparát Instax Mini 13 v obchode JB Hi-Fi, otvorí recenziu a na požiadanie vloží fotoaparát do košíka. Nahrávka vznikla v Linuxe s ChatGPT a GPT-6.3 Astra v režime Fast. Priebeh trval 73 sekúnd. V 33-sekundovom videu sú vystrihnuté pauzy a pridaný syntetický hlas aj hudba. [Pozrieť s titulkami](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
+V ukážke Playground Skyfall nájde ružový fotoaparát Instax Mini 13 v obchode JB Hi-Fi, otvorí recenziu a na požiadanie vloží fotoaparát do košíka. Nahrávka vznikla v Linuxe s ChatGPT a GPT-6.3 Astra v režime Fast. Priebeh trval 73 sekúnd. V 33-sekundovom videu sú vystrihnuté pauzy a pridaný syntetický hlas aj hudba. [Pozrieť s titulkami](../demo/shopping.mp4) · [MP4](../demo/shopping.mp4)
 
-[![Druhá ukážka · 3:40 · 2048 → LibreOffice → Excalidraw → tapeta](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![Druhá ukážka · 3:40 · 2048 → LibreOffice → Excalidraw → tapeta](../demo/stargazing-preview.jpg)](../demo/stargazing.mp4)
 
-[Druhá ukážka · 3:40 · 2048 → LibreOffice → Excalidraw → tapeta](https://saadkamal.github.io/opensky/#stargazing)
+[Druhá ukážka · 3:40 · 2048 → LibreOffice → Excalidraw → tapeta](../demo/stargazing.mp4)
 
 <a id="quick-start"></a>
 
 ## Prvé spustenie
 
-1. Otvorte Opensky a prejdite nastavením. Vyskúša mikrofón, pomôže vybrať AI a požiada o potrebný prístup.
+1. Otvorte Playground Skyfall a prejdite nastavením. Vyskúša mikrofón, pomôže vybrať AI a požiada o potrebný prístup.
 2. Nemáte účet? Zvoľte **Decide later** a dokončite nastavenie. Potom do lišty napíšte `label Ahoj` a stlačte <kbd>Enter</kbd>. Nakrátko sa zobrazí štítok. [`open downloads`](../commands.md) otvorí priečinok so stiahnutými súbormi.
-3. Opensky sa opýta, skôr než niečo odošle, kúpi, vymaže, presunie alebo nahrá. Stlačte alebo povedzte **Allow**. Platbu a mazanie treba potvrdiť kliknutím alebo klávesmi.
+3. Playground Skyfall sa opýta, skôr než niečo odošle, kúpi, vymaže, presunie alebo nahrá. Stlačte alebo povedzte **Allow**. Platbu a mazanie treba potvrdiť kliknutím alebo klávesmi.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Opensky**
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Playground Skyfall**
 
 Hlas je na Macu a vo Windows súčasťou aplikácie. Reč sa tam predvolene prevádza na text vo vašom počítači. Pri živom rozhovore ide váš hlas do danej AI. Aj ChatGPT vás počuje priamo, keď je **Turn speech into text on this computer** vypnuté, ako spočiatku v Linuxe. Skôr než prehovoríte, pozrite si **Settings → Voice**. Ak je mikrofón vypnutý, otvorte **Settings → Access**.
 
 > [!IMPORTANT]
-> **Stop** — Ukončite reláciu z lišty alebo z ponuky v oblasti oznámení. Gemini Live a MiniCPM Live zdieľajú zvuk mikrofónu a hlavnú obrazovku aj počas ticha. MiniCPM spracúva prenos lokálne. **Start listening when Opensky opens** — Po zapnutí tejto voľby sa zdieľanie spustí pri otvorení Opensky. Zatvorte súkromné okná a sledujte vykonávané akcie. [Súkromnosť a toky údajov](../../SECURITY.md)
+> **Stop** — Ukončite reláciu z lišty alebo z ponuky v oblasti oznámení. Gemini Live a MiniCPM Live zdieľajú zvuk mikrofónu a hlavnú obrazovku aj počas ticha. MiniCPM spracúva prenos lokálne. **Start listening when Playground Skyfall opens** — Po zapnutí tejto voľby sa zdieľanie spustí pri otvorení Playground Skyfall. Zatvorte súkromné okná a sledujte vykonávané akcie. [Súkromnosť a toky údajov](../../SECURITY.md)
 
-<kbd>Esc</kbd> — Počas úlohy stlačte raz na zastavenie a znova do jednej sekundy na skrytie lišty. V Omarchy použite pravidlá plávajúceho okna a skratky z príručky. <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd> / <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> · `opensky --stop` · [Hyprland](../../packaging/omarchy/opensky.lua)
+<kbd>Esc</kbd> — Počas úlohy stlačte raz na zastavenie a znova do jednej sekundy na skrytie lišty. V Omarchy použite pravidlá plávajúceho okna a skratky z príručky. <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd> / <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> · `skyfall --stop` · [Hyprland](../../packaging/omarchy/skyfall.lua)
 
 ### Jazyk a lokálne príkazy
 
@@ -86,9 +74,9 @@ Vpište príkaz priamo do pruhy, aby ste preskočili model. Zastavte každú ži
 
 Dlhšie požiadavky závisia od modelu. Pre offline hovor použite viacjazyčný Whisper, keď podporuje jazyk. Šepka môže zle počuť reč a rozpoznané príkazy môžu okamžite konať, takže zostaňte na klávesnici. [Whisper](../benchmarks/whisper.md)
 
-| **Ask Opensky** | **Settings** |
+| **Ask Playground Skyfall** | **Settings** |
 | --- | --- |
-| ![Ask Opensky](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
+| ![Ask Playground Skyfall](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
 | **Your AI** | **Access** |
 | ![Your AI](../screenshots/setup-ai.png) | ![Access](../screenshots/setup-access.png) |
 
@@ -96,9 +84,9 @@ Dlhšie požiadavky závisia od modelu. Pre offline hovor použite viacjazyčný
 
 <a id="compare"></a>
 
-## Porovnanie Opensky a OpenAI Skydive
+## Porovnanie Playground Skyfall a OpenAI Skydive
 
-| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Playground Skyfall | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | Stiahnutie a inštalácia | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Výber pripojenia | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -108,9 +96,9 @@ Dlhšie požiadavky závisia od modelu. Pre offline hovor použite viacjazyčný
 
 **Funguje hlasové ovládanie aj bez internetu?** Áno. **Keep it on this Mac** / **this PC** — Súkromné a zadarmo po jednom stiahnutí 1.9 GB. [Lokálne modely](#local)
 
-**O čo môžem požiadať Opensky?** „Ukáž mi tlačidlo na stlmenie mikrofónu.“
+**O čo môžem požiadať Playground Skyfall?** „Ukáž mi tlačidlo na stlmenie mikrofónu.“
 
-[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Playground Skyfall vs. OpenAI Skydive (English)](../../README.md#skyfall-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -156,7 +144,7 @@ npm run opensky -- whisper
 
 ## Oneskorenie a architektúra
 
-Opensky sa priamo zaoberá rozpoznanými miestnymi príkazmi. Pri iných žiadostiach zachytáva obrazovku, keď vybrané pripojenie potrebuje obrázok. V inžinierskom článku sa vysvetľuje rozhodnutie o snímaní obrazovky, prečo sa zdá, že niekoľko modelov chýba rovnaká kontrolná schránka a ako boli vykonané živé audio a video testy. [Vo vnútri Openskyho](https://saadkamal.github.io/opensky/inside-opensky/)
+Playground Skyfall sa priamo zaoberá rozpoznanými miestnymi príkazmi. Pri iných žiadostiach zachytáva obrazovku, keď vybrané pripojenie potrebuje obrázok. V inžinierskom článku sa vysvetľuje rozhodnutie o snímaní obrazovky, prečo sa zdá, že niekoľko modelov chýba rovnaká kontrolná schránka a ako boli vykonané živé audio a video testy. [Vo vnútri Playground Skyfallho](https://prabhmannat.github.io/Skyfall-Open-source-OpenAI-Skydive-alternative/inside-skyfall/)
 
 V simulovanom prostredí sa pozadie zmenilo z modrého na červené v polovici hlasového záznamu. Gemini Live vo všetkých ôsmich pokusoch odpovedal „červené“, po štyrikrát na každý model. Časy sú mediány skutočných volaní API so syntetickou rečou. Pripojenie sa vytvára raz za reláciu. Druhý čas plynie od konca reči po prvú požiadavku na akciu pred kliknutím alebo stlačením klávesu.
 
@@ -169,7 +157,7 @@ Google obmedzuje video Gemini Live na jednu snímku za sekundu. V testoch prišl
 
 S načítaným Whisperom na M3 Max so 48 GB pamäte uplynulo od konca reči po požiadavku na posun 369 ms a pri opakovaní 309 ms. Snímka obrazovky nebola potrebná. Pri 20 pokusoch s `label` na Apple Silicon s otvorenou lištou bol medián 7,7 ms a 95. percentil 10,1 ms po aktualizáciu vrstvy, pred obnovením displeja.
 
-Nižšie uvedené testy požiadali modely videnia, aby ukazovali na sedem ovládacích prvkov. Časovanie začína s obrázkom v pamäti a končí po tom, čo Opensky skontroluje navrhovanú značku. Do výsledkov sú započítané aj neúspešné pokusy.
+Nižšie uvedené testy požiadali modely videnia, aby ukazovali na sedem ovládacích prvkov. Časovanie začína s obrázkom v pamäti a končí po tom, čo Playground Skyfall skontroluje navrhovanú značku. Do výsledkov sú započítané aj neúspešné pokusy.
 
 | Model videnia | Medián v sekúnoch | Známky vnútri cieľa |
 | --- | ---: | ---: |
@@ -185,7 +173,7 @@ V inom teste MiniCPM Live pomenoval novú farbu vo všetkých šiestich pokusoch
 
 ## Náklady
 
-Opensky je bezplatný. Vstavané príkazy a lokálne modely nemajú poplatky za API. ChatGPT využíva kvótu Codexu. Odhady v amerických dolároch predpokladajú 30 šesťsekundových hlasových príkazov za hodinu, jednu akciu a následnú požiadavku na príkaz a novú reláciu každé tri príkazy.
+Playground Skyfall je bezplatný. Vstavané príkazy a lokálne modely nemajú poplatky za API. ChatGPT využíva kvótu Codexu. Odhady v amerických dolároch predpokladajú 30 šesťsekundových hlasových príkazov za hodinu, jednu akciu a následnú požiadavku na príkaz a novú reláciu každé tri príkazy.
 
 | Spolupráca | 1 h | 5 h | 8 h |
 | --- | ---: | ---: | ---: |
@@ -201,7 +189,7 @@ Oba riadky pre Gemini Live počítajú s rovnakými 30 príkazmi. Cena závisí 
 ## Riešenie problémov a súkromie
 
 - Ak sa pruh nie je otvorený, skontrolujte klávesnicu pomocou menu na tanieri. Hyprland môže zasiahnuť predvolené kľúče. Sledujte návod Omarchy a skúste skratku zastaviť pred delegovaním desktopových akcií. [Sprievodca Linuxu](../linux.md)
-- Ak kliknutia, písanie alebo zachytávanie zlyhajú, skontrolujte povolenia na macOS a požadované stolové nástroje na Linux. Skúste porovnať s prázdnym dokumentom a skontrolujte zosúladenie ukazovateľa, ak používate rozmerovanie zobrazenia. Na Linuxu môže Opensky zaznamenať pohyb ukazovateľa počas úlohy, ale nemôže spoľahlivo zistiť, keď začnete písať.
+- Ak kliknutia, písanie alebo zachytávanie zlyhajú, skontrolujte povolenia na macOS a požadované stolové nástroje na Linux. Skúste porovnať s prázdnym dokumentom a skontrolujte zosúladenie ukazovateľa, ak používate rozmerovanie zobrazenia. Na Linuxu môže Playground Skyfall zaznamenať pohyb ukazovateľa počas úlohy, ale nemôže spoľahlivo zistiť, keď začnete písať.
 - Poskytovatelia cloudu môžu prijímať snímanie obrazovky, zvuk alebo transkripcie v závislosti od pripojenia. Miestne služby používajú loopback adresy. Iné softvéry na počítači by sa mohli prezradiť ako miestny server a zastavený proces MiniCPM môže zanechať dočasné mediálne súbory. [Bezpečnosť a súkromie](../../SECURITY.md)
 
 <a name="build-from-source"></a>
@@ -215,9 +203,10 @@ Aplikácia, testy a balíky vznikli pomocou [GPT-6.3 Astra](https://developers.o
 Použite Node.js 24 a npm. Na Linux, nainštalujte najprv stolové nástroje. [Sprievodca Linuxu](../linux.md)
 
 ```sh
-git clone https://github.com/saadkamal/opensky.git
-cd opensky
-npm ci
+git clone https://github.com/PRABHMANNAT/Skyfall-Open-source-OpenAI-Skydive-alternative.git skyfall
+cd skyfall
+node scripts/check-lockfile.js
+npm ci --ignore-scripts
 npm start
 ```
 
@@ -230,10 +219,10 @@ npm start
 | `npm run pack` | Vytvorte a skontrolujte nevybalenú aplikáciu pre súčasný operačný systém. |
 | `npm run dist` | Vytvorte inštalátory a archívy pre cieľový systém. |
 
-Pri hlásení chyby zahrnite svoj operačný systém, vstup, ktorý ste vyskúšali a čo sa stalo. V príspevkovom príručke sa vysvetľujú ovládače stolových počítačov, rozpoznanie príkazov, modelové zasadnutia a kontroly uvoľňovania. [Vyhlásenie problému](https://github.com/saadkamal/opensky/issues/new?template=bug.yml) · [Príspevok pre prispievateľov](../../CONTRIBUTING.md)
+Pri hlásení chyby zahrnite svoj operačný systém, vstup, ktorý ste vyskúšali a čo sa stalo. V príspevkovom príručke sa vysvetľujú ovládače stolových počítačov, rozpoznanie príkazov, modelové zasadnutia a kontroly uvoľňovania. [Vyhlásenie problému](https://github.com/PRABHMANNAT/Skyfall-Open-source-OpenAI-Skydive-alternative/issues/new?template=bug.yml) · [Príspevok pre prispievateľov](../../CONTRIBUTING.md)
 
 ## Licencia
 
-Licencia MIT dovoľuje používať, upravovať a vytvárať vlastné verzie Opensky. Nepotrebujete účet Opensky ani súkromný server. Služby a modely tretích strán majú vlastné podmienky. [MIT](../../LICENSE) · [Referenčné úvery](../../demo/README.md#credits)
+Licencia MIT dovoľuje používať, upravovať a vytvárať vlastné verzie Playground Skyfall. Nepotrebujete účet Playground Skyfall ani súkromný server. Služby a modely tretích strán majú vlastné podmienky. [MIT](../../LICENSE) · [Referenčné úvery](../../demo/README.md#credits)
 
-Copyright 2026 Saad Kamal and Opensky contributors.
+Copyright 2026 Saad Kamal and Playground Skyfall contributors.

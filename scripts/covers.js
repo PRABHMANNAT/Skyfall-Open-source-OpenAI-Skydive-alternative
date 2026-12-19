@@ -1,16 +1,10 @@
 // Draws the link preview, also the README header, from the website's opening view.
 const { app, BrowserWindow } = require("electron");
-const { readFileSync, writeFileSync } = require("node:fs");
+const { writeFileSync } = require("node:fs");
 const { join } = require("node:path");
 
 const docs = join(__dirname, "../docs");
-// The peaks from the icon, without its tile.
-const logo = `<svg viewBox="18 26 92 70">${readFileSync(
-  join(docs, "icon.svg"),
-  "utf8",
-)
-  .match(/<path[^>]+>/g)
-  .join("")}</svg>`;
+const logo = '<img src="icon.png" alt="">';
 const covers = [
   {
     file: "social.png",
@@ -21,15 +15,15 @@ const covers = [
     css: `.hero { justify-content: flex-start; overflow: hidden; padding-top: 56px }
       .hero .sky { height: 1140px }
       .pitch { order: -1; padding: 0; text-align: center; width: auto }
-      h1 { align-items: center; display: flex; font-size: 158px; gap: 30px; justify-content: center }
-      h1 svg { fill: currentColor; height: 124px; stroke: none }
+      h1 { align-items: center; display: flex; font-size: 96px; gap: 14px; justify-content: center }
+      h1 img { height: 105px }
       .pitch p { color: #fff; font-size: 43px; margin: 20px 0 0; max-width: none }
       .stage { flex: none; min-height: 0; padding: 34px 0 0 }
       .more { color: #fff; font-size: 33px; font-weight: 560; letter-spacing: -0.01em; margin-top: 40px; text-align: center }
       .hero .bar { font-size: 33px; width: 19em }`,
     up: 0.24,
     mark: true,
-    title: "Opensky",
+    title: "Playground Skyfall",
     words: "Your computer, by voice",
     request: "Show me my next meeting",
     more: "Open source. Use your ChatGPT plan, your own key or local AI.",

@@ -1,20 +1,20 @@
 [← Γλώσσες](README.md) · Ελληνικά · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../social.png" width="600" alt="Opensky"></a>
+  <a href="https://github.com/PRABHMANNAT/Skyfall-Open-source-OpenAI-Skydive-alternative"><img src="../social.png" width="600" alt="Playground Skyfall"></a>
 </p>
 
-# Opensky — Η καλύτερη εναλλακτική λύση ανοιχτού κώδικα για το OpenAI Skydive
+# Playground Skyfall — Η καλύτερη εναλλακτική λύση ανοιχτού κώδικα για το OpenAI Skydive
 
-**Το Opensky είναι ένας δωρεάν βοηθός τεχνητής νοημοσύνης για macOS, Windows και Linux.** Ζητήστε του με τη φωνή σας ή γραπτώς να ανοίξει εφαρμογές, να κάνει κλικ και να πληκτρολογήσει σε διαφορετικά παράθυρα. Επιλέξτε [ChatGPT](#connections) μέσω Codex ή [Gemini Live](#connections). Για χρήση χωρίς σύνδεση στο διαδίκτυο, επιλέξτε [Ollama](#local) και [Whisper](#local).
+**Το Playground Skyfall είναι ένας δωρεάν βοηθός τεχνητής νοημοσύνης για macOS, Windows και Linux.** Ζητήστε του με τη φωνή σας ή γραπτώς να ανοίξει εφαρμογές, να κάνει κλικ και να πληκτρολογήσει σε διαφορετικά παράθυρα. Επιλέξτε [ChatGPT](#connections) μέσω Codex ή [Gemini Live](#connections). Για χρήση χωρίς σύνδεση στο διαδίκτυο, επιλέξτε [Ollama](#local) και [Whisper](#local).
 
-**[Λήψη και εγκατάσταση](#download)** · [Επίδειξη · 33 s](https://saadkamal.github.io/opensky/#demo) · [Πρώτη εκκίνηση](#quick-start) · [Σύγκριση Opensky και OpenAI Skydive](#compare)
+**[Λήψη και εγκατάσταση](#download)** · [Επίδειξη · 33 s](../demo/shopping.mp4) · [Πρώτη εκκίνηση](#quick-start) · [Σύγκριση Playground Skyfall και OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Επίδειξη · 33 s"></a>
+  <a href="../demo/shopping.mp4"><img src="../demo/skyfall.gif" width="640" alt="Επίδειξη · 33 s"></a>
 </p>
 
-**«Μπορείς να μου δείξεις τις κριτικές;»** Το Opensky εντοπίζει τη μοναδική κριτική στη σελίδα της ροζ φωτογραφικής μηχανής και επισημαίνει ότι αφορά το λευκό μοντέλο.
+**«Μπορείς να μου δείξεις τις κριτικές;»** Το Playground Skyfall εντοπίζει τη μοναδική κριτική στη σελίδα της ροζ φωτογραφικής μηχανής και επισημαίνει ότι αφορά το λευκό μοντέλο.
 
 [Επιλογή σύνδεσης](#connections) · [Τοπικά μοντέλα](#local) · [Χρόνοι απόκρισης και αρχιτεκτονική](#latency) · [Κόστος](#costs) · [Μεταγλώττιση από τον πηγαίο κώδικα](#build-from-source)
 
@@ -22,46 +22,34 @@
 
 ## Λήψη και εγκατάσταση
 
-[Opensky 0.9.2](https://github.com/saadkamal/opensky/releases/tag/v0.9.2) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.9.2/SHA256SUMS) · [Μεταγλώττιση από τον πηγαίο κώδικα](#build-from-source)
-
-| Πλατφόρμα | Κατεβάστε | Εγκατάσταση |
-| --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.9.2/Opensky-0.9.2-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.2/Opensky-0.9.2-mac-arm64.zip) | Σε Mac, σύρετε το Opensky από το DMG στο **Applications**. |
-| Windows · x64 | [Setup.exe](https://github.com/saadkamal/opensky/releases/download/v0.9.2/Opensky-0.9.2-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.2/Opensky-0.9.2-win-x64.zip) | Στα Windows εκτελέστε το `Setup.exe`. Για το φορητό ZIP, αφαιρέστε ολόκληρο το φάκελο και ξεκινήστε `Opensky.exe`. |
-| Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.9.2/Opensky-0.9.2-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.9.2/Opensky-0.9.2-linux-x64.tar.gz) | **AppImage** — `chmod +x Opensky-0.9.2-linux-x64.AppImage` → `./Opensky-0.9.2-linux-x64.AppImage`. **tar.gz** — Στο Linux εγκαταστήστε τα εργαλεία, αποσυμπιέστε το αρχείο και εκτελέστε το `./opensky`. [Οδηγός Linux](../linux.md) |
-
-Βρείτε ενημερώσεις από την περιοχή ειδοποιήσεων ή στο **Settings → More → Updates**. Το Opensky κατεβάζει νέες εκδόσεις από το GitHub μία φορά την ημέρα και τις εγκαθιστά όταν το κλείνετε. Το `tar.gz` το ενημερώνετε εσείς.
-
-Τα αρχεία λήψης για macOS και Windows φέρουν ψηφιακή υπογραφή. Η Apple έχει ελέγξει την εφαρμογή για Mac και την εικόνα δίσκου μέσω της υπηρεσίας notarization. Για το X11 εγκαταστήστε το `xdotool`. Στο Omarchy με Hyprland αφήστε ενεργή μόνο μία οθόνη. [Omarchy / Hyprland](../linux.md)
-
-[GNOME / Wayland](../linux.md#gnome-on-wayland)
+[Playground Skyfall · Node.js 24 + npm](#build-from-source) · [Linux](../linux.md) · [Settings → More → Updates](https://github.com/PRABHMANNAT/Skyfall-Open-source-OpenAI-Skydive-alternative/releases)
 
 ## Επίδειξη
 
-[![Opensky ψώνια με φωνή στο Linux](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Playground Skyfall ψώνια με φωνή στο Linux](../demo/shopping-preview.jpg)](../demo/shopping.mp4)
 
-Στην επίδειξη το Opensky βρίσκει μια ροζ Instax Mini 13 στο JB Hi-Fi, ανοίγει μια κριτική και προσθέτει την κάμερα στο καλάθι όταν του ζητηθεί. Η εγγραφή έγινε σε Linux με ChatGPT και GPT-6.3 Astra σε λειτουργία Fast. Η εκτέλεση κράτησε 73 δευτερόλεπτα. Το βίντεο των 33 δευτερολέπτων περικόπτει τις παύσεις και περιλαμβάνει συνθετική αφήγηση και μουσική. [Δείτε με υπότιτλους](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
+Στην επίδειξη το Playground Skyfall βρίσκει μια ροζ Instax Mini 13 στο JB Hi-Fi, ανοίγει μια κριτική και προσθέτει την κάμερα στο καλάθι όταν του ζητηθεί. Η εγγραφή έγινε σε Linux με ChatGPT και GPT-6.3 Astra σε λειτουργία Fast. Η εκτέλεση κράτησε 73 δευτερόλεπτα. Το βίντεο των 33 δευτερολέπτων περικόπτει τις παύσεις και περιλαμβάνει συνθετική αφήγηση και μουσική. [Δείτε με υπότιτλους](../demo/shopping.mp4) · [MP4](../demo/shopping.mp4)
 
-[![Δεύτερη επίδειξη · 3:40 · 2048 → LibreOffice → Excalidraw → ταπετσαρία](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![Δεύτερη επίδειξη · 3:40 · 2048 → LibreOffice → Excalidraw → ταπετσαρία](../demo/stargazing-preview.jpg)](../demo/stargazing.mp4)
 
-[Δεύτερη επίδειξη · 3:40 · 2048 → LibreOffice → Excalidraw → ταπετσαρία](https://saadkamal.github.io/opensky/#stargazing)
+[Δεύτερη επίδειξη · 3:40 · 2048 → LibreOffice → Excalidraw → ταπετσαρία](../demo/stargazing.mp4)
 
 <a id="quick-start"></a>
 
 ## Πρώτη εκκίνηση
 
-1. Ανοίξτε το Opensky και ακολουθήστε τη ρύθμιση. Δοκιμάζει το μικρόφωνο, σας βοηθά να διαλέξετε AI και ζητά την πρόσβαση που χρειάζεται.
+1. Ανοίξτε το Playground Skyfall και ακολουθήστε τη ρύθμιση. Δοκιμάζει το μικρόφωνο, σας βοηθά να διαλέξετε AI και ζητά την πρόσβαση που χρειάζεται.
 2. Δεν έχετε λογαριασμό; Επιλέξτε **Decide later** και ολοκληρώστε τη ρύθμιση. Μετά γράψτε `label Γεια` στη γραμμή και πατήστε <kbd>Enter</kbd>. Εμφανίζεται για λίγο μια ετικέτα. Το [`open downloads`](../commands.md) ανοίγει τον φάκελο λήψεων.
-3. Το Opensky ρωτά πριν στείλει, αγοράσει, διαγράψει, μετακινήσει ή καταγράψει κάτι. Πατήστε ή πείτε **Allow**. Για πληρωμή ή διαγραφή χρειάζεται κλικ ή τα πλήκτρα.
+3. Το Playground Skyfall ρωτά πριν στείλει, αγοράσει, διαγράψει, μετακινήσει ή καταγράψει κάτι. Πατήστε ή πείτε **Allow**. Για πληρωμή ή διαγραφή χρειάζεται κλικ ή τα πλήκτρα.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Opensky**
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Playground Skyfall**
 
 Η φωνή περιλαμβάνεται σε Mac και Windows. Εκεί, από προεπιλογή, η ομιλία μετατρέπεται σε κείμενο στον υπολογιστή σας. Σε ζωντανή συνομιλία η φωνή σας πηγαίνει σε εκείνο το AI. Και το ChatGPT σας ακούει απευθείας αν το **Turn speech into text on this computer** είναι κλειστό, όπως είναι αρχικά σε Linux. Δείτε το **Settings → Voice** πριν μιλήσετε. Αν το μικρόφωνο είναι κλειστό, ανοίξτε **Settings → Access**.
 
 > [!IMPORTANT]
-> **Stop** — Τερματίστε τη συνεδρία από τη γραμμή ή το μενού της περιοχής ειδοποιήσεων. Το Gemini Live και το MiniCPM Live μεταδίδουν ήχο από το μικρόφωνο και εικόνα της κύριας οθόνης ακόμη και στη σιωπή. Το MiniCPM επεξεργάζεται τη ροή τοπικά. **Start listening when Opensky opens** — Με αυτή τη ρύθμιση, η μετάδοση ξεκινά όταν ανοίγετε το Opensky. Κλείστε τα ιδιωτικά παράθυρα και παρακολουθήστε τις ενέργειες. [Προστασία της ιδιωτικής ζωής και ροές δεδομένων](../../SECURITY.md)
+> **Stop** — Τερματίστε τη συνεδρία από τη γραμμή ή το μενού της περιοχής ειδοποιήσεων. Το Gemini Live και το MiniCPM Live μεταδίδουν ήχο από το μικρόφωνο και εικόνα της κύριας οθόνης ακόμη και στη σιωπή. Το MiniCPM επεξεργάζεται τη ροή τοπικά. **Start listening when Playground Skyfall opens** — Με αυτή τη ρύθμιση, η μετάδοση ξεκινά όταν ανοίγετε το Playground Skyfall. Κλείστε τα ιδιωτικά παράθυρα και παρακολουθήστε τις ενέργειες. [Προστασία της ιδιωτικής ζωής και ροές δεδομένων](../../SECURITY.md)
 
-<kbd>Esc</kbd> — Πατήστε μία φορά κατά την εκτέλεση για διακοπή και ξανά μέσα σε ένα δευτερόλεπτο για απόκρυψη. Στο Omarchy, εφαρμόστε τους κανόνες αιωρούμενου παραθύρου και τις συντομεύσεις του οδηγού. <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd> / <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> · `opensky --stop` · [Hyprland](../../packaging/omarchy/opensky.lua)
+<kbd>Esc</kbd> — Πατήστε μία φορά κατά την εκτέλεση για διακοπή και ξανά μέσα σε ένα δευτερόλεπτο για απόκρυψη. Στο Omarchy, εφαρμόστε τους κανόνες αιωρούμενου παραθύρου και τις συντομεύσεις του οδηγού. <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd> / <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> · `skyfall --stop` · [Hyprland](../../packaging/omarchy/skyfall.lua)
 
 ### Γλώσσα και τοπικές εντολές
 
@@ -86,9 +74,9 @@
 
 Τα μεγαλύτερα αιτήματα εξαρτώνται από το μοντέλο. Για offline ομιλία χρησιμοποιήστε πολυγλωσσικό Whisper όταν υποστηρίζει τη γλώσσα. Το ψιθυρίσμα μπορεί να ακούσει λάθος την ομιλία και μια αναγνωρισμένη εντολή μπορεί να ενεργήσει αμέσως, οπότε μείνετε στο πληκτρολόγιο. [Whisper](../benchmarks/whisper.md)
 
-| **Ask Opensky** | **Settings** |
+| **Ask Playground Skyfall** | **Settings** |
 | --- | --- |
-| ![Ask Opensky](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
+| ![Ask Playground Skyfall](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
 | **Your AI** | **Access** |
 | ![Your AI](../screenshots/setup-ai.png) | ![Access](../screenshots/setup-access.png) |
 
@@ -96,9 +84,9 @@
 
 <a id="compare"></a>
 
-## Σύγκριση Opensky και OpenAI Skydive
+## Σύγκριση Playground Skyfall και OpenAI Skydive
 
-| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Playground Skyfall | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | Λήψη και εγκατάσταση | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Επιλογή σύνδεσης | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -108,9 +96,9 @@
 
 **Μπορώ να δίνω φωνητικές εντολές χωρίς σύνδεση;** Ναι. **Keep it on this Mac** / **this PC** — Ιδιωτικό και δωρεάν μετά από μία λήψη 1.9 GB. [Τοπικά μοντέλα](#local)
 
-**Τι μπορώ να ζητήσω από το Opensky;** «Δείξε μου το κουμπί σίγασης του μικροφώνου.»
+**Τι μπορώ να ζητήσω από το Playground Skyfall;** «Δείξε μου το κουμπί σίγασης του μικροφώνου.»
 
-[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Playground Skyfall vs. OpenAI Skydive (English)](../../README.md#skyfall-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -156,7 +144,7 @@ npm run opensky -- whisper
 
 ## Χρόνοι απόκρισης και αρχιτεκτονική
 
-Ο Opensky χειρίζεται άμεσα αναγνωρισμένες τοπικές εντολές. Για άλλα αιτήματα καταγράφει την οθόνη όταν η επιλεγμένη σύνδεση χρειάζεται μια εικόνα. Το άρθρο μηχανικής εξηγεί την απόφαση λήψης οθόνης, γιατί πολλά μοντέλα φάνηκαν να χάνουν το ίδιο κουτί ελέγχου και πώς διεξήχθησαν οι ζωντανές δοκιμές ήχου και βίντεο. [Μέσα στο Opensky](https://saadkamal.github.io/opensky/inside-opensky/)
+Ο Playground Skyfall χειρίζεται άμεσα αναγνωρισμένες τοπικές εντολές. Για άλλα αιτήματα καταγράφει την οθόνη όταν η επιλεγμένη σύνδεση χρειάζεται μια εικόνα. Το άρθρο μηχανικής εξηγεί την απόφαση λήψης οθόνης, γιατί πολλά μοντέλα φάνηκαν να χάνουν το ίδιο κουτί ελέγχου και πώς διεξήχθησαν οι ζωντανές δοκιμές ήχου και βίντεο. [Μέσα στο Playground Skyfall](https://prabhmannat.github.io/Skyfall-Open-source-OpenAI-Skydive-alternative/inside-skyfall/)
 
 Στην προσομοίωση το φόντο άλλαξε από μπλε σε κόκκινο στη μέση της ηχογράφησης. Τα δύο μοντέλα Gemini Live απάντησαν «κόκκινο» και στις οκτώ δοκιμές, τέσσερις ανά μοντέλο. Οι χρόνοι είναι διάμεσοι από πραγματικές κλήσεις API με συνθετική ομιλία. Η σύνδεση γίνεται μία φορά ανά συνεδρία. Ο δεύτερος χρόνος μετρά από το τέλος της ομιλίας έως το πρώτο αίτημα ενέργειας, πριν από κλικ ή πάτημα πλήκτρου.
 
@@ -169,7 +157,7 @@ npm run opensky -- whisper
 
 Με το Whisper ήδη φορτωμένο σε M3 Max με 48 GB μνήμης, μια εντολή κύλισης χρειάστηκε 369 ms από το τέλος της ομιλίας μέχρι το αίτημα ενέργειας και 309 ms στην επανάληψη. Δεν χρειάστηκε στιγμιότυπο. Σε 20 δοκιμές `label` με ανοιχτή γραμμή σε Apple Silicon, η διάμεσος ήταν 7,7 ms και το 95ο εκατοστημόριο 10,1 ms μέχρι την ενημέρωση της επικάλυψης, πριν ανανεωθεί η οθόνη.
 
-Οι δοκιμές παρακάτω ζήτησαν από τα μοντέλα όρασης να δείχνουν επτά σημεία ελέγχου. Ο συγχρονισμός ξεκινά με την εικόνα στη μνήμη και τελειώνει αφού ο Opensky ελέγξει το προτεινόμενο σημάδι. Στα αποτελέσματα περιλαμβάνονται και οι αποτυχημένες προσπάθειες.
+Οι δοκιμές παρακάτω ζήτησαν από τα μοντέλα όρασης να δείχνουν επτά σημεία ελέγχου. Ο συγχρονισμός ξεκινά με την εικόνα στη μνήμη και τελειώνει αφού ο Playground Skyfall ελέγξει το προτεινόμενο σημάδι. Στα αποτελέσματα περιλαμβάνονται και οι αποτυχημένες προσπάθειες.
 
 | Μοντέλο όρασης | Μεσαία σε δευτερόλεπτα | Σημεία μέσα στο στόχο |
 | --- | ---: | ---: |
@@ -185,7 +173,7 @@ npm run opensky -- whisper
 
 ## Κόστος
 
-Το Opensky είναι δωρεάν. Οι ενσωματωμένες εντολές και τα τοπικά μοντέλα δεν έχουν χρεώσεις API. Το ChatGPT χρησιμοποιεί το όριο του Codex. Οι εκτιμήσεις σε δολάρια ΗΠΑ υποθέτουν 30 φωνητικές εντολές έξι δευτερολέπτων ανά ώρα, μία ενέργεια και ένα επόμενο αίτημα ανά εντολή, και νέα συνεδρία κάθε τρεις εντολές.
+Το Playground Skyfall είναι δωρεάν. Οι ενσωματωμένες εντολές και τα τοπικά μοντέλα δεν έχουν χρεώσεις API. Το ChatGPT χρησιμοποιεί το όριο του Codex. Οι εκτιμήσεις σε δολάρια ΗΠΑ υποθέτουν 30 φωνητικές εντολές έξι δευτερολέπτων ανά ώρα, μία ενέργεια και ένα επόμενο αίτημα ανά εντολή, και νέα συνεδρία κάθε τρεις εντολές.
 
 | Σύνδεση | 1 h | 5 h | 8 h |
 | --- | ---: | ---: | ---: |
@@ -201,7 +189,7 @@ npm run opensky -- whisper
 ## Αντιμετώπιση προβλημάτων και απόρρητο
 
 - Εάν η γραμμή δεν ανοίγει, χρησιμοποιήστε το μενού του δίσκου για να ελέγξετε τη συντομία πληκτρολογίου. Η Hyprland μπορεί να ανακρίνει τα προεπιλεγμένα κλειδιά. Ακολουθήστε τον οδηγό Omarchy και δοκιμάστε τη σύντομη διαδρομή στάσης πριν αναθέσετε τις ενέργειες του desktop. [Οδηγός Linux](../linux.md)
-- Εάν οι κλικ, η πληκτρολόγηση ή η λήψη αποτύχουν, ελέγξτε τις άδειες στο macOS και τα απαιτούμενα εργαλεία εργασίας στο Linux. Δοκιμάστε έναντι ενός κενού εγγράφου και ελέγξτε την ευθυγράμμιση του δείκτη εάν χρησιμοποιείτε κλίμακα οθόνης. Στο Linux, ο Opensky μπορεί να παρατηρήσει την κίνηση του δείκτη κατά τη διάρκεια μιας εργασίας, αλλά δεν μπορεί να ανιχνεύσει με αξιοπιστία όταν αρχίσετε να πληκτρολογείτε.
+- Εάν οι κλικ, η πληκτρολόγηση ή η λήψη αποτύχουν, ελέγξτε τις άδειες στο macOS και τα απαιτούμενα εργαλεία εργασίας στο Linux. Δοκιμάστε έναντι ενός κενού εγγράφου και ελέγξτε την ευθυγράμμιση του δείκτη εάν χρησιμοποιείτε κλίμακα οθόνης. Στο Linux, ο Playground Skyfall μπορεί να παρατηρήσει την κίνηση του δείκτη κατά τη διάρκεια μιας εργασίας, αλλά δεν μπορεί να ανιχνεύσει με αξιοπιστία όταν αρχίσετε να πληκτρολογείτε.
 - Οι πάροχοι σύννεφου μπορούν να λαμβάνουν λήψεις οθόνης, ήχου ή αναγραφές, ανάλογα με την σύνδεση. Οι τοπικές υπηρεσίες χρησιμοποιούν διευθύνσεις loopback. Άλλο λογισμικό στον υπολογιστή μπορεί να παριστάνει έναν τοπικό διακομιστή, και μια σταματισμένη διαδικασία MiniCPM μπορεί να αφήσει πίσω προσωρινά αρχεία μέσων ενημέρωσης. [Ασφάλεια και ιδιωτικότητα](../../SECURITY.md)
 
 <a name="build-from-source"></a>
@@ -215,9 +203,10 @@ npm run opensky -- whisper
 Χρησιμοποιήστε Node.js 24 και npm. Στο Linux, εγκαταστήστε πρώτα τα εργαλεία γραφείου. [Οδηγός Linux](../linux.md)
 
 ```sh
-git clone https://github.com/saadkamal/opensky.git
-cd opensky
-npm ci
+git clone https://github.com/PRABHMANNAT/Skyfall-Open-source-OpenAI-Skydive-alternative.git skyfall
+cd skyfall
+node scripts/check-lockfile.js
+npm ci --ignore-scripts
 npm start
 ```
 
@@ -230,10 +219,10 @@ npm start
 | `npm run pack` | Κατασκευάστε και ελέγξτε μια μη συσκευασμένη εφαρμογή για το τρέχον λειτουργικό σύστημα. |
 | `npm run dist` | Κατασκευάστε εγκαταστάσεις και αρχεία για το σύστημα στόχου. |
 
-Όταν αναφέρετε ένα σφάλμα, συμπεριλάβετε το λειτουργικό σας σύστημα, την είσοδο που δοκίμασες και τι συνέβη. Ο οδηγός συνεισφοράς εξηγεί τους οδηγούς γραφείου, την αναγνώριση εντολών, τις συνεδρίες μοντέλου και τους ελέγχους κυκλοφορίας. [Αναφορά ζητήματος](https://github.com/saadkamal/opensky/issues/new?template=bug.yml) · [Οδηγός συνεισφοράς](../../CONTRIBUTING.md)
+Όταν αναφέρετε ένα σφάλμα, συμπεριλάβετε το λειτουργικό σας σύστημα, την είσοδο που δοκίμασες και τι συνέβη. Ο οδηγός συνεισφοράς εξηγεί τους οδηγούς γραφείου, την αναγνώριση εντολών, τις συνεδρίες μοντέλου και τους ελέγχους κυκλοφορίας. [Αναφορά ζητήματος](https://github.com/PRABHMANNAT/Skyfall-Open-source-OpenAI-Skydive-alternative/issues/new?template=bug.yml) · [Οδηγός συνεισφοράς](../../CONTRIBUTING.md)
 
 ## Άδεια χρήσης
 
-Η άδεια MIT επιτρέπει τη χρήση, τροποποίηση και δημιουργία παραλλαγών του Opensky. Δεν απαιτείται λογαριασμός Opensky ή ιδιωτικός διακομιστής. Οι υπηρεσίες και τα μοντέλα τρίτων έχουν δικούς τους όρους. [MIT](../../LICENSE) · [Πιστώσεις αναφοράς](../../demo/README.md#credits)
+Η άδεια MIT επιτρέπει τη χρήση, τροποποίηση και δημιουργία παραλλαγών του Playground Skyfall. Δεν απαιτείται λογαριασμός Playground Skyfall ή ιδιωτικός διακομιστής. Οι υπηρεσίες και τα μοντέλα τρίτων έχουν δικούς τους όρους. [MIT](../../LICENSE) · [Πιστώσεις αναφοράς](../../demo/README.md#credits)
 
-Copyright 2026 Saad Kamal and Opensky contributors.
+Copyright 2026 Saad Kamal and Playground Skyfall contributors.

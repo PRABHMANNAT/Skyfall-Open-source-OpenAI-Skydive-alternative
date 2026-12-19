@@ -218,35 +218,23 @@ test("translated contents links point to sections in the same guide", () => {
   }
 });
 
-test("README animations and play previews link to their own players", () => {
+test("README demo links point to the included recordings", () => {
   for (const file of ["../../README.md", ...guides]) {
     const page = readFileSync(join(root, file), "utf8");
-    assert.match(
-      page,
-      /href="https:\/\/saadkamal\.github\.io\/opensky\/#demo"><img src="(?:docs|\.\.)\/demo\/opensky\.gif"/,
-      file,
-    );
-    for (const [demo, anchor] of [
-      ["shopping", "demo"],
-      ["stargazing", "stargazing"],
-    ]) {
-      const link = `/demo/${demo}-preview.jpg)](https://saadkamal.github.io/opensky/#${anchor})`;
-      assert.ok(page.includes(link), file + " → " + demo);
+    const prefix = file.startsWith("../") ? "docs" : "..";
+    for (const demo of ["shopping", "stargazing"]) {
+      const video = prefix + "/demo/" + demo + ".mp4";
+      assert.ok(page.includes("](" + video + ")"), file);
+      if (prefix === "..")
+        assert.ok(
+          page.includes("/demo/" + demo + "-preview.jpg)](" + video + ")"),
+          file,
+        );
     }
   }
 });
 
 test("translated READMEs keep installation, provider and support details current", () => {
-  const downloads = (page) =>
-    new Set(
-      page.match(
-        /https:\/\/github\.com\/saadkamal\/opensky\/releases\/download\/[^)\s"]+/g,
-      ),
-    );
-  const expected = downloads(
-    readFileSync(join(root, "../../README.md"), "utf8"),
-  );
-  assert.ok(expected.size > 0);
   const providers = {
     gemini: "Google AI Studio",
     routerlive: "OpenRouter",
@@ -256,7 +244,11 @@ test("translated READMEs keep installation, provider and support details current
   };
   for (const file of guides) {
     const page = readFileSync(join(root, file), "utf8");
-    assert.deepEqual(downloads(page), expected, file);
+    assert.ok(
+      page.includes(require("../package.json").homepage + ".git skyfall"),
+      file,
+    );
+    assert.ok(!page.includes("/releases/download/"), file);
     for (const term of [
       "Settings → More → Updates",
       "npm ci",
@@ -269,7 +261,7 @@ test("translated READMEs keep installation, provider and support details current
       "../costs.md",
       "../../CONTRIBUTING.md",
       "../../LICENSE",
-      "#stargazing",
+      "../demo/stargazing.mp4",
     ])
       assert.ok(page.includes(term), file + " → " + term);
     // Names that were in the app before 0.9.0.
@@ -279,7 +271,7 @@ test("translated READMEs keep installation, provider and support details current
       "Settings → Preferences",
       "Skip for now",
       "Check for Updates",
-      "Show Opensky",
+      "Show Playground Skyfall",
       "**Refresh**",
       "Listen automatically",
     ])

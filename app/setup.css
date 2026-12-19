@@ -30,7 +30,7 @@
 }
 #win::after {
   border-radius: inherit;
-  box-shadow: inset 0 0 0 1px var(--color-line);
+  box-shadow: var(--rim);
   content: "";
   inset: 0;
   pointer-events: none;
@@ -109,11 +109,11 @@
 @keyframes arrive {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(10px) scale(0.99);
   }
 }
 .in {
-  animation: arrive var(--motion-arrive) var(--ease-out) both;
+  animation: arrive var(--motion-arrive) var(--ease-out) backwards;
 }
 .d1 {
   animation-delay: 70ms;
@@ -216,14 +216,14 @@ h1 {
   border-radius: var(--radius-sheet);
   display: flex;
   gap: 9px;
-  height: 46px;
-  padding: 0 8px 0 9px;
+  height: 36px;
+  padding: 0 5px 0 7px;
   width: 372px;
 }
 .sample img {
   border-radius: var(--radius-small);
-  height: 30px;
-  width: 30px;
+  height: 24px;
+  width: 24px;
 }
 .sample span {
   flex: 1;
@@ -344,9 +344,10 @@ h1 {
 }
 .way {
   align-items: center;
-  background: color-mix(in srgb, var(--color-surface-solid) 76%, transparent);
+  background: var(--surface);
+  backdrop-filter: var(--frost);
   border-radius: var(--radius-card);
-  box-shadow: inset 0 0 0 1px var(--color-line);
+  box-shadow: var(--rim);
   display: flex;
   gap: 16px;
   padding: 12px 18px;
@@ -383,14 +384,18 @@ h1 {
 .way.big {
   align-items: flex-start;
   background: linear-gradient(
-    165deg,
-    var(--color-sky),
-    var(--color-accent) 55%,
-    var(--color-indigo)
+    150deg,
+    color-mix(in srgb, var(--color-accent) 54%, transparent),
+    var(--color-surface-bottom)
   );
   flex-direction: column;
   grid-row: 1 / 4;
   padding: 26px;
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .way.big {
+    background: var(--color-surface-solid);
+  }
 }
 .way.big > svg {
   color: var(--color-text);
@@ -423,9 +428,10 @@ h1 {
 
 /* Cards */
 .card {
-  background: color-mix(in srgb, var(--color-surface-solid) 80%, transparent);
+  background: var(--surface);
+  backdrop-filter: var(--frost);
   border-radius: var(--radius-sheet);
-  box-shadow: inset 0 0 0 1px var(--color-line);
+  box-shadow: var(--rim);
   left: 72px;
   max-height: 336px;
   overflow: auto;
@@ -536,6 +542,7 @@ h1 {
   }
 }
 .logo {
+  background: var(--color-surface-solid);
   animation: rise var(--motion-climb) var(--ease-out) both;
   border-radius: 25%;
   height: 104px;

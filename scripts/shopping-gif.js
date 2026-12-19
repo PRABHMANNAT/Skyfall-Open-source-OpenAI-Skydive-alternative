@@ -7,9 +7,10 @@ const path = require("node:path");
 const { Resvg } = require("@resvg/resvg-js");
 
 const docs = path.join(__dirname, "../docs");
-const icon = fs
-  .readFileSync(path.join(docs, "icon.svg"), "utf8")
-  .replace("<svg ", '<svg x="12" y="11" width="38" height="38" ');
+const icon =
+  '<image x="12" y="11" width="38" height="38" href="data:image/png;base64,' +
+  fs.readFileSync(path.join(docs, "icon.png")).toString("base64") +
+  '"/>';
 const voice = `<circle cx="31" cy="30" r="19" fill="#1267ea"/>
   <path d="M21 28v4m5-10v16m5-20v24m5-19v14m5-10v6" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>`;
 
@@ -23,7 +24,7 @@ function caption(file, symbol, text, width) {
   fs.writeFileSync(file, image.render().asPng());
 }
 
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "opensky-gif-"));
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "skyfall-gif-"));
 try {
   const ask = path.join(tmp, "ask.png");
   const answer = path.join(tmp, "answer.png");
@@ -59,7 +60,7 @@ try {
     "0",
     "-map_metadata",
     "-1",
-    path.join(docs, "demo/opensky.gif"),
+    path.join(docs, "demo/skyfall.gif"),
   ]);
 } finally {
   fs.rmSync(tmp, { recursive: true, force: true });

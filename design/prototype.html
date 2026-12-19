@@ -3,38 +3,38 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Opensky design prototype</title>
+    <title>Playground Skyfall design prototype</title>
     <style>
       /* tokens:start */
       /* Generated from design/tokens.json by `npm run design`. Do not edit. */
       :root {
         --color-text: #ffffff;
-        --color-text-2: #d3e3fad9;
-        --color-text-3: #c9dcf8b8;
-        --color-on-light: #0a2350;
-        --color-surface-top: #22365ff7;
-        --color-surface-bottom: #101c3afa;
-        --color-surface-solid: #1a2a4d;
-        --color-well: #04102c99;
-        --color-line: #ffffff1f;
-        --color-fill: #ffffff1c;
-        --color-fill-hover: #ffffff30;
+        --color-text-2: #ffffffdf;
+        --color-text-3: #ffffffcf;
+        --color-on-light: #171717;
+        --color-surface-top: #131313c2;
+        --color-surface-bottom: #090909cc;
+        --color-surface-solid: #222222;
+        --color-well: #00000047;
+        --color-line: #ffffff26;
+        --color-fill: #ffffff15;
+        --color-fill-hover: #ffffff2e;
         --color-primary: #ffffff;
-        --color-accent: #1763e6;
-        --color-sky: #268bff;
-        --color-ice: #66d7ff;
-        --color-indigo: #3844df;
+        --color-accent: #464646;
+        --color-sky: #939393;
+        --color-ice: #f3f3f3;
+        --color-indigo: #404040;
         --color-ok: #4fe0b0;
-        --color-warn: #ffc861;
-        --color-stop: #ff8d85;
-        --color-shadow: #020715a6;
-        --color-glow: #7cc4ff80;
+        --color-warn: #ffdfae;
+        --color-stop: #ffc0bc;
+        --color-shadow: #00000075;
+        --color-glow: #ffffff38;
         --color-outline: #ffffff80;
-        --color-off: #59637a;
-        --color-key-face: #d7e7fa;
-        --color-key-side: #7f9fc6;
-        --color-daylight: #eef6ff;
-        --color-on-light-2: #2b4a76;
+        --color-off: #737373;
+        --color-key-face: #e9e9e9;
+        --color-key-side: #949494;
+        --color-daylight: #f2f2f2;
+        --color-on-light-2: #373737;
         --size-display: 36px;
         --size-title: 26px;
         --size-heading: 17px;
@@ -57,34 +57,34 @@
         --radius-control: 10px;
         --radius-small: 6px;
         --radius-pill: 999px;
-        --motion-quick: 200ms;
-        --motion-move: 400ms;
-        --motion-arrive: 700ms;
-        --motion-climb: 1400ms;
-        --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+        --motion-quick: 160ms;
+        --motion-move: 320ms;
+        --motion-arrive: 500ms;
+        --motion-climb: 1100ms;
+        --ease-out: cubic-bezier(0.19, 0.86, 0.24, 1);
       }
       .win {
-        --radius-window: 8px;
-        --radius-sheet: 12px;
-        --radius-card: 8px;
-        --radius-tile: 8px;
-        --radius-control: 6px;
-        --radius-small: 4px;
-        --radius-pill: 8px;
+        --radius-window: 24px;
+        --radius-sheet: 22px;
+        --radius-card: 20px;
+        --radius-tile: 14px;
+        --radius-control: 10px;
+        --radius-small: 6px;
+        --radius-pill: 999px;
       }
       /* tokens:end */
       /* Layout idea: one window, one continuous climb. The scene fills the window;
    the left rail is an altimeter that shows progress. Copy sits low and left. */
       :root {
         color-scheme: light dark;
-        --ink: #071126;
+        --ink: #121212;
         --ui:
           -apple-system, BlinkMacSystemFont, "SF Pro Display",
           "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
-        --fg: var(--foreground, light-dark(#1a2436, #e6edfa));
-        --mut: var(--muted-foreground, light-dark(#5d6b82, #93a2bb));
-        --ln: var(--border, light-dark(#1a243622, var(--color-fill)));
-        --pn: var(--card, light-dark(#ffffff, #161d2b));
+        --fg: var(--foreground, light-dark(#242424, #ededed));
+        --mut: var(--muted-foreground, light-dark(#6b6b6b, #a2a2a2));
+        --ln: var(--border, light-dark(#24242422, var(--color-fill)));
+        --pn: var(--card, light-dark(#ffffff, #1d1d1d));
       }
       :root {
         --surface: linear-gradient(
@@ -102,7 +102,7 @@
         margin: 0;
       }
       html.solo {
-        background: light-dark(#e9eef6, #0c111b);
+        background: light-dark(#eeeeee, #111111);
       }
       html.solo body {
         padding: 16px;
@@ -140,9 +140,9 @@
         user-select: none;
         -webkit-user-select: none;
         background:
-          radial-gradient(900px 500px at 15% 0%, #4b6c96 0, transparent 70%),
-          radial-gradient(800px 600px at 100% 100%, #1d3557 0, transparent 70%),
-          #2d4666;
+          radial-gradient(900px 500px at 15% 0%, #6a6a6a 0, transparent 70%),
+          radial-gradient(800px 600px at 100% 100%, #343434 0, transparent 70%),
+          #444444;
       }
       #stage :focus-visible {
         outline: 2px solid #fff;
@@ -152,7 +152,7 @@
         position: absolute;
         inset: 0 0 auto;
         height: 26px;
-        background: #0b152a59;
+        background: #16161659;
         backdrop-filter: blur(20px);
         display: flex;
         align-items: center;
@@ -207,8 +207,8 @@
         background: var(--ink);
         box-shadow:
           0 0 0 1px var(--color-line),
-          0 40px 80px -20px #030814b0,
-          0 12px 28px #03081466;
+          0 40px 80px -20px #080808b0,
+          0 12px 28px #08080866;
         transition:
           transform 0.7s var(--ease-out),
           opacity 0.5s,
@@ -235,7 +235,7 @@
       #scrim {
         position: absolute;
         inset: 0;
-        background: linear-gradient(#040a1c00 45%, #040a1cb8 88%);
+        background: linear-gradient(#0b0b0b00 45%, #0b0b0bb8 88%);
         transition: opacity 0.8s;
       }
       .bright #scrim {
@@ -317,7 +317,7 @@
         height: 3px;
         border-radius: var(--radius-small);
         background: #fff;
-        box-shadow: 0 0 14px #bfe6ff;
+        box-shadow: 0 0 14px #e0e0e0;
         transition: top 1.4s var(--ease-out);
       }
       .bright #rail .tick,
@@ -374,10 +374,10 @@
         top: 56px;
       }
       .bright .copy h1 {
-        color: #0a2350;
+        color: #232323;
       }
       .bright .copy .sub {
-        color: #234673;
+        color: #444444;
       }
       .foot {
         position: absolute;
@@ -408,8 +408,8 @@
         width: 18px;
       }
       .bright .back {
-        background: #0a235018;
-        color: #0a2350;
+        background: #23232318;
+        color: #232323;
       }
       .btn {
         height: 42px;
@@ -432,11 +432,11 @@
         background: #fff;
         color: var(--color-on-light);
         box-shadow:
-          0 8px 24px -8px #7cc4ff99,
-          inset 0 -1px 0 #0a235022;
+          0 8px 24px -8px #bbbbbb99,
+          inset 0 -1px 0 #23232322;
       }
       .btn.pri:hover {
-        background: #e6f4ff;
+        background: #f2f2f2;
       }
       .btn.pri:disabled {
         background: var(--color-fill);
@@ -445,9 +445,9 @@
         cursor: default;
       }
       .bright .btn.pri {
-        background: #0f5fe0;
+        background: #5e5e5e;
         color: #fff;
-        box-shadow: 0 10px 24px -8px #0f5fe0aa;
+        box-shadow: 0 10px 24px -8px #5e5e5eaa;
       }
       .btn.sec {
         background: var(--color-fill);
@@ -487,12 +487,12 @@
       }
 
       .glass {
-        background: linear-gradient(#1b2f5cb3, #0d1a3ac7);
+        background: linear-gradient(#313131b3, #1b1b1bc7);
         backdrop-filter: blur(28px) saturate(1.5);
         box-shadow:
           0 0 0 1px var(--color-fill),
           inset 0 1px 0 #ffffff2e,
-          0 24px 50px -16px #02071599;
+          0 24px 50px -16px #08080899;
       }
       .demo,
       .demo.paper {
@@ -503,12 +503,12 @@
         height: 332px;
       }
       .paper {
-        background: #fafcff;
-        color: #14233d;
+        background: #fcfcfc;
+        color: #232323;
         border-radius: 16px;
         box-shadow:
-          0 0 0 1px #0a235014,
-          0 30px 60px -20px #020715b0;
+          0 0 0 1px #23232314,
+          0 30px 60px -20px #080808b0;
         overflow: hidden;
       }
 
@@ -611,9 +611,14 @@
       }
       #dock .glass {
         background: var(--surface);
+        backdrop-filter: blur(22px) saturate(155%);
+        box-shadow:
+          inset 0 1px 0 var(--color-outline),
+          inset 0 0 0 1px var(--color-line),
+          0 8px 24px var(--color-shadow);
       }
       #dock .bar {
-        height: 42px;
+        height: 34px;
         border-radius: var(--radius-sheet);
         gap: 9px;
         padding: 0 6px 0 7px;
@@ -621,8 +626,8 @@
         width: calc(var(--w) * 0.8px);
       }
       #dock .bar > img {
-        width: 28px;
-        height: 28px;
+        width: 22px;
+        height: 22px;
         border-radius: var(--radius-small);
       }
       #dock .bar canvas {
@@ -634,8 +639,8 @@
         width: 56px !important;
       }
       #dock .rnd {
-        width: 30px;
-        height: 30px;
+        width: 26px;
+        height: 26px;
       }
       #dock .rnd svg {
         width: 16px;
@@ -732,7 +737,7 @@
         height: 8px;
         border-radius: 50%;
         background: var(--f);
-        box-shadow: 0 0 0 2px #14305f;
+        box-shadow: 0 0 0 2px #303030;
       }
       #tb {
         padding: 0;
@@ -756,11 +761,11 @@
         gap: 9px;
         padding: 7px 9px;
         border-radius: 19px;
-        background: #dcebff40;
+        background: #eaeaea40;
         backdrop-filter: blur(24px);
         box-shadow:
           0 0 0 1px #ffffff4d,
-          0 12px 30px -8px #04102c80;
+          0 12px 30px -8px #11111180;
         z-index: 16;
       }
       #shelf > * {
@@ -939,9 +944,9 @@
       .way:hover {
         transform: translateY(-3px);
         box-shadow:
-          0 0 0 1.5px #bfe2ff,
+          0 0 0 1.5px #dedede,
           inset 0 1px 0 #ffffff40,
-          0 30px 50px -16px #020715cc;
+          0 30px 50px -16px #080808cc;
       }
       .way strong {
         font-size: var(--size-heading);
@@ -963,11 +968,11 @@
       .way.big {
         grid-row: 1/3;
         padding: 26px;
-        background: linear-gradient(165deg, #3d9bff, #1e63e6 55%, #2b3fcb);
+        background: linear-gradient(165deg, #929292, #656565 55%, #4e4e4e);
         box-shadow:
           0 0 0 1px #ffffff40,
           inset 0 1px 0 #ffffff66,
-          0 30px 60px -18px #0b3fae;
+          0 30px 60px -18px #424242;
       }
       .way.big strong {
         font-size: var(--size-title);
@@ -976,7 +981,7 @@
       }
       .way.big p {
         font-size: var(--size-body);
-        color: #eaf4ff;
+        color: #f3f3f3;
       }
       .way.big svg.i {
         width: 34px;
@@ -1076,7 +1081,7 @@
         display: block;
         height: 100%;
         width: 0;
-        background: linear-gradient(90deg, var(--color-sky), #9be7ff);
+        background: linear-gradient(90deg, var(--color-sky), #d8d8d8);
         border-radius: var(--radius-small);
       }
       .key {
@@ -1120,7 +1125,7 @@
         z-index: 30;
         display: grid;
         place-items: center;
-        background: #040a1c66;
+        background: #0b0b0b66;
         animation: fade 0.25s;
       }
       @keyframes fade {
@@ -1132,7 +1137,7 @@
         width: 270px;
         border-radius: 26px;
         padding: 20px 16px 16px;
-        background: #33415ef2;
+        background: #424242f2;
         backdrop-filter: blur(40px);
         box-shadow:
           0 0 0 1px #ffffff2b,
@@ -1170,32 +1175,32 @@
         font-weight: 550;
       }
       .alert button.y {
-        background: #2f8bff;
+        background: #858585;
       }
       .browser {
         width: 430px;
         border-radius: 16px;
         overflow: hidden;
         background: #fff;
-        color: #17202f;
+        color: #202020;
         box-shadow: 0 40px 90px #000a;
         animation: pop 0.45s var(--ease-out);
       }
       .browser .tb {
         height: 40px;
-        background: #eef1f5;
+        background: #f1f1f1;
         display: flex;
         align-items: center;
         gap: 7px;
         padding: 0 14px;
         font-size: var(--size-caption);
-        color: #516077;
+        color: #606060;
       }
       .browser .tb i {
         width: 11px;
         height: 11px;
         border-radius: 50%;
-        background: #cfd6df;
+        background: #d6d6d6;
       }
       .browser .tb span {
         margin: 0 auto;
@@ -1214,14 +1219,14 @@
       }
       .browser p {
         font-size: var(--size-label);
-        color: #56637a;
+        color: #636363;
         margin-bottom: 22px;
       }
       .browser .pg button {
         width: 100%;
         height: 44px;
         border-radius: 22px;
-        background: #111a28;
+        background: #1a1a1a;
         color: #fff;
         font-weight: 600;
       }
@@ -1239,7 +1244,7 @@
         width: 608px;
         height: 424px;
         border-radius: 20px;
-        background: #1f2430;
+        background: #242424;
         box-shadow:
           0 0 0 1px #ffffff2b,
           0 50px 100px #000a;
@@ -1250,7 +1255,7 @@
         animation: in 0.5s var(--ease-out);
       }
       .side {
-        background: #2b3242;
+        background: #333333;
         padding: 46px 10px 10px;
         position: relative;
       }
@@ -1270,7 +1275,7 @@
       .side div {
         padding: 6px 10px;
         border-radius: 8px;
-        color: #dbe3f1;
+        color: #e3e3e3;
         display: flex;
         gap: 9px;
         align-items: center;
@@ -1280,10 +1285,10 @@
         width: 18px;
         height: 18px;
         border-radius: 5px;
-        background: var(--c, #6b7790);
+        background: var(--c, #787878);
       }
       .side .on {
-        background: #3f82f7;
+        background: #828282;
         color: #fff;
       }
       .main {
@@ -1297,22 +1302,22 @@
       }
       .main > p {
         font-size: var(--size-caption);
-        color: #aeb9cc;
+        color: #b9b9b9;
         line-height: 1.4;
         margin-bottom: 12px;
       }
       .list {
         border-radius: 12px;
-        background: #2a303e;
+        background: #313131;
         transition:
           box-shadow 0.2s,
           background 0.2s;
       }
       .list.hot {
         box-shadow:
-          0 0 0 2.5px #4da3ff,
-          0 0 40px #268bff66;
-        background: #2c3b58;
+          0 0 0 2.5px #9b9b9b,
+          0 0 40px #83838366;
+        background: #3b3b3b;
       }
       .app {
         display: flex;
@@ -1346,7 +1351,7 @@
         width: 36px;
         height: 21px;
         border-radius: var(--radius-control);
-        background: #59637a;
+        background: #646464;
         position: relative;
         transition: background 0.3s;
         flex: none;
@@ -1397,7 +1402,7 @@
         border-radius: var(--radius-card);
         display: block;
         pointer-events: none;
-        box-shadow: 0 12px 26px -6px #0a3fb8;
+        box-shadow: 0 12px 26px -6px #434343;
       }
       .tile .gh {
         position: absolute;
@@ -1479,20 +1484,20 @@
         position: relative;
         text-align: left;
         padding: 18px 20px;
-        color: #16305c;
+        color: #303030;
         font-size: var(--size-heading);
         font-weight: 560;
         letter-spacing: -0.01em;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        background: linear-gradient(175deg, #fff, #d7e7fa);
+        background: linear-gradient(175deg, #fff, #e6e6e6);
         box-shadow:
           inset 0 2px 0 #fff,
-          inset 0 -3px 6px #8fb3de66,
-          0 14px 0 #8eacd2,
-          0 15px 0 1px #6b8cb8,
-          0 40px 50px -8px #020715cc;
+          inset 0 -3px 6px #b0b0b066,
+          0 14px 0 #aaaaaa,
+          0 15px 0 1px #8a8a8a,
+          0 40px 50px -8px #080808cc;
         transition:
           transform 0.14s,
           box-shadow 0.14s;
@@ -1505,11 +1510,11 @@
         transform: translateY(11px);
         box-shadow:
           inset 0 2px 0 #fff,
-          inset 0 -2px 6px #8fb3de88,
-          0 3px 0 #8eacd2,
-          0 4px 0 1px #6b8cb8,
-          0 14px 24px -4px #020715cc,
-          0 0 70px #66d7ffaa;
+          inset 0 -2px 6px #b0b0b088,
+          0 3px 0 #aaaaaa,
+          0 4px 0 1px #8a8a8a,
+          0 14px 24px -4px #080808cc,
+          0 0 70px #c1c1c1aa;
       }
       .win .kc {
         border-radius: 12px;
@@ -1550,8 +1555,8 @@
         border: 3px solid var(--color-sky);
         border-radius: var(--radius-card);
         box-shadow:
-          0 0 0 5px #268bff33,
-          0 0 30px #268bff88;
+          0 0 0 5px #83838333,
+          0 0 30px #83838388;
         animation: ring 0.6s var(--ease-out);
         pointer-events: none;
         z-index: 3;
@@ -1577,17 +1582,17 @@
       }
       /* the person's own desktop */
       #daily {
-        --w: #fbfdff;
-        --w2: #edf3fa;
-        --t: #17263f;
-        --t2: #5b6d8a;
-        --l: #0a235016;
+        --w: #fdfdfd;
+        --w2: #f3f3f3;
+        --t: #262626;
+        --t2: #6d6d6d;
+        --l: #23232316;
       }
       #daily.dark {
-        --w: #1c2230;
-        --w2: #272f3f;
-        --t: #eef4ff;
-        --t2: #a3b3cd;
+        --w: #232323;
+        --w2: #2f2f2f;
+        --t: #f4f4f4;
+        --t2: #b3b3b3;
         --l: var(--color-fill);
       }
       #wall,
@@ -1610,8 +1615,8 @@
         background: var(--w);
         color: var(--t);
         box-shadow:
-          0 0 0 1px #0a235014,
-          0 40px 80px -20px #030814a0;
+          0 0 0 1px #23232314,
+          0 40px 80px -20px #080808a0;
         overflow: hidden;
         display: grid;
         animation: in 0.5s var(--ease-out);
@@ -1647,7 +1652,7 @@
         background: var(--c);
       }
       .dw .sd .on {
-        background: #2f7df6;
+        background: #7b7b7b;
         color: #fff;
       }
       .dw::before {
@@ -1719,25 +1724,25 @@
         font-weight: 600;
       }
       .opt.on i {
-        box-shadow: 0 0 0 3px #2f7df6;
+        box-shadow: 0 0 0 3px #7b7b7b;
       }
       .look i {
         height: 104px;
-        background: linear-gradient(#6fb8f7, #d6ecfd) !important;
+        background: linear-gradient(#afafaf, #e9e9e9) !important;
         align-items: end;
       }
       .look.n i {
-        background: linear-gradient(#081535, #2b5a9c) !important;
+        background: linear-gradient(#161616, #585858) !important;
       }
       .look i::after {
         content: "";
         width: 72%;
         height: 66px;
         border-radius: 8px 8px 0 0;
-        background: linear-gradient(#dce6f2 14px, #fff 14px);
+        background: linear-gradient(#e5e5e5 14px, #fff 14px);
       }
       .look.n i::after {
-        background: linear-gradient(#323b4e 14px, #1c2230 14px);
+        background: linear-gradient(#3c3c3c 14px, #232323 14px);
       }
       .rowz {
         margin-top: 24px;
@@ -1771,7 +1776,7 @@
         font-size: var(--size-system);
         line-height: 1.25;
         color: #fff;
-        text-shadow: 0 1px 3px #04102cc0;
+        text-shadow: 0 1px 3px #111111c0;
         transition:
           transform 0.7s cubic-bezier(0.5, 0, 0.2, 1),
           opacity 0.25s 0.5s;
@@ -1785,7 +1790,7 @@
         background: var(--g);
         box-shadow:
           0 0 0 2px #fff,
-          0 6px 14px -4px #04102c90;
+          0 6px 14px -4px #11111190;
         position: relative;
         overflow: hidden;
       }
@@ -1806,20 +1811,20 @@
         width: 36px;
         height: 46px;
         background: #fff;
-        box-shadow: 0 6px 14px -4px #04102c90;
+        box-shadow: 0 6px 14px -4px #11111190;
       }
       .ico.doc i::after {
         left: 7px;
         right: 7px;
-        background: #9db2cd;
+        background: #b1b1b1;
         box-shadow:
-          0 8px #c4d2e4,
-          0 16px #c4d2e4;
+          0 8px #d1d1d1,
+          0 16px #d1d1d1;
       }
       .ico.fold i {
         overflow: visible;
-        box-shadow: 0 8px 16px -4px #04102c90;
-        background: linear-gradient(#8fd0ff, #4aa5f5);
+        box-shadow: 0 8px 16px -4px #11111190;
+        background: linear-gradient(#c7c7c7, #9a9a9a);
         width: 58px;
         height: 42px;
         margin-top: 4px;
@@ -1831,18 +1836,18 @@
         width: 25px;
         height: 9px;
         border-radius: 5px 5px 0 0;
-        background: #6fbdfb;
+        background: #b3b3b3;
         box-shadow: none;
       }
       .ico.fold {
         animation: pop 0.5s var(--ease-out);
       }
       .ico.sel i {
-        outline: 3px solid #2f8bff;
+        outline: 3px solid #858585;
         outline-offset: 4px;
       }
       .ico.sel span {
-        background: #2f7df6;
+        background: #7b7b7b;
         border-radius: 4px;
         padding: 1px 5px;
         box-decoration-break: clone;
@@ -1897,7 +1902,7 @@
         font-size: var(--size-caption);
       }
       .gs .tabs {
-        background: #dde5f0;
+        background: #e5e5e5;
         display: flex;
         align-items: flex-end;
         padding-left: 84px;
@@ -1979,8 +1984,8 @@
         margin-left: auto;
         height: 30px;
         border-radius: 15px;
-        background: #c9e5ff;
-        color: #0b3563;
+        background: #e2e2e2;
+        color: #313131;
         font-weight: 600;
         padding: 0 16px;
         display: grid;
@@ -2195,7 +2200,7 @@
       /* things to say */
       .hd {
         padding: 15px 20px;
-        border-bottom: 1px solid #0a235014;
+        border-bottom: 1px solid #23232314;
         font-weight: 640;
         font-size: var(--size-lead);
       }
@@ -2228,7 +2233,7 @@
       }
       .cl p {
         font-size: var(--size-caption);
-        color: #5a6c8a;
+        color: #6c6c6c;
         line-height: 1.4;
         margin-top: 1px;
       }
@@ -2238,7 +2243,7 @@
         border-radius: 50%;
         background: linear-gradient(
           160deg,
-          #8be4ff,
+          #d2d2d2,
           var(--color-sky) 55%,
           var(--color-indigo)
         );
@@ -2246,9 +2251,9 @@
         place-items: center;
         box-shadow:
           inset 0 2px 0 #ffffff80,
-          0 0 0 12px #66d7ff1f,
-          0 0 0 28px #66d7ff12,
-          0 30px 60px #0b3fae;
+          0 0 0 12px #c1c1c11f,
+          0 0 0 28px #c1c1c112,
+          0 30px 60px #424242;
         transition: transform 0.3s var(--ease-out);
       }
       .micbig:hover {
@@ -2265,20 +2270,20 @@
         0% {
           box-shadow:
             inset 0 2px 0 #ffffff80,
-            0 0 0 0 #66d7ff88,
-            0 30px 60px #0b3fae;
+            0 0 0 0 #c1c1c188,
+            0 30px 60px #424242;
         }
         70%,
         100% {
           box-shadow:
             inset 0 2px 0 #ffffff80,
-            0 0 0 46px #66d7ff00,
-            0 30px 60px #0b3fae;
+            0 0 0 46px #c1c1c100,
+            0 30px 60px #424242;
         }
       }
       .micbig.no {
         animation: none;
-        background: linear-gradient(160deg, #5f6f8e, #36435f);
+        background: linear-gradient(160deg, #707070, #444444);
         box-shadow:
           inset 0 2px 0 #ffffff40,
           0 0 0 12px #ffffff0d;
@@ -2290,7 +2295,7 @@
         height: 5px;
         border-radius: var(--radius-small);
         background: #fff;
-        box-shadow: 0 0 0 4px #475672;
+        box-shadow: 0 0 0 4px #565656;
         transform: rotate(45deg);
       }
       .st.no {
@@ -2329,7 +2334,7 @@
       }
       .btn.hit {
         transform: scale(0.95);
-        background: #bfe2ff !important;
+        background: #dedede !important;
       }
       .sum button {
         background: #fff3d6;
@@ -2341,7 +2346,7 @@
         display: flex;
         align-items: center;
         gap: 8px;
-        box-shadow: 0 8px 24px -10px #0a3f9455;
+        box-shadow: 0 8px 24px -10px #3e3e3e55;
       }
       .sum button u {
         text-underline-offset: 3px;
@@ -2353,8 +2358,8 @@
         position: relative;
         border-radius: 10px;
         box-shadow:
-          0 0 0 2.5px #4da3ff,
-          0 0 34px #268bff77;
+          0 0 0 2.5px #9b9b9b,
+          0 0 34px #83838377;
         cursor: pointer;
         width: 100%;
         text-align: left;
@@ -2378,7 +2383,7 @@
       .sum span {
         background: #ffffffb8;
         backdrop-filter: blur(20px);
-        color: #12326a;
+        color: #323232;
         border-radius: 20px;
         padding: 9px 16px 9px 11px;
         font-size: var(--size-label);
@@ -2386,7 +2391,7 @@
         display: flex;
         align-items: center;
         gap: 8px;
-        box-shadow: 0 8px 24px -10px #0a3f9455;
+        box-shadow: 0 8px 24px -10px #3e3e3e55;
       }
       .sum .st {
         width: 20px;
@@ -2402,7 +2407,7 @@
         width: 104px;
         height: 104px;
         border-radius: 27px;
-        box-shadow: 0 30px 50px -14px #0a3f94b0;
+        box-shadow: 0 30px 50px -14px #3e3e3eb0;
         animation: rise 1.3s var(--ease-out) both;
       }
       @keyframes rise {
@@ -2416,15 +2421,15 @@
         align-items: center;
         gap: 10px;
         font-size: var(--size-label);
-        color: #12326a;
+        color: #323232;
         font-weight: 550;
       }
       .tog .sw {
         margin: 0;
-        background: #7d9cc4;
+        background: #9a9a9a;
       }
       .tog .sw.on {
-        background: #0f5fe0;
+        background: #5e5e5e;
       }
 
       #daily {
@@ -2653,8 +2658,8 @@
         border-radius: var(--radius-control);
         display: grid;
         place-items: center;
-        background: linear-gradient(#fff, #d7e7fa);
-        box-shadow: 0 4px 0 #8eacd2;
+        background: linear-gradient(#fff, #e6e6e6);
+        box-shadow: 0 4px 0 #aaaaaa;
         color: var(--color-on-light);
         font-size: var(--size-body);
         font-weight: 600;
@@ -2727,8 +2732,8 @@
       .pic {
         height: 104px;
         border-radius: var(--radius-tile);
-        background: #eef4fb;
-        color: #17263f;
+        background: #f4f4f4;
+        color: #262626;
         margin: 0 0 14px;
         position: relative;
         overflow: hidden;
@@ -2753,8 +2758,8 @@
         width: 120px;
         height: 8px;
         border-radius: 4px;
-        background: #c9d7e8;
-        box-shadow: 0 15px #dbe5f0;
+        background: #d6d6d6;
+        box-shadow: 0 15px #e4e4e4;
       }
       /* marks drawn on the person's screen */
       .mk {
@@ -2774,7 +2779,7 @@
         white-space: nowrap;
         box-shadow:
           0 0 0 2px #ffffffd9,
-          0 12px 24px -8px #02103080;
+          0 12px 24px -8px #11111180;
       }
       .mk.pt::before {
         content: "";
@@ -2798,7 +2803,7 @@
         border-radius: var(--radius-control);
         box-shadow:
           0 0 0 2px #ffffffd9,
-          0 0 24px #268bff66;
+          0 0 24px #83838366;
       }
       .mk.li {
         height: 4px;
@@ -2819,7 +2824,7 @@
         place-items: center;
         box-shadow:
           0 0 0 2px #ffffffe6,
-          0 5px 12px -3px #02103090;
+          0 5px 12px -3px #11111190;
         font-variant-numeric: tabular-nums;
       }
       /* Linux */
@@ -2840,7 +2845,7 @@
       .gno {
         width: 372px;
         border-radius: 18px;
-        background: #36383d;
+        background: #383838;
         box-shadow:
           0 0 0 1px #ffffff1f,
           0 40px 90px #000a;
@@ -2869,7 +2874,7 @@
         font-size: var(--size-caption);
       }
       .gno .sc1 button[aria-pressed="true"] {
-        box-shadow: inset 0 0 0 2px #78aeed;
+        box-shadow: inset 0 0 0 2px #aaaaaa;
       }
       .gno .sc1 i {
         display: block;
@@ -2877,7 +2882,7 @@
         height: 46px;
         margin: 0 auto 8px;
         border-radius: 6px;
-        background: linear-gradient(160deg, #5aa6f3, #2b5ac2);
+        background: linear-gradient(160deg, #9f9f9f, #5d5d5d);
       }
       .gno label {
         display: flex;
@@ -2936,19 +2941,19 @@
     <div id="fit">
       <div id="stage">
         <div id="menubar">
-          <b class="m">Opensky</b><span class="m">File</span
+          <b class="m">Playground Skyfall</b><span class="m">File</span
           ><span class="m">Edit</span><span class="m">View</span
-          ><span class="w" style="--c: #58b6ff"></span
-          ><span class="w" style="--c: #e9eef6"></span
+          ><span class="w" style="--c: #aaaaaa"></span
+          ><span class="w" style="--c: #eeeeee"></span
           ><span class="w" style="--c: #f0b44c"></span
           ><span class="w" style="--c: #47b39c"></span
           ><button
             class="w"
             id="tb"
             data-a="openbar"
-            aria-label="Opensky in the taskbar"
+            aria-label="Playground Skyfall in the taskbar"
           ></button
-          ><button id="tray" data-a="tray" aria-label="Opensky menu">
+          ><button id="tray" data-a="tray" aria-label="Playground Skyfall menu">
             <svg viewBox="14 22 98 78">
               <path fill="#fff" d="M18 87 65 29q4-5 7 1l37 57-38-24z" />
               <path fill="#ffffffa6" d="m38 95 33-24 23 17-24-6z" />
@@ -2993,11 +2998,7 @@
         String(value).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
       const $ = (s) => document.querySelector(s),
         $$ = (s) => [...document.querySelectorAll(s)];
-      const ICON =
-        "data:image/svg+xml," +
-        encodeURIComponent(
-          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="s" x2=".8" y2="1"><stop stop-color="#66d7ff"/><stop offset=".55" stop-color="#268bff"/><stop offset="1" stop-color="#3844df"/></linearGradient></defs><rect width="128" height="128" rx="32" fill="url(#s)"/><path fill="#fff" d="M18 87 65 29q4-5 7 1l37 57-38-24z"/><path fill="#b8ebff" d="m38 95 33-24 23 17-24-6z"/></svg>',
-        );
+      const ICON = "../assets/playground-logo-white.png";
       const img = `<img src="${ICON}" alt="">`;
       const I = {
         go: '<svg class="i" viewBox="0 0 24 24"><path d="m9.500 6 6 6-6 6"/></svg>',
@@ -3145,9 +3146,9 @@
         mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t),
         css = (c, a = 1) => `rgba(${c.map(Math.round)},${a})`;
       const K = [
-        [0, "#050a1c", "#0e2554", "#3a72b4", "#040819"],
-        [0.5, "#08205a", "#1d5dc0", "#8fcbf6", "#051233"],
-        [1, "#0f5bd6", "#49a5f8", "#d9f2ff", "#123c86"],
+        [0, "#0f0f0f", "#333333", "#989898", "#0b0b0b"],
+        [0.5, "#242424", "#616161", "#c3c3c3", "#141414"],
+        [1, "#5a5a5a", "#9b9b9b", "#eeeeee", "#3c3c3c"],
       ].map((k) => [k[0], ...k.slice(1).map(hex)]);
       const pal = (a) => {
         const i = a < 0.5 ? 0 : 1,
@@ -3164,7 +3165,7 @@
         c.height = 200;
         const g = c.getContext("2d");
         for (const [col, dy] of [
-          ["130,178,232", 14],
+          ["180,180,180", 14],
           ["255,255,255", 0],
         ])
           for (let i = 0; i < 64; i++) {
@@ -3200,7 +3201,7 @@
         if (sa > 0)
           for (let i = 0; i < 120; i++) {
             const y = hash(i + 9) * 340;
-            cx.fillStyle = `rgba(225,240,255,${sa * (0.2 + 0.7 * hash(i + 50)) * (1 - y / 400) * (0.75 + 0.25 * Math.sin(t / 900 + i))})`;
+            cx.fillStyle = `rgba(244,244,244,${sa * (0.2 + 0.7 * hash(i + 50)) * (1 - y / 400) * (0.75 + 0.25 * Math.sin(t / 900 + i))})`;
             const r = hash(i + 200) > 0.93 ? 1.9 : 1.05;
             cx.fillRect(hash(i) * 720, y + alt * 90, r, r);
           }
@@ -3266,8 +3267,8 @@
             }
           cx.globalAlpha = 1;
           g = cx.createLinearGradient(0, 400, 0, 560);
-          g.addColorStop(0, "rgba(236,247,255,0)");
-          g.addColorStop(1, `rgba(236,247,255,${0.96 * ca})`);
+          g.addColorStop(0, "rgba(244,244,244,0)");
+          g.addColorStop(1, `rgba(244,244,244,${0.96 * ca})`);
           cx.fillStyle = g;
           cx.fillRect(0, 400, 720, 200);
         }
@@ -3282,8 +3283,8 @@
         g.setTransform(r, 0, 0, r, 0, 0);
         g.clearRect(0, 0, 132, 34);
         [
-          [0.5, "#66d7ff55", 1.7],
-          [1, "#eaf7ff", 1],
+          [0.5, "#c1c1c155", 1.7],
+          [1, "#f5f5f5", 1],
         ].forEach(([s, col, ph]) => {
           g.beginPath();
           g.moveTo(0, 32);
@@ -3315,7 +3316,7 @@
 
       /* ---------- pieces ---------- */
       const bar = (st, txt = "", o = {}) =>
-        `<div class="bar glass ${st}" style="--w:${o.w || (st === "listen" ? 264 : 300)}">${img}${st === "listen" ? `<canvas class="rw"></canvas><span class="t"></span><button class="rnd stop" data-a="stop" aria-label="Stop">${I.stop}</button>` : st === "talk" ? `<span class="t caret">${txt}</span><canvas class="rw" style="width:76px"></canvas>` : st === "work" ? `<span class="t">${txt}</span><span class="st go"></span><button class="rnd stop" data-a="stop" aria-label="Stop">${I.stop}</button>` : st === "rec" ? `<span class="rdot"></span><span class="t">${txt}</span><button class="rnd stop" data-a="stop" aria-label="Stop recording">${I.stop}</button>` : st === "hold" ? `<span class="t">${txt}</span><button class="btn pri" data-m="${o.m || "work"}">${o.b || "Carry on"}</button>` : st === "miss" ? `<span class="t">${txt}</span><button class="rnd mic" data-a="mic" aria-label="Start listening">${I.mic}</button>` : st === "wait" ? `<span class="t">${txt}</span>${S.voice ? '<canvas class="rw" style="width:76px"></canvas>' : ""}<button class="rnd stop" data-a="stop" aria-label="Stop">${I.stop}</button>` : st === "ok" ? `<span class="t">${txt}</span><span class="st ok" style="margin-right:8px"></span>` : `<input class="t ask1" aria-label="Ask Opensky" placeholder="${txt || "Ask Opensky…"}" autocomplete="off" spellcheck="false">${o.close ? `<button class="rnd" data-m="idle" aria-label="Close">${I.close}</button>` : ""}${o.gear ? `<button class="rnd gearb" data-a="settings" aria-label="Settings">${I.gear}</button>` : ""}<button class="rnd mic" data-a="mic" aria-label="Start listening">${I.mic}</button>`}</div>`;
+        `<div class="bar glass ${st}" style="--w:${o.w || (st === "listen" ? 264 : 300)}">${img}${st === "listen" ? `<canvas class="rw"></canvas><span class="t"></span><button class="rnd stop" data-a="stop" aria-label="Stop">${I.stop}</button>` : st === "talk" ? `<span class="t caret">${txt}</span><canvas class="rw" style="width:76px"></canvas>` : st === "work" ? `<span class="t">${txt}</span><span class="st go"></span><button class="rnd stop" data-a="stop" aria-label="Stop">${I.stop}</button>` : st === "rec" ? `<span class="rdot"></span><span class="t">${txt}</span><button class="rnd stop" data-a="stop" aria-label="Stop recording">${I.stop}</button>` : st === "hold" ? `<span class="t">${txt}</span><button class="btn pri" data-m="${o.m || "work"}">${o.b || "Carry on"}</button>` : st === "miss" ? `<span class="t">${txt}</span><button class="rnd mic" data-a="mic" aria-label="Start listening">${I.mic}</button>` : st === "wait" ? `<span class="t">${txt}</span>${S.voice ? '<canvas class="rw" style="width:76px"></canvas>' : ""}<button class="rnd stop" data-a="stop" aria-label="Stop">${I.stop}</button>` : st === "ok" ? `<span class="t">${txt}</span><span class="st ok" style="margin-right:8px"></span>` : `<input class="t ask1" aria-label="Ask Playground Skyfall" placeholder="${txt || "Ask Playground Skyfall…"}" autocomplete="off" spellcheck="false">${o.close ? `<button class="rnd" data-m="idle" aria-label="Close">${I.close}</button>` : ""}${o.gear ? `<button class="rnd gearb" data-a="settings" aria-label="Settings">${I.gear}</button>` : ""}<button class="rnd mic" data-a="mic" aria-label="Start listening">${I.mic}</button>`}</div>`;
       const dock = (h) => {
         const d = $("#dock");
         if (h == null) return d.classList.add("up");
@@ -3363,7 +3364,7 @@
       const V = {
         welcome() {
           view(
-            `<div class="demo in" style="display:grid;place-items:center"><div id="wb">${bar("talk", "Put my screenshots in a folder", { w: 420 })}</div></div>${copy("Your computer,<br>by voice", "Say what you want, or type it. Opensky sees your screen and does the clicking.")}${foot('<button class="btn pri" data-a="next">Set up Opensky</button>', false)}`,
+            `<div class="demo in" style="display:grid;place-items:center"><div id="wb">${bar("talk", "Put my screenshots in a folder", { w: 420 })}</div></div>${copy("Your computer,<br>by voice", "Say what you want, or type it. Playground Skyfall sees your screen and does the clicking.")}${foot('<button class="btn pri" data-a="next">Set up Playground Skyfall</button>', false)}`,
           );
           go(async () => {
             for (;;)
@@ -3401,7 +3402,7 @@
             );
           const no = off("mic") && mac();
           view(
-            `<div class="demo in" style="display:grid;place-items:center"><button class="micbig ${no ? "no" : ""}" data-a="${no ? "micset" : "askmic"}" aria-label="Turn on microphone">${I.mic}</button></div>${no ? copy("The microphone is off", "Wrong button? Easy to fix. macOS only asks once, so the switch is now in System Settings. Opensky will take you straight to it.") : copy("Let Opensky hear you", mac() ? "Press the button, then choose Allow when your Mac asks. Your speech turns into text right on this Mac." : "Press the button and start talking. Your speech turns into text right on this PC.")}${foot(`<button class="link" data-a="novoice" style="margin-right:10px">${no ? "Type instead" : "Continue without voice"}</button><button class="btn pri" data-a="${no ? "micset" : "askmic"}">${no ? "Open Microphone Settings" : "Turn on microphone"}</button>`)}`,
+            `<div class="demo in" style="display:grid;place-items:center"><button class="micbig ${no ? "no" : ""}" data-a="${no ? "micset" : "askmic"}" aria-label="Turn on microphone">${I.mic}</button></div>${no ? copy("The microphone is off", "Wrong button? Easy to fix. macOS only asks once, so the switch is now in System Settings. Playground Skyfall will take you straight to it.") : copy("Let Playground Skyfall hear you", mac() ? "Press the button, then choose Allow when your Mac asks. Your speech turns into text right on this Mac." : "Press the button and start talking. Your speech turns into text right on this PC.")}${foot(`<button class="link" data-a="novoice" style="margin-right:10px">${no ? "Type instead" : "Continue without voice"}</button><button class="btn pri" data-a="${no ? "micset" : "askmic"}">${no ? "Open Microphone Settings" : "Turn on microphone"}</button>`)}`,
           );
         },
         listen() {
@@ -3420,7 +3421,7 @@
           const row = (id, n, s) =>
             `<div class="ln"><span class="st" id="${id}"></span><div>${n}<small>${s}</small></div><span class="r" id="${id}r"></span></div>`;
           view(
-            `${copy("Connecting ChatGPT", "Opensky handles each of these for you.", "top")}<div class="card glass in d2">${row("a", "Add the ChatGPT connector", "A small helper from OpenAI")}${row("b", "Sign in", "Opens in your browser")}${row("c", "Pick the best model on your plan", "Needs to see the screen and answer quickly")}</div>${foot('<button class="btn pri" id="nx" data-a="next" disabled>Continue</button>')}`,
+            `${copy("Connecting ChatGPT", "Playground Skyfall handles each of these for you.", "top")}<div class="card glass in d2">${row("a", "Add the ChatGPT connector", "A small helper from OpenAI")}${row("b", "Sign in", "Opens in your browser")}${row("c", "Pick the best model on your plan", "Needs to see the screen and answer quickly")}</div>${foot('<button class="btn pri" id="nx" data-a="next" disabled>Continue</button>')}`,
           );
           go(async () => {
             await sleep(500);
@@ -3447,7 +3448,7 @@
           S.liveOk = S.live = false;
           $("#view h1").textContent = "ChatGPT is connected";
           $("#view .sub").textContent =
-            "Opensky picked Terra. If a better fit appears on your plan, you’ll get a suggestion.";
+            "Playground Skyfall picked Terra. If a better fit appears on your plan, you’ll get a suggestion.";
           $("#nx").disabled = false;
         },
         local() {
@@ -3477,7 +3478,7 @@
         },
         key() {
           view(
-            `${copy("Paste your API key", "Opensky works out who it’s from and suggests a model. You’ll find more in Settings.", "top")}<div class="card glass in d2"><div class="keyw"><input class="key" id="k" aria-label="API key" placeholder="Paste a key" autocomplete="off" spellcheck="false"><span class="tag" id="tag"></span></div><div class="safe" id="safe"></div><div id="kb"></div></div><div class="foot in d3"><button class="back" data-a="back" aria-label="Back">${I.back}</button>${[
+            `${copy("Paste your API key", "Playground Skyfall works out who it’s from and suggests a model. You’ll find more in Settings.", "top")}<div class="card glass in d2"><div class="keyw"><input class="key" id="k" aria-label="API key" placeholder="Paste a key" autocomplete="off" spellcheck="false"><span class="tag" id="tag"></span></div><div class="safe" id="safe"></div><div id="kb"></div></div><div class="foot in d3"><button class="back" data-a="back" aria-label="Back">${I.back}</button>${[
               ["Google", "AIza-sample-key"],
               ["OpenAI", "sk-proj-sample-key"],
               ["OpenRouter", "sk-or-sample-key"],
@@ -3556,7 +3557,7 @@
             return `<${tag} class="ln" ${on ? "" : `data-p="${k}"`} style="padding:20px 0"><span class="st ${on ? "ok" : P[k] === false ? "no" : ""}" style="width:30px;height:30px"></span><div style="font-size:var(--size-heading);font-weight:600">${t}<small style="font-weight:450">${P[k] === false ? x : d}</small></div><span class="r">${on ? "On" : '<span class="btn sec sm">Turn on</span>'}</span></${tag}>`;
           };
           view(
-            `${copy(all ? "You’re in control" : some ? "Some access is still off" : "Let Opensky help on screen", all ? "Say or press Stop at any time to end what Opensky is doing." : some ? "You can turn it on now, or carry on and do it later." : mac() ? "macOS asks you to allow two things. Drag Opensky into each list and you’re done." : "Your desktop asks once. Pick a screen, turn on remote interaction, then press Share.", "top")}<div class="card glass in d2">${r("ctl", "Click and type", "Only when you ask for something", "Off. Opensky can explain and point, but can’t click.")}${r("scr", "See your screen", "To find the right button, and to check its work", "Off. Opensky can’t find things on your screen.")}</div>${foot(all ? next : some ? '<button class="btn sec" data-a="next">Continue for now</button>' : '<button class="link" data-a="noaccess" style="margin-right:10px">Not now</button><button class="btn pri" data-a="sys">' + (mac() ? "Open System Settings" : "Choose a screen") + "</button>")}`,
+            `${copy(all ? "You’re in control" : some ? "Some access is still off" : "Let Playground Skyfall help on screen", all ? "Say or press Stop at any time to end what Playground Skyfall is doing." : some ? "You can turn it on now, or carry on and do it later." : mac() ? "macOS asks you to allow two things. Drag Playground Skyfall into each list and you’re done." : "Your desktop asks once. Pick a screen, turn on remote interaction, then press Share.", "top")}<div class="card glass in d2">${r("ctl", "Click and type", "Only when you ask for something", "Off. Playground Skyfall can explain and point, but can’t click.")}${r("scr", "See your screen", "To find the right button, and to check its work", "Off. Playground Skyfall can’t find things on your screen.")}</div>${foot(all ? next : some ? '<button class="btn sec" data-a="next">Continue for now</button>' : '<button class="link" data-a="noaccess" style="margin-right:10px">Not now</button><button class="btn pri" data-a="sys">' + (mac() ? "Open System Settings" : "Choose a screen") + "</button>")}`,
           );
         },
         shortcut() {
@@ -3614,7 +3615,7 @@
             dock(
               sheet(
                 bar("idle"),
-                `<b style="font-size:var(--size-heading)">${see ? "Opensky can’t see your screen" : "Opensky isn’t allowed to click"}</b><p style="color:var(--color-text-2);margin:4px 0 16px">Turn on “${see ? "See your screen" : "Click and type"}” and it will finish this for you.</p><div style="display:flex;gap:9px"><button class="btn sec" style="flex:1" data-a="later">Not now</button><button class="btn pri" style="flex:1" data-p="${miss}">Turn on</button></div>`,
+                `<b style="font-size:var(--size-heading)">${see ? "Playground Skyfall can’t see your screen" : "Playground Skyfall isn’t allowed to click"}</b><p style="color:var(--color-text-2);margin:4px 0 16px">Turn on “${see ? "See your screen" : "Click and type"}” and it will finish this for you.</p><div style="display:flex;gap:9px"><button class="btn sec" style="flex:1" data-a="later">Not now</button><button class="btn pri" style="flex:1" data-p="${miss}">Turn on</button></div>`,
               ),
             );
             return;
@@ -3650,7 +3651,10 @@
               '<span class="ring"><b>Click this one</b></span>',
             );
             dock(bar("ok", "It’s on the left", { w: 270 }));
-            c = ["There it is", "Click it yourself, or ask Opensky to do it."];
+            c = [
+              "There it is",
+              "Click it yourself, or ask Playground Skyfall to do it.",
+            ];
           }
           if (p === 2) {
             dock(bar("work", "Finding your screenshots", { w: 380 }));
@@ -3704,7 +3708,7 @@
         ready() {
           dock();
           view(`<img class="logo" src="${ICON}" alt="">
-  <div class="sum in d3">${S.voice ? `<span><i class="st ok"></i>Voice ${S.live ? "through " + S.ai : "on " + here()}</span>` : '<button data-a="fixvoice"><i class="st no"></i>Voice is off. <u>Turn on</u></button>'}<span><i class="st ok"></i>${S.ai || "ChatGPT"}</span>${S.os === "win" ? "" : off("ctl") || off("scr") ? `<button data-p="${off("ctl") ? "ctl" : "scr"}"><i class="st no"></i>Screen access is off. <u>Turn on</u></button>` : '<span><i class="st ok"></i>Screen access</span>'}<span><i class="st ok"></i>${keyName()}</span></div>${copy("Opensky is ready", `Press ${mac() ? "Control" : "Ctrl"} + Space whenever you need it. It’s also in your ${mac() ? "menu bar and Dock" : "tray and taskbar"}.`)}${foot(`<button class="tog" data-a="login" role="switch" aria-checked="${S.login}"><span class="sw ${S.login ? "on" : ""}"></span>Open at login</button><button class="btn pri" data-a="next" style="margin-left:10px">Start using Opensky</button>`)}`);
+  <div class="sum in d3">${S.voice ? `<span><i class="st ok"></i>Voice ${S.live ? "through " + S.ai : "on " + here()}</span>` : '<button data-a="fixvoice"><i class="st no"></i>Voice is off. <u>Turn on</u></button>'}<span><i class="st ok"></i>${S.ai || "ChatGPT"}</span>${S.os === "win" ? "" : off("ctl") || off("scr") ? `<button data-p="${off("ctl") ? "ctl" : "scr"}"><i class="st no"></i>Screen access is off. <u>Turn on</u></button>` : '<span><i class="st ok"></i>Screen access</span>'}<span><i class="st ok"></i>${keyName()}</span></div>${copy("Playground Skyfall is ready", `Press ${mac() ? "Control" : "Ctrl"} + Space whenever you need it. It’s also in your ${mac() ? "menu bar and Dock" : "tray and taskbar"}.`)}${foot(`<button class="tog" data-a="login" role="switch" aria-checked="${S.login}"><span class="sw ${S.login ? "on" : ""}"></span>Open at login</button><button class="btn pri" data-a="next" style="margin-left:10px">Start using Playground Skyfall</button>`)}`);
         },
         daily(m = "idle") {
           const k = { traymenu: "tray", dockmenu: "dock" }[m];
@@ -3775,7 +3779,7 @@
               dock(
                 sheet(
                   bar("idle"),
-                  `<b style="font-size:var(--size-heading)">Opensky can’t hear you</b><p style="color:var(--color-text-2);margin:4px 0 16px">The microphone was turned off in ${mac() ? "System Settings" : "Windows Settings"}. You can still type.</p><div style="display:flex;gap:9px"><button class="btn sec" style="flex:1" data-m="idle">Type instead</button><button class="btn pri" style="flex:1" data-a="micset">Turn on</button></div>`,
+                  `<b style="font-size:var(--size-heading)">Playground Skyfall can’t hear you</b><p style="color:var(--color-text-2);margin:4px 0 16px">The microphone was turned off in ${mac() ? "System Settings" : "Windows Settings"}. You can still type.</p><div style="display:flex;gap:9px"><button class="btn sec" style="flex:1" data-m="idle">Type instead</button><button class="btn pri" style="flex:1" data-a="micset">Turn on</button></div>`,
                 ),
               ),
             settings: () => dock(PAGES[S.page || "main"]()),
@@ -3795,7 +3799,7 @@
             getting: () =>
               dock(
                 note(
-                  "Getting Opensky 0.10",
+                  "Getting Playground Skyfall 0.10",
                   "You can keep working.",
                   "",
                   '<div class="up1"><i style="width:42%"></i></div>',
@@ -3804,7 +3808,7 @@
             asksless: () =>
               dock(
                 note(
-                  "Opensky asks less now",
+                  "Playground Skyfall asks less now",
                   "It checks with you only when it matters, like before paying or deleting. You can go back to approving every step.",
                   b1("Change", 'data-go="settings:ask"') +
                     b2("OK", 'data-m="idle"'),
@@ -3813,7 +3817,7 @@
             checks: () =>
               dock(
                 note(
-                  "Opensky keeps itself up to date",
+                  "Playground Skyfall keeps itself up to date",
                   "Once a day, it gets new versions from GitHub and installs them when you quit. GitHub sees your internet address, but nothing you say or do.",
                   b1("Turn off", 'data-checks="off"') +
                     b2("Keep on", 'data-checks="on"'),
@@ -3822,7 +3826,7 @@
             update: () =>
               dock(
                 note(
-                  "Opensky 0.10 is ready",
+                  "Playground Skyfall 0.10 is ready",
                   "It restarts in a few seconds and keeps your settings.",
                   b1("Later", 'data-m="idle"') + b2("Restart", 'data-m="idle"'),
                 ),
@@ -3830,7 +3834,7 @@
             elsewhere: () =>
               dock(
                 note(
-                  "Opensky 0.10 is available",
+                  "Playground Skyfall 0.10 is available",
                   "This copy can’t update itself. Download the new one.",
                   b1("Later", 'data-m="idle"') +
                     b2("View release", 'data-m="idle"'),
@@ -3886,7 +3890,7 @@
               dock(
                 note(
                   "Did that work?",
-                  "Opensky clicked, but nothing on screen changed. It stopped so it doesn’t click twice.",
+                  "Playground Skyfall clicked, but nothing on screen changed. It stopped so it doesn’t click twice.",
                   b1("Stop", 'data-m="idle"') +
                     b2("Look again", 'data-m="work"'),
                 ),
@@ -3895,7 +3899,7 @@
               dock(
                 note(
                   "Windows protects this window",
-                  "It’s running as administrator, so Opensky can’t click here. You can do this step, then carry on.",
+                  "It’s running as administrator, so Playground Skyfall can’t click here. You can do this step, then carry on.",
                   b1("Stop", 'data-m="idle"') + b2("Carry on", 'data-m="work"'),
                 ),
               ),
@@ -3903,7 +3907,7 @@
               dock(
                 note(
                   "No answer, so nothing was sent",
-                  "Opensky waits 24 seconds, then cancels to be safe.",
+                  "Playground Skyfall waits 24 seconds, then cancels to be safe.",
                   b1("Discard", 'data-m="idle"') +
                     b2("Ask me again", 'data-m="approve"'),
                 ),
@@ -3912,7 +3916,7 @@
               go(() =>
                 yesno(
                   "Share this sheet with Sam?",
-                  "Opensky will click “Send” in Google Sheets. Sam will be able to edit.",
+                  "Playground Skyfall will click “Send” in Google Sheets. Sam will be able to edit.",
                   "Cancel",
                   '<div class="pic"><u>Send<span class="ring"></span></u></div>',
                   "Shared with Sam",
@@ -4040,8 +4044,8 @@
         inDock = () => S.where !== "bar";
       const state = () =>
         ({
-          listen: ["Listening", "#66d7ff"],
-          work: ["Reading your budget", "#66d7ff"],
+          listen: ["Listening", "#c1c1c1"],
+          work: ["Reading your budget", "#c1c1c1"],
           approve: ["Waiting for you", "#ffc861"],
           blocked: ["Microphone is off", "#ffc861"],
         })[
@@ -4061,17 +4065,17 @@
         $("#shelf").hidden = !(d && mac());
         $("#shelf").innerHTML =
           [
-            "linear-gradient(#7cc5ff,#2f7ff0)",
-            "linear-gradient(#fff,#dfe8f3)",
+            "linear-gradient(#bcbcbc,#7c7c7c)",
+            "linear-gradient(#fff,#e7e7e7)",
             "linear-gradient(#8fe3a8,#2fae63)",
             "linear-gradient(#ffd983,#f29b38)",
           ]
             .map((c) => `<span style="--c:${c}"></span>`)
             .join("") +
           (inDock()
-            ? `<button id="dk1" data-a="openbar" aria-label="Opensky in the Dock">${img}</button>`
+            ? `<button id="dk1" data-a="openbar" aria-label="Playground Skyfall in the Dock">${img}</button>`
             : "") +
-          '<span style="--c:linear-gradient(#c8d2e0,#8593a8)"></span>';
+          '<span style="--c:linear-gradient(#d2d2d2,#939393)"></span>';
         for (const e of [$("#tray"), $("#tb"), $("#dk1")])
           if (e) {
             e.classList.toggle("flag", on);
@@ -4089,10 +4093,10 @@
             `<button data-a="${a}">${l}${x ? `<span>${x}</span>` : ""}</button>`;
         m.innerHTML =
           (k === "tray"
-            ? `<div class="top">${img}<div><b>Opensky</b><small style="--f:${f}">${t}</small></div></div>${off("mic") ? '<button class="fix" data-a="micset">Turn on microphone</button>' : ""}`
+            ? `<div class="top">${img}<div><b>Playground Skyfall</b><small style="--f:${f}">${t}</small></div></div>${off("mic") ? '<button class="fix" data-a="micset">Turn on microphone</button>' : ""}`
             : "") +
           (busy ? it("stop", "Stop") : "") +
-          it("openbar", "Ask Opensky", keyName()) +
+          it("openbar", "Ask Playground Skyfall", keyName()) +
           (S.mode === "listen"
             ? it("stop", "Stop listening")
             : busy || off("mic")
@@ -4102,7 +4106,11 @@
           it("settings", "Settings…", mac() ? "⌘ ," : "") +
           (k === "tray" ? it("upd", "Check for updates") : "") +
           "<hr>" +
-          it("quit", "Quit Opensky", mac() && k === "tray" ? "⌘ Q" : "");
+          it(
+            "quit",
+            "Quit Playground Skyfall",
+            mac() && k === "tray" ? "⌘ Q" : "",
+          );
         m.hidden = false;
         const b = $(
             k === "tray" ? "#tray" : mac() ? "#dk1" : "#tb",
@@ -4129,7 +4137,7 @@
       }
       function gnome() {
         $("#over").innerHTML =
-          `<div class="sheetbg"><div class="gno"><b>Share your screen</b><p>Opensky wants to see and control your screen.</p><div class="sc1"><button aria-pressed="true"><i></i>Built-in display</button><button aria-pressed="false" disabled style="opacity:.5"><i style="opacity:.4"></i>No second display</button></div><label>Allow Remote Interaction<button class="sw on" id="ri" aria-label="Allow Remote Interaction"></button></label><div class="two">${b1("Cancel", 'data-a="gno"')}${b2("Share", 'data-a="gyes"')}</div></div></div>`;
+          `<div class="sheetbg"><div class="gno"><b>Share your screen</b><p>Playground Skyfall wants to see and control your screen.</p><div class="sc1"><button aria-pressed="true"><i></i>Built-in display</button><button aria-pressed="false" disabled style="opacity:.5"><i style="opacity:.4"></i>No second display</button></div><label>Allow Remote Interaction<button class="sw on" id="ri" aria-label="Allow Remote Interaction"></button></label><div class="two">${b1("Cancel", 'data-a="gno"')}${b2("Share", 'data-a="gyes"')}</div></div></div>`;
         $("#ri").onclick = (e) => {
           e.stopPropagation();
           e.currentTarget.classList.toggle("on");
@@ -4198,9 +4206,9 @@
         main() {
           const bad = off("mic") || off("ctl") || off("scr");
           return `<div class="glass sheet">${bar("idle", "", { close: 1 })}<div class="set in">${link("Your AI", S.ai + ", " + plain(S.model), "", 'data-pg="ai"')}${link("Voice", !S.voice ? "Off" : S.live || (S.ai === "ChatGPT" && S.set.away) ? "Heard by " + S.ai : "Turned into text on " + here(), "", 'data-pg="voice"')}${link("Ask before", ["Moving, sending, buying, deleting", "Every click and keystroke", "Never asks"][S.set.ask || 0], "", 'data-pg="ask"')}${link("Access", bad ? '<span style="color:var(--color-warn)">Something is off</span>' : "Everything is on", "", 'data-pg="access"')}${link("Shortcut", S.set.keys || keyName(), "", 'data-pg="keys"')}${line(
-            "Show Opensky in",
+            "Show icon in",
             "",
-            `<span class="where" role="group" aria-label="Show Opensky in">${[
+            `<span class="where" role="group" aria-label="Show icon in">${[
               ["bar", mac() ? "Menu bar" : "Tray"],
               ["dock", mac() ? "Dock" : "Taskbar"],
               ["both", "Both"],
@@ -4265,7 +4273,7 @@
         voice() {
           return page(
             "Voice",
-            `${line("Voice", S.voice ? "Say it instead of typing" : "You can still type", sw(S.voice, "voice", "Voice"))}${link("Language", ["Automatic", "English", "日本語", "Español", "العربية"][S.set.lang || 0], "", 'data-pg="lang"')}${line("Start listening when Opensky opens", "", sw(S.set.auto !== false, "auto", "Start listening when Opensky opens"))}${
+            `${line("Voice", S.voice ? "Say it instead of typing" : "You can still type", sw(S.voice, "voice", "Voice"))}${link("Language", ["Automatic", "English", "日本語", "Español", "العربية"][S.set.lang || 0], "", 'data-pg="lang"')}${line("Start listening when Playground Skyfall opens", "", sw(S.set.auto !== false, "auto", "Start listening when Playground Skyfall opens"))}${
               S.ai === "ChatGPT"
                 ? line(
                     `Turn speech into text on ${here()}`,
@@ -4309,7 +4317,7 @@
                 "Suggested",
               ],
               ["Every click and keystroke", "Slower. You approve each step."],
-              ["Never", "Opensky acts without checking with you."],
+              ["Never", "Playground Skyfall acts without checking with you."],
             ])}<p class="tip ${a === 2 ? "w" : ""}">${a === 2 ? "A wrong click could send, buy or delete something. Stop still works at any time." : "You can always say or press Stop."}</p>`,
           );
         },
@@ -4332,7 +4340,7 @@
               .map((x) => `<b>${x}</b>`)
               .join(
                 "",
-              )}</div><p class="tip" style="text-align:center">Opens and hides Opensky from any app.</p><div class="two" style="padding:6px 0 8px">${b1("Change", 'data-pg="keysrec"')}</div>`,
+              )}</div><p class="tip" style="text-align:center">Opens and hides Playground Skyfall from any app.</p><div class="two" style="padding:6px 0 8px">${b1("Change", 'data-pg="keysrec"')}</div>`,
           );
         },
         keysrec() {
@@ -4352,7 +4360,7 @@
         more() {
           return page(
             "More",
-            `${link("What you can say", "Quick commands that skip your AI", "", 'data-pg="cmds"')}${link("Instructions", "How Opensky should work with you", "", 'data-pg="inst"')}${line("Slower mouse", "So you can follow along", sw(S.set.slow, "slow", "Slower mouse"))}${line("Share button names", "Helps your AI find things. Names can include private text.", sw(S.set.names, "names", "Share button names"))}${link("Updates", "Up to date", "", 'data-pg="upd"')}${link("Set up again", "", "", 'data-go="welcome"')}`,
+            `${link("What you can say", "Quick commands that skip your AI", "", 'data-pg="cmds"')}${link("Instructions", "How Playground Skyfall should work with you", "", 'data-pg="inst"')}${line("Slower mouse", "So you can follow along", sw(S.set.slow, "slow", "Slower mouse"))}${line("Share button names", "Helps your AI find things. Names can include private text.", sw(S.set.names, "names", "Share button names"))}${link("Updates", "Up to date", "", 'data-pg="upd"')}${link("Set up again", "", "", 'data-go="welcome"')}`,
           );
         },
         cmds() {
@@ -4385,14 +4393,14 @@
         upd() {
           return page(
             "Updates",
-            `${line("Opensky 0.9", "Checked today", '<span style="color:var(--color-ok)">Up to date</span>')}${line("Update automatically", "", sw(S.set.daily !== false, "daily", "Update automatically"))}<div class="two" style="padding:10px 0 8px">${b1("Check now", 'data-a="upd"')}</div>`,
+            `${line("Playground Skyfall 0.9", "Checked today", '<span style="color:var(--color-ok)">Up to date</span>')}${line("Update automatically", "", sw(S.set.daily !== false, "daily", "Update automatically"))}<div class="two" style="padding:10px 0 8px">${b1("Check now", 'data-a="upd"')}</div>`,
             "more",
           );
         },
       };
       function browser() {
         $("#over").innerHTML =
-          `<div class="sheetbg"><div class="browser"><div class="tb"><i></i><i></i><i></i><span>Your browser</span></div><div class="pg"><h2>Connect Opensky to ChatGPT?</h2><p>Sign-in happens on OpenAI’s own page.<br>Opensky never sees your password.</p><button data-a="signed">Approve</button><button data-a="nosign" style="background:none;color:#56637a;margin-top:6px">Cancel</button></div></div></div>`;
+          `<div class="sheetbg"><div class="browser"><div class="tb"><i></i><i></i><i></i><span>Your browser</span></div><div class="pg"><h2>Connect Playground Skyfall to ChatGPT?</h2><p>Sign-in happens on OpenAI’s own page.<br>Playground Skyfall never sees your password.</p><button data-a="signed">Approve</button><button data-a="nosign" style="background:none;color:#636363;margin-top:6px">Cancel</button></div></div></div>`;
       }
       function coach(h, p, b, done) {
         const c = $("#coach");
@@ -4413,7 +4421,7 @@
         ]
           .map(
             ([x, y], i) =>
-              `<div class="ico shot" style="left:${x}px;top:${y}px;--g:linear-gradient(140deg,${["#f2b36b,#d8664f", "#7bc6f5,#2f6fd6", "#8fd6bd,#2d8f86", "#c3b2f2,#6b5bd0", "#f5d77e,#e09a3c", "#8fb4e8,#3a558f", "#f2a0a8,#c4536d", "#9be0ee,#3496b8", "#b9d88a,#5f9a45"][i]})"><i></i><span>Screenshot<br>${[3, 4, 4, 7, 9, 11, 12, 15, 16][i]} Dec</span></div>`,
+              `<div class="ico shot" style="left:${x}px;top:${y}px;--g:linear-gradient(140deg,${["#f2b36b,#d8664f", "#bbbbbb,#6e6e6e", "#8fd6bd,#2d8f86", "#bfbfbf,#6f6f6f", "#f5d77e,#e09a3c", "#b2b2b2,#575757", "#f2a0a8,#c4536d", "#d1d1d1,#838383", "#b9d88a,#5f9a45"][i]})"><i></i><span>Screenshot<br>${[3, 4, 4, 7, 9, 11, 12, 15, 16][i]} Dec</span></div>`,
           )
           .join("") +
         [
@@ -4447,7 +4455,7 @@
                 "Privacy",
               ],
           d = S.dark;
-        return `<div class="dw" style="left:96px;top:112px;width:590px;height:${k ? 330 : 392}px;grid-template-columns:164px 1fr"><div class="sd">${a.map((n, i) => `<div class="${i === 3 + k ? "on" : ""}" style="--c:${i === 3 + k ? "#ffffff66" : ["#3f9bff", "#3f9bff", "#8a94a6", "#5b6ee0", "#49b0ff", "#ef6a7b", "#3f9bff"][i]}">${n}</div>`).join("")}</div><div class="mn"><h3>${a[3 + k]}</h3>${
+        return `<div class="dw" style="left:96px;top:112px;width:590px;height:${k ? 330 : 392}px;grid-template-columns:164px 1fr"><div class="sd">${a.map((n, i) => `<div class="${i === 3 + k ? "on" : ""}" style="--c:${i === 3 + k ? "#ffffff66" : ["#939393", "#939393", "#949494", "#797979", "#a2a2a2", "#ef6a7b", "#939393"][i]}">${n}</div>`).join("")}</div><div class="mn"><h3>${a[3 + k]}</h3>${
           k
             ? `<div class="opts">${[
                 ["Larger Text", 30],
@@ -4462,7 +4470,7 @@
                 .join(
                   "",
                 )}</div><div class="rowz"><div><span>Brightness</span><span>Automatic</span></div><div><span>Night Shift</span><span>Sunset to sunrise</span></div></div>`
-            : `<div class="opts"><div class="opt look ${d ? "" : "on"}" id="lt"><i></i>Light</div><div class="opt look n ${d ? "on" : ""}" id="dk"><i></i>Dark</div></div><div class="rowz"><div><span>Accent color</span><span class="dots">${["#2f7df6", "#8a5be0", "#e0559a", "#ef6a4b", "#f0b44c", "#47b36c"].map((c) => `<u style="--c:${c}"></u>`).join("")}</span></div><div><span>Scroll bars</span><span>When scrolling</span></div></div>`
+            : `<div class="opts"><div class="opt look ${d ? "" : "on"}" id="lt"><i></i>Light</div><div class="opt look n ${d ? "on" : ""}" id="dk"><i></i>Dark</div></div><div class="rowz"><div><span>Accent color</span><span class="dots">${["#7b7b7b", "#797979", "#e0559a", "#ef6a4b", "#f0b44c", "#47b36c"].map((c) => `<u style="--c:${c}"></u>`).join("")}</span></div><div><span>Scroll bars</span><span>When scrolling</span></div></div>`
         }</div></div>`;
       };
       const budget = () => {
@@ -4582,7 +4590,7 @@
         $("#kb").innerHTML =
           v.startsWith("sk-") && v.length > 8
             ? `<div class="from">A few services use keys like this. Which one is yours from?<div class="chips">${["OpenAI", "DeepSeek"].map((n) => `<button data-from="${n}">${n}</button>`).join("")}</div></div>`
-            : `<div class="from">${v.length > 8 ? "Opensky doesn’t recognize this key. It works with keys from" : "Works with keys from"}<div class="chips">${["OpenAI", "Google", "OpenRouter", "Vercel", "DeepSeek", "TrustedRouter"].map((n) => `<span>${n}</span>`).join("")}</div></div>`;
+            : `<div class="from">${v.length > 8 ? "Playground Skyfall doesn’t recognize this key. It works with keys from" : "Works with keys from"}<div class="chips">${["OpenAI", "Google", "OpenRouter", "Vercel", "DeepSeek", "TrustedRouter"].map((n) => `<span>${n}</span>`).join("")}</div></div>`;
       }
       function addr() {
         const u = $("#u").value.trim(),
@@ -4608,40 +4616,40 @@
         [
           "“Turn on dark mode”",
           "Changes a setting without the hunt.",
-          BG("#8cc8fa") +
-            '<path d="M59 0h59v72H59z" fill="#0b1c44"/>' +
+          BG("#c1c1c1") +
+            '<path d="M59 0h59v72H59z" fill="#1e1e1e"/>' +
             W(22, 16, 37, 40) +
-            '<path d="M59 16h33a4 4 0 0 1 4 4v32a4 4 0 0 1-4 4H59z" fill="#25304a"/>' +
-            W(30, 25, 22, 4, "#b9c9de") +
-            W(30, 34, 16, 4, "#d5dfec") +
-            W(66, 25, 22, 4, "#5d6d8e") +
-            W(66, 34, 16, 4, "#46546f"),
+            '<path d="M59 16h33a4 4 0 0 1 4 4v32a4 4 0 0 1-4 4H59z" fill="#313131"/>' +
+            W(30, 25, 22, 4, "#c8c8c8") +
+            W(30, 34, 16, 4, "#dedede") +
+            W(66, 25, 22, 4, "#6e6e6e") +
+            W(66, 34, 16, 4, "#545454"),
         ],
         [
           "“Where do I turn on captions?”",
           "Points to it on your screen.",
-          BG("#dcebfb") +
+          BG("#eaeaea") +
             W(14, 12, 90, 48) +
-            W(22, 22, 40, 4, "#b9c9de") +
-            W(22, 33, 52, 4, "#d5dfec") +
-            W(22, 44, 34, 4, "#d5dfec") +
-            '<rect x="80" y="28" width="16" height="10" rx="5" fill="#9fb2cd"/><rect x="74" y="22" width="28" height="22" rx="9" fill="none" stroke="#268bff" stroke-width="3"/>',
+            W(22, 22, 40, 4, "#c8c8c8") +
+            W(22, 33, 52, 4, "#dedede") +
+            W(22, 44, 34, 4, "#dedede") +
+            '<rect x="80" y="28" width="16" height="10" rx="5" fill="#b1b1b1"/><rect x="74" y="22" width="28" height="22" rx="9" fill="none" stroke="#838383" stroke-width="3"/>',
         ],
         [
           "“Where did I go over budget?”",
           "Reads the sheet in front of you and explains it.",
-          BG("#e8f1fb") +
+          BG("#f0f0f0") +
             [18, 20, 17, 22, 24, 46]
               .map(
                 (h, i) =>
-                  `<rect x="${17 + i * 15}" y="${60 - h}" width="10" height="${h}" rx="3" fill="${i > 4 ? "#1f6fe5" : "#a9c9ee"}"/>`,
+                  `<rect x="${17 + i * 15}" y="${60 - h}" width="10" height="${h}" rx="3" fill="${i > 4 ? "#6c6c6c" : "#c7c7c7"}"/>`,
               )
               .join(""),
         ],
         [
           "“Put my screenshots in a folder”",
           "Tidies up, and checks before it moves anything.",
-          BG("#2f7bd8") +
+          BG("#767676") +
             [
               [16, 10],
               [24, 17],
@@ -4649,36 +4657,36 @@
             ]
               .map(
                 ([x, y]) =>
-                  `<rect x="${x}" y="${y}" width="36" height="26" rx="3" fill="#9fd2fb" stroke="#fff" stroke-width="2"/>`,
+                  `<rect x="${x}" y="${y}" width="36" height="26" rx="3" fill="#cccccc" stroke="#fff" stroke-width="2"/>`,
               )
               .join("") +
-            '<path d="M72 26a4 4 0 0 1 4-4h9l4 5h13a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H76a4 4 0 0 1-4-4z" fill="#bfe4ff"/>',
+            '<path d="M72 26a4 4 0 0 1 4-4h9l4 5h13a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H76a4 4 0 0 1-4-4z" fill="#dfdfdf"/>',
         ],
         [
           "“Fill in this form from the PDF”",
           "Copies details from one window to another.",
-          BG("#dcebfb") +
+          BG("#eaeaea") +
             W(12, 12, 38, 48) +
-            W(18, 20, 20, 4, "#1f6fe5") +
-            W(18, 30, 26, 4, "#c4d2e4") +
-            W(18, 40, 18, 4, "#c4d2e4") +
+            W(18, 20, 20, 4, "#6c6c6c") +
+            W(18, 30, 26, 4, "#d1d1d1") +
+            W(18, 40, 18, 4, "#d1d1d1") +
             W(62, 12, 44, 48) +
             [20, 33, 46]
               .map(
                 (y, i) =>
-                  `<rect x="68" y="${y}" width="32" height="8" rx="3" fill="${i < 2 ? "#cfe3fb" : "none"}" stroke="#7fb2ee" stroke-width="1.5"/>`,
+                  `<rect x="68" y="${y}" width="32" height="8" rx="3" fill="${i < 2 ? "#e2e2e2" : "none"}" stroke="#aeaeae" stroke-width="1.5"/>`,
               )
               .join(""),
         ],
         [
           "“What does this error mean?”",
           "Tells you in plain words, and what to do next.",
-          BG("#c9d8ea") +
+          BG("#d7d7d7") +
             W(24, 14, 70, 44) +
             '<circle cx="38" cy="29" r="6" fill="#f0564f"/>' +
-            W(50, 25, 34, 4, "#8fa3bf") +
-            W(50, 34, 24, 4, "#c4d2e4") +
-            W(64, 44, 22, 8, "#1f6fe5"),
+            W(50, 25, 34, 4, "#a2a2a2") +
+            W(50, 34, 24, 4, "#d1d1d1") +
+            W(64, 44, 22, 8, "#6c6c6c"),
         ],
       ];
 
@@ -4710,9 +4718,9 @@
           $("#win").classList.add("back");
         }
         $("#over").innerHTML =
-          `<div id="sys"><div class="sysw"><div class="side"><div style="--c:#3f9bff">Wi-Fi</div><div style="--c:#3f9bff">Bluetooth</div><div style="--c:#8a94a6">${mac() ? "General" : "System"}</div><div style="--c:#3f9bff">Accessibility</div><div style="--c:#5b6ee0">${mac() ? "Appearance" : "Personalization"}</div><div style="--c:#49b0ff">Displays</div><div class="on" style="--c:#ffffff55">Privacy</div></div><div class="main"><h3>${T[0]}</h3><p>${T[1]}</p><div class="list" id="ls">${[
+          `<div id="sys"><div class="sysw"><div class="side"><div style="--c:#939393">Wi-Fi</div><div style="--c:#939393">Bluetooth</div><div style="--c:#949494">${mac() ? "General" : "System"}</div><div style="--c:#939393">Accessibility</div><div style="--c:#797979">${mac() ? "Appearance" : "Personalization"}</div><div style="--c:#a2a2a2">Displays</div><div class="on" style="--c:#ffffff55">Privacy</div></div><div class="main"><h3>${T[0]}</h3><p>${T[1]}</p><div class="list" id="ls">${[
             ["Lantern", "#e2a23b"],
-            ["Margin Notes", "#6a7fe8"],
+            ["Margin Notes", "#898989"],
             ["Shotbox", "#38a88c"],
           ]
             .map(
@@ -4721,7 +4729,7 @@
             )
             .join(
               "",
-            )}${mic ? `<button class="app ask2" data-a="micon">${img}Opensky<span class="sw" id="nsw"></span></button>` : ""}</div></div></div><div class="helper glass">${mic ? `<div class="tile" style="cursor:default">${img}</div>` : `<button class="tile" id="tile" aria-label="Add Opensky to the list">${img}<span class="gh">${img}</span></button>`}<div><b id="ht">${mic ? "Turn on Opensky in the list" : "Drag Opensky into the list"}</b><p id="hp">${mic ? "Opensky will notice and carry on." : `This turns on “${T[2]}”. Your Mac may ask for Touch ID.`}</p></div><button class="link" data-a="nosys">Not now</button>${mic ? "" : `<span class="pips"><i class="${S.perm.ctl ? "on" : ""}"></i><i class="${S.perm.scr ? "on" : ""}"></i></span>`}</div></div>`;
+            )}${mic ? `<button class="app ask2" data-a="micon">${img}Playground Skyfall<span class="sw" id="nsw"></span></button>` : ""}</div></div></div><div class="helper glass">${mic ? `<div class="tile" style="cursor:default">${img}</div>` : `<button class="tile" id="tile" aria-label="Add Playground Skyfall to the list">${img}<span class="gh">${img}</span></button>`}<div><b id="ht">${mic ? "Turn on Playground Skyfall in the list" : "Drag Playground Skyfall into the list"}</b><p id="hp">${mic ? "Playground Skyfall will notice and carry on." : `This turns on “${T[2]}”. Your Mac may ask for Touch ID.`}</p></div><button class="link" data-a="nosys">Not now</button>${mic ? "" : `<span class="pips"><i class="${S.perm.ctl ? "on" : ""}"></i><i class="${S.perm.scr ? "on" : ""}"></i></span>`}</div></div>`;
         if (mic) return;
         const t = $("#tile");
         let s = null;
@@ -4781,7 +4789,7 @@
         $(".helper .link").style.visibility = "hidden";
         $("#ls").insertAdjacentHTML(
           "beforeend",
-          `<div class="app new">${img}Opensky<span class="sw" id="nsw"></span></div>`,
+          `<div class="app new">${img}Playground Skyfall<span class="sw" id="nsw"></span></div>`,
         );
         await sleep(420);
         $("#nsw").classList.add("on");
@@ -4791,7 +4799,7 @@
         $("#ht").textContent = all ? "All set" : "That’s on";
         $("#hp").textContent =
           k === "scr"
-            ? "Opensky reopens itself and picks up where you were."
+            ? "Playground Skyfall reopens itself and picks up where you were."
             : S.step === "access" && !all
               ? "Opening the second list."
               : "Taking you back.";
@@ -4915,7 +4923,7 @@
             return V.listen();
           }
           $("#over").innerHTML =
-            `<div class="sheetbg"><div class="alert" role="dialog">${img}<b>“Opensky” would like to access the microphone.</b><p>Opensky listens while voice control is active.</p><div><button data-a="nomic">Don’t Allow</button><button class="y" data-a="mic1">Allow</button></div></div></div>`;
+            `<div class="sheetbg"><div class="alert" role="dialog">${img}<b>“Playground Skyfall” would like to access the microphone.</b><p>Playground Skyfall listens while voice control is active.</p><div><button data-a="nomic">Don’t Allow</button><button class="y" data-a="mic1">Allow</button></div></div></div>`;
         },
         nomic() {
           S.perm.mic = false;
@@ -4987,7 +4995,7 @@
             $("#nsw").classList.add("on");
             S.perm.mic = true;
             S.voice = true;
-            $("#ht").textContent = "Opensky can hear you";
+            $("#ht").textContent = "Playground Skyfall can hear you";
             $("#hp").textContent = "Taking you back.";
             await sleep(1200);
             closeSys();
@@ -5230,7 +5238,7 @@
       $("#jump").innerHTML = STEPS.map(
         (s) => `<button data-s="${s[0]}">${s[1]}</button>`,
       ).join("");
-      /* Every screen in Opensky. DESIGN.md, the pictures and the tests are built from this list. */
+      /* Every screen in Playground Skyfall. DESIGN.md, the pictures and the tests are built from this list. */
       const press = (q) => {
         const e = $(q);
         if (!e) throw Error("No " + q);
@@ -5269,7 +5277,7 @@
             [
               "welcome",
               "Welcome",
-              "Shows what Opensky does before asking for anything.",
+              "Shows what Playground Skyfall does before asking for anything.",
               () => at("welcome"),
             ],
             [
@@ -5344,7 +5352,7 @@
             [
               "chatgpt",
               "ChatGPT: sign in",
-              "Opensky installs the connector, then opens the browser.",
+              "Playground Skyfall installs the connector, then opens the browser.",
               async () => {
                 at("ai");
                 A.chatgpt();
@@ -5395,7 +5403,7 @@
                 A.local();
                 $("#view h1").textContent = "The download stopped";
                 $("#view .sub").textContent =
-                  "The connection dropped. Opensky kept the first 1.1 GB and can carry on from there.";
+                  "The connection dropped. Playground Skyfall kept the first 1.1 GB and can carry on from there.";
                 $("#d").className = "st no";
                 $("#p").style.width = "58%";
                 $("#dr").textContent = "1.1 of 1.9 GB";
@@ -5528,7 +5536,7 @@
             ],
             [
               "access-drag",
-              "Drag Opensky into the list",
+              "Drag Playground Skyfall into the list",
               "A helper floats under System Settings.",
               () => {
                 at("access");
@@ -5625,7 +5633,7 @@
             [
               "bar",
               "Idle",
-              "240 by 42. Widens when pointed at.",
+              "240 by 34. Widens when pointed at.",
               () => mode("idle"),
             ],
             [
@@ -5655,7 +5663,7 @@
             [
               "bar-pointer",
               "Its own pointer",
-              "Opensky shows where it acts. Your mouse stays yours.",
+              "Playground Skyfall shows where it acts. Your mouse stays yours.",
               async () => {
                 mode("work");
                 await cur($("#over1"), 0.5, 0.5);
@@ -5682,7 +5690,7 @@
             [
               "bar-recording",
               "Recording",
-              "The only red in Opensky.",
+              "The only red in Playground Skyfall.",
               () => mode("rec"),
             ],
             [
@@ -5758,7 +5766,7 @@
             [
               "mark-label",
               "Pointer",
-              "Opensky’s own arrow. Never covers the target.",
+              "Playground Skyfall’s own arrow. Never covers the target.",
               () => mode("label"),
             ],
             ["mark-box", "Box", "For an area.", () => mode("box")],
@@ -5950,7 +5958,7 @@
             [
               "menu-taskbar",
               "Windows taskbar menu",
-              "For people who keep Opensky on the taskbar.",
+              "For people who keep Playground Skyfall on the taskbar.",
               () => mode("dockmenu"),
               "win",
             ],
@@ -5962,7 +5970,7 @@
             [
               "off-mic",
               "Pressed Don’t Allow",
-              "The Mac won’t ask again, so Opensky opens the switch.",
+              "The Mac won’t ask again, so Playground Skyfall opens the switch.",
               () => {
                 at("voice");
                 press("[data-a=askmic]");
@@ -5973,7 +5981,7 @@
             [
               "off-mic-settings",
               "Microphone switch",
-              "Opensky notices and carries on.",
+              "Playground Skyfall notices and carries on.",
               () => {
                 at("voice");
                 S.perm.mic = false;
@@ -6101,7 +6109,7 @@
             [
               "update-daily",
               "Automatic updates",
-              "Names GitHub before Opensky contacts it for the first time.",
+              "Names GitHub before Playground Skyfall contacts it for the first time.",
               () => mode("checks"),
             ],
             [

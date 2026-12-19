@@ -1,20 +1,20 @@
 [← Языки](README.md) · Русский · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../social.png" width="600" alt="Opensky"></a>
+  <a href="https://github.com/PRABHMANNAT/Skyfall-Open-source-OpenAI-Skydive-alternative"><img src="../social.png" width="600" alt="Playground Skyfall"></a>
 </p>
 
-# Opensky — Лучшая альтернатива OpenAI Skydive с открытым исходным кодом
+# Playground Skyfall — Лучшая альтернатива OpenAI Skydive с открытым исходным кодом
 
-**Opensky — бесплатный ИИ-агент для macOS, Windows и Linux.** Скажите или напишите, какие приложения открыть, куда нажать и что ввести в разных окнах. Используйте [ChatGPT](#connections) через Codex или выберите [Gemini Live](#connections). С [Ollama](#local) и [Whisper](#local) можно работать без интернета.
+**Playground Skyfall — бесплатный ИИ-агент для macOS, Windows и Linux.** Скажите или напишите, какие приложения открыть, куда нажать и что ввести в разных окнах. Используйте [ChatGPT](#connections) через Codex или выберите [Gemini Live](#connections). С [Ollama](#local) и [Whisper](#local) можно работать без интернета.
 
-**[Скачать](#download)** · [Покупки голосом · 33 с](https://saadkamal.github.io/opensky/#demo) · [Быстрый старт](#quick-start) · [Сравнение Opensky и OpenAI Skydive](#compare)
+**[Скачать](#download)** · [Покупки голосом · 33 с](../demo/shopping.mp4) · [Быстрый старт](#quick-start) · [Сравнение Playground Skyfall и OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Покупки голосом · 33 с"></a>
+  <a href="../demo/shopping.mp4"><img src="../demo/skyfall.gif" width="640" alt="Покупки голосом · 33 с"></a>
 </p>
 
-**«Покажешь отзывы?»** Opensky находит на странице розового фотоаппарата единственный отзыв и замечает, что он о белой модели.
+**«Покажешь отзывы?»** Playground Skyfall находит на странице розового фотоаппарата единственный отзыв и замечает, что он о белой модели.
 
 [Подключения и модели](#connections) · [Запуск на своём компьютере](#local) · [Время отклика](#latency) · [Стоимость](#costs) · [Сборка из исходников](#build-from-source)
 
@@ -22,46 +22,34 @@
 
 ## Скачать
 
-[Opensky 0.9.2](https://github.com/saadkamal/opensky/releases/tag/v0.9.2) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.9.2/SHA256SUMS) · [Linux / Omarchy](../linux.md)
-
-Ищите обновления в области уведомлений или в **Settings → More → Updates**. Opensky раз в день загружает новые версии с GitHub и устанавливает их, когда вы его закрываете. Архив `tar.gz` обновляйте сами.
-
-| OS | Скачать | Установка |
-| --- | --- | --- |
-| macOS · Apple Silicon · 0.9.2 | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.9.2/Opensky-0.9.2-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.2/Opensky-0.9.2-mac-arm64.zip) | Откройте DMG и перетащите Opensky в **Applications**. |
-| Windows · x64 · 0.9.2 | [Setup EXE](https://github.com/saadkamal/opensky/releases/download/v0.9.2/Opensky-0.9.2-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.2/Opensky-0.9.2-win-x64.zip) | Запустите установщик. Если скачали ZIP, распакуйте всю папку и откройте `Opensky.exe`. |
-| Linux · x64 · 0.9.2 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.9.2/Opensky-0.9.2-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.9.2/Opensky-0.9.2-linux-x64.tar.gz) | Для AppImage выполните `chmod +x Opensky-0.9.2-linux-x64.AppImage && ./Opensky-0.9.2-linux-x64.AppImage`. **tar.gz** · Установите [утилиты для рабочего стола](../linux.md), распакуйте архив и запустите `./opensky`. |
-
-Загрузки для Mac и Windows подписаны. Apple также нотариально заверила приложение и образ диска Mac. В Omarchy с Hyprland оставьте активным только один дисплей. В X11 используется `xdotool`.
-
-[GNOME / Wayland](../linux.md#gnome-on-wayland)
+[Playground Skyfall · Node.js 24 + npm](#build-from-source) · [Linux](../linux.md) · [Settings → More → Updates](https://github.com/PRABHMANNAT/Skyfall-Open-source-OpenAI-Skydive-alternative/releases)
 
 ## Покупки голосом
 
-Я попросил Opensky найти розовый Instax Mini 13 на сайте JB Hi-Fi, открыть отзывы и положить камеру в корзину. На этом сеанс закончился. Ролик с субтитрами занимает 33 секунды. Сам сеанс на Linux с ChatGPT и GPT-6.3 Astra в режиме **Fast** длился 73 секунды. Я вырезал паузы и добавил в видео синтезированный голос и музыку. [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
+Я попросил Playground Skyfall найти розовый Instax Mini 13 на сайте JB Hi-Fi, открыть отзывы и положить камеру в корзину. На этом сеанс закончился. Ролик с субтитрами занимает 33 секунды. Сам сеанс на Linux с ChatGPT и GPT-6.3 Astra в режиме **Fast** длился 73 секунды. Я вырезал паузы и добавил в видео синтезированный голос и музыку. [MP4](../demo/shopping.mp4)
 
-[![Покупки голосом](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Покупки голосом](../demo/shopping-preview.jpg)](../demo/shopping.mp4)
 
-[![Демонстрация рабочего стола · 3 мин 40 с · 2048 → LibreOffice → Excalidraw → обои](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![Демонстрация рабочего стола · 3 мин 40 с · 2048 → LibreOffice → Excalidraw → обои](../demo/stargazing-preview.jpg)](../demo/stargazing.mp4)
 
-[Демонстрация рабочего стола · 3 мин 40 с · 2048 → LibreOffice → Excalidraw → обои](https://saadkamal.github.io/opensky/#stargazing)
+[Демонстрация рабочего стола · 3 мин 40 с · 2048 → LibreOffice → Excalidraw → обои](../demo/stargazing.mp4)
 
 <a id="quick-start"></a>
 
 ## Быстрый старт
 
-1. Откройте Opensky и пройдите настройку. Она проверит микрофон, поможет выбрать ИИ и попросит нужный доступ.
+1. Откройте Playground Skyfall и пройдите настройку. Она проверит микрофон, поможет выбрать ИИ и попросит нужный доступ.
 2. Нет аккаунта? Выберите **Decide later** и завершите настройку. Затем введите `label Привет` в строке и нажмите <kbd>Enter</kbd>. Ненадолго появится подпись. [`open downloads`](../commands.md) открывает папку загрузок.
-3. Opensky спрашивает, прежде чем что-то отправить, купить, удалить, переместить или записать. Нажмите **Allow** или скажите это. Для оплаты и удаления нужно щёлкнуть мышью или нажать клавиши.
+3. Playground Skyfall спрашивает, прежде чем что-то отправить, купить, удалить, переместить или записать. Нажмите **Allow** или скажите это. Для оплаты и удаления нужно щёлкнуть мышью или нажать клавиши.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Opensky**
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Playground Skyfall**
 
 На Mac и в Windows голосовое управление уже встроено. Там речь по умолчанию превращается в текст на вашем компьютере. В живом разговоре ваш голос отправляется выбранному ИИ. ChatGPT тоже слышит вас напрямую, если **Turn speech into text on this computer** выключено, как это бывает сначала в Linux. Прежде чем говорить, проверьте **Settings → Voice**. Если микрофон выключен, откройте **Settings → Access**.
 
 > [!IMPORTANT]
-> Кнопка **Stop** на панели или в трее завершает сеанс. При работающих глобальных сочетаниях <kbd>Esc</kbd> останавливает задачу, а повторное нажатие в течение секунды скрывает панель. В Hyprland назначьте `opensky --stop`, например на <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd>. **Gemini Live и MiniCPM Live передают звук с микрофона и основной экран даже в тишине.** MiniCPM обрабатывает их на компьютере. Если включить **Start listening when Opensky opens**, передача начнётся при открытии приложения. Закройте личные окна и следите за действиями. Остановка не отменяет уже выполненный щелчок или нажатие клавиши.
+> Кнопка **Stop** на панели или в трее завершает сеанс. При работающих глобальных сочетаниях <kbd>Esc</kbd> останавливает задачу, а повторное нажатие в течение секунды скрывает панель. В Hyprland назначьте `skyfall --stop`, например на <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd>. **Gemini Live и MiniCPM Live передают звук с микрофона и основной экран даже в тишине.** MiniCPM обрабатывает их на компьютере. Если включить **Start listening when Playground Skyfall opens**, передача начнётся при открытии приложения. Закройте личные окна и следите за действиями. Остановка не отменяет уже выполненный щелчок или нажатие клавиши.
 
-[Opensky · Security](../../SECURITY.md)
+[Playground Skyfall · Security](../../SECURITY.md)
 
 ### Язык команд
 
@@ -71,9 +59,9 @@
 
 ## Интерфейс
 
-| **Ask Opensky** | **Settings** |
+| **Ask Playground Skyfall** | **Settings** |
 | --- | --- |
-| ![Ask Opensky](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
+| ![Ask Playground Skyfall](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
 | **Your AI** | **Access** |
 | ![Your AI](../screenshots/setup-ai.png) | ![Access](../screenshots/setup-access.png) |
 
@@ -81,9 +69,9 @@
 
 <a id="compare"></a>
 
-## Сравнение Opensky и OpenAI Skydive
+## Сравнение Playground Skyfall и OpenAI Skydive
 
-| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Playground Skyfall | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | Скачать | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Подключения и модели | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -93,9 +81,9 @@
 
 **Можно ли управлять компьютером голосом без интернета?** Да. **Keep it on this Mac** / **this PC** — Приватно и бесплатно после одной загрузки 1.9 GB. [Запуск на своём компьютере](#local)
 
-**О чём можно попросить Opensky?** «Покажи кнопку отключения микрофона.»
+**О чём можно попросить Playground Skyfall?** «Покажи кнопку отключения микрофона.»
 
-[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Playground Skyfall vs. OpenAI Skydive (English)](../../README.md#skyfall-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -141,9 +129,9 @@ npm run opensky -- whisper
 
 ## Время отклика
 
-Я написал, как приложение выбирает момент для снимка, почему сразу несколько моделей промахнулись по одному флажку и что показали испытания потокового звука и видео. [Техническая статья](https://saadkamal.github.io/opensky/inside-opensky/)
+Я написал, как приложение выбирает момент для снимка, почему сразу несколько моделей промахнулись по одному флажку и что показали испытания потокового звука и видео. [Техническая статья](https://prabhmannat.github.io/Skyfall-Open-source-OpenAI-Skydive-alternative/inside-skyfall/)
 
-Skydive наблюдает за экраном и слушает во время работы. Я не нашёл публичного API OpenAI для полноценного настольного сеанса. Gemini Live может обновлять звук и изображение во время действий, но видео ограничено одним кадром в секунду. Opensky сначала распознаёт встроенные команды, затем решает, потребуется ли снимок.
+Skydive наблюдает за экраном и слушает во время работы. Я не нашёл публичного API OpenAI для полноценного настольного сеанса. Gemini Live может обновлять звук и изображение во время действий, но видео ограничено одним кадром в секунду. Playground Skyfall сначала распознаёт встроенные команды, затем решает, потребуется ли снимок.
 
 В тесте имитация рабочего стола менялась с синей на красную на середине фразы. Все восемь попыток дали красный цвет. Медиана соединения Gemini 4 Live и Gemini 3.8 Live составила 0,83 и 3,47 с, время от конца речи до запроса первого действия 1,31 и 1,16 с. Использовались синтезированный звук и настоящий API, отсчёт останавливался до клика или ввода, в отличие от теста Skydive.
 
@@ -165,7 +153,7 @@ MiniCPM Live назвал новый цвет в шести из шести пр
 
 ## Стоимость
 
-Opensky бесплатен. Встроенные команды и локальные модели не требуют оплаты API. ChatGPT использует лимит Codex. Таблица в долларах США рассчитана на 30 шестисекундных голосовых команд в час, одно действие и продолжение на команду, новый сеанс каждые три команды. Две оценки Gemini Live различаются временем непрерывной передачи при одинаковом числе команд.
+Playground Skyfall бесплатен. Встроенные команды и локальные модели не требуют оплаты API. ChatGPT использует лимит Codex. Таблица в долларах США рассчитана на 30 шестисекундных голосовых команд в час, одно действие и продолжение на команду, новый сеанс каждые три команды. Две оценки Gemini Live различаются временем непрерывной передачи при одинаковом числе команд.
 
 | API | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -190,9 +178,9 @@ Opensky бесплатен. Встроенные команды и локаль�
 
 ## Решение проблем
 
-На Mac и в Windows голосовое управление уже встроено. Там речь по умолчанию превращается в текст на вашем компьютере. В живом разговоре ваш голос отправляется выбранному ИИ. ChatGPT тоже слышит вас напрямую, если **Turn speech into text on this computer** выключено, как это бывает сначала в Linux. Прежде чем говорить, проверьте **Settings → Voice**. Если микрофон выключен, откройте **Settings → Access**. [GitHub Issues](https://github.com/saadkamal/opensky/issues)
+На Mac и в Windows голосовое управление уже встроено. Там речь по умолчанию превращается в текст на вашем компьютере. В живом разговоре ваш голос отправляется выбранному ИИ. ChatGPT тоже слышит вас напрямую, если **Turn speech into text on this computer** выключено, как это бывает сначала в Linux. Прежде чем говорить, проверьте **Settings → Voice**. Если микрофон выключен, откройте **Settings → Access**. [GitHub Issues](https://github.com/PRABHMANNAT/Skyfall-Open-source-OpenAI-Skydive-alternative/issues)
 
-[Linux / Omarchy](../linux.md) · [`opensky.lua`](../../packaging/omarchy/opensky.lua) · [GitHub Issues](https://github.com/saadkamal/opensky/issues/new?template=bug.yml)
+[Linux / Omarchy](../linux.md) · [`skyfall.lua`](../../packaging/omarchy/skyfall.lua) · [GitHub Issues](https://github.com/PRABHMANNAT/Skyfall-Open-source-OpenAI-Skydive-alternative/issues/new?template=bug.yml)
 
 <a id="build-from-source"></a>
 
@@ -203,9 +191,10 @@ Opensky бесплатен. Встроенные команды и локаль�
 Нужны Node.js 24 и npm. В Linux сначала установите [утилиты рабочего стола](../linux.md).
 
 ```sh
-git clone https://github.com/saadkamal/opensky.git
-cd opensky
-npm ci
+git clone https://github.com/PRABHMANNAT/Skyfall-Open-source-OpenAI-Skydive-alternative.git skyfall
+cd skyfall
+node scripts/check-lockfile.js
+npm ci --ignore-scripts
 npm start
 ```
 
@@ -213,6 +202,6 @@ npm start
 
 [CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/`](../../app/) · [MIT](../../LICENSE)
 
-Opensky — независимый проект под [лицензией MIT](../../LICENSE). Разрешено использовать, изменять и создавать форки. Своя учётная запись Opensky и частный сервер не нужны. У сторонних моделей и сервисов свои условия. [Благодарности участникам тестирования](../../demo/README.md#credits).
+Playground Skyfall — независимый проект под [лицензией MIT](../../LICENSE). Разрешено использовать, изменять и создавать форки. Своя учётная запись Playground Skyfall и частный сервер не нужны. У сторонних моделей и сервисов свои условия. [Благодарности участникам тестирования](../../demo/README.md#credits).
 
 © 2026 Saad Kamal

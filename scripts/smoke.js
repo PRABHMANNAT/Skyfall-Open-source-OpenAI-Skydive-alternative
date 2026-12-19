@@ -24,7 +24,7 @@ const assert = require("node:assert/strict");
 const { translate } = require("../app/i18n");
 const fs = require("node:fs");
 const dir = fs.mkdtempSync(
-  require("node:path").join(require("node:os").tmpdir(), "opensky-test-"),
+  require("node:path").join(require("node:os").tmpdir(), "skyfall-test-"),
 );
 app.setPath("userData", dir);
 // Keep a login entry out of the real desktop config while the smoke test runs.
@@ -34,8 +34,8 @@ app.getPreferredSystemLanguages = () => ["en-US"];
 delete process.env.OPENAI_API_KEY;
 delete process.env.AI_GATEWAY_API_KEY;
 delete process.env.DEEPSEEK_API_KEY;
-process.env.OPENSKY_CUSTOM_API_KEY = "synthetic-gateway-key";
-process.env.OPENSKY_CUSTOM_BASE_URL = "https://gateway.example.com/team/v1/";
+process.env.SKYFALL_CUSTOM_API_KEY = "synthetic-gateway-key";
+process.env.SKYFALL_CUSTOM_BASE_URL = "https://gateway.example.com/team/v1/";
 delete process.env.OPENROUTER_API_KEY;
 delete process.env.TRUSTEDROUTER_API_KEY;
 delete process.env.GEMINI_API_KEY;
@@ -56,7 +56,7 @@ if (process.platform === "darwin") {
 }
 // The screen is simulated here. Don’t ask GNOME to share the real one.
 delete process.env.WAYLAND_DISPLAY;
-delete process.env.OPENSKY_WAYLAND_LOCAL;
+delete process.env.SKYFALL_WAYLAND_LOCAL;
 // Linux test machines have no system key store. Simulate one that starts locked
 // so setup can show that no key is saved until it opens.
 const store = { locked: process.platform === "linux" };
@@ -72,7 +72,7 @@ if (process.platform === "linux")
         .toString(),
   });
 // Speech servers are simulated here. npm run test:whisper runs the real one.
-process.env.OPENSKY_WHISPER_PORT = "8178";
+process.env.SKYFALL_WHISPER_PORT = "8178";
 if (process.platform === "linux") {
   const probe = require("node:path").join(__dirname, "smoke-wayland.js");
   for (const scenario of ["stale-hyprland", "no-display", "niri"]) {
@@ -83,7 +83,7 @@ if (process.platform === "linux") {
     );
     assert.equal(status, scenario === "niri" ? 0 : 1, scenario + "\n" + stderr);
     if (scenario === "niri") assert.match(stdout, /Local commands only/);
-    else assert.match(stderr, /OPENSKY_WAYLAND_LOCAL requires/);
+    else assert.match(stderr, /SKYFALL_WAYLAND_LOCAL requires/);
   }
   console.log("Wayland local-only startup passed");
 }
@@ -139,7 +139,7 @@ app.whenReady().then(() => {
   };
 });
 require("../app/main");
-assert.equal(process.env.OPENSKY_CUSTOM_API_KEY, undefined);
+assert.equal(process.env.SKYFALL_CUSTOM_API_KEY, undefined);
 app
   .whenReady()
   .then(async () => {
@@ -167,7 +167,9 @@ app
         "Timeout waiting for " +
           code +
           " " +
-          (await run("JSON.stringify([mode, said, document.body.innerText])")),
+          (await run(
+            "JSON.stringify([mode, innerWidth, innerHeight, devicePixelRatio, document.body.innerText])",
+          )),
       );
     };
     // The environment names a server, so nothing is missing at first. Setup
@@ -179,7 +181,7 @@ app
     // session hidden. An explicit second launch in the same mode reveals it.
     bar.hide();
     const secondLaunch = (args, waylandOnly) =>
-      app.emit("second-instance", {}, ["opensky", ...args], dir, {
+      app.emit("second-instance", {}, ["skyfall", ...args], dir, {
         waylandOnly,
       });
     secondLaunch(["--login"], false);
@@ -318,7 +320,7 @@ app
     }
     await open("main");
     assert.equal(await run('$("gear").ariaLabel'), "Close");
-    await check('$("gear").offsetWidth >= 30');
+    await check('$("gear").offsetWidth === 26');
     // Clicks inside it don't, and nothing that isn't saved gets lost.
     await run(
       '$("settings").querySelector("button").dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }))',
@@ -358,7 +360,7 @@ app
       const entry = require("node:path").join(
         xdg,
         "autostart",
-        "opensky.desktop",
+        "skyfall.desktop",
       );
       await run(row("Open at login") + ".click()");
       await check("prefs.startAtLogin === true");
@@ -520,7 +522,7 @@ app
       check(
         `$("sheet").dataset.kind === "notice" && $("sheet").innerText.includes(${JSON.stringify(text)})`,
       );
-    // Opensky says that it updates itself before it asks GitHub anything. The
+    // Playground Skyfall says that it updates itself before it asks GitHub anything. The
     // message never covers Settings or what someone is typing.
     {
       const shown = `!$("sheet").hidden && $("sheet").dataset.kind === "offer"`;
@@ -676,7 +678,7 @@ app
         return inside && visible;
       })`),
     );
-    // Opensky's own pointer: one at a time, with its tip on the exact place.
+    // Playground Skyfall's own pointer: one at a time, with its tip on the exact place.
     overlay.webContents.send("mark", { action: "pointer", x: 100, y: 100 });
     overlay.webContents.send("mark", { action: "pointer", x: 500, y: 400 });
     overlay.webContents.send("mark", { action: "tap" });
@@ -723,7 +725,7 @@ app
       await waitForLabel("Test" + i);
       times.push(performance.now() - begin);
     }
-    if (process.env.OPENSKY_SAMPLE_TIMES)
+    if (process.env.SKYFALL_SAMPLE_TIMES)
       logTiming(
         JSON.stringify({ labelMs: times.map((t) => Number(t.toFixed(3))) }),
       );
@@ -758,11 +760,29 @@ app
     // The renderer and the frameless native window must agree on the size.
     // An invisible larger window could still intercept desktop clicks.
     await run('over = false; closeSheet(); show("idle")');
-    await check("innerWidth === 240 && innerHeight === 42");
-    assert.deepEqual(
-      [bar.getBounds().width, bar.getBounds().height],
-      [240, 42],
+    await check(
+      "innerWidth === 240 && panel.offsetHeight === 34 && innerHeight >= 34",
     );
+    if (process.platform === "win32") {
+      // Windows pads short windows. Verify the interactive region in pixels.
+      const user32 = require("koffi").load("user32.dll");
+      const region = user32.func(
+        "int __stdcall GetWindowRgnBox(uintptr_t, void *)",
+      );
+      const box = Buffer.alloc(16);
+      const handle = bar.getNativeWindowHandle().readBigUInt64LE();
+      assert.equal(region(handle, box), 2);
+      const scale = await run("devicePixelRatio");
+      assert.deepEqual(
+        [box.readInt32LE(8), box.readInt32LE(12)],
+        [Math.round(240 * scale), Math.ceil(34 * scale)],
+      );
+    } else {
+      assert.deepEqual(
+        [bar.getBounds().width, bar.getBounds().height],
+        [240, 34],
+      );
+    }
     await run('finish({ kind: "reply", text: "مرحبا ".repeat(200) })');
     await check("innerHeight > 200 && innerHeight < 340 && innerWidth === 352");
     const reply = 'document.querySelector(".reply")';
@@ -818,13 +838,13 @@ app
     await until(() => !bar.isVisible(), "Esc to close the reply, then hide");
     secondLaunch([], false);
     await check(
-      '$("sheet").hidden && innerWidth === 240 && innerHeight === 42',
+      '$("sheet").hidden && innerWidth === 240 && panel.offsetHeight === 34 && innerHeight >= 34',
     );
     await run('$("gear").click()');
     await check('innerWidth === 352 && page === "main"');
     await run('$("gear").click()');
     await check(
-      "innerWidth === 240 && innerHeight === 42 && document.activeElement === input",
+      "innerWidth === 240 && panel.offsetHeight === 34 && innerHeight >= 34 && document.activeElement === input",
     );
     console.log("Compact bar, long reply and settings round trip passed");
     await send("label مرحبًا");
@@ -1182,7 +1202,7 @@ app
     await check('voice && audioReady && mode === "listening"');
     // Listening is visible and Stop is always in reach.
     await check(
-      'innerHeight === 42 && !$("wave").hidden && !$("stop").hidden && $("stop").getBoundingClientRect().right <= innerWidth',
+      'panel.offsetHeight === 34 && innerHeight >= 34 && !$("wave").hidden && !$("stop").hidden && $("stop").getBoundingClientRect().right <= innerWidth',
     );
     bar.webContents.send("ui", "partial", "where did I go over budget");
     await check(
@@ -1256,7 +1276,7 @@ app
         await until(() => displayAnswers.length === 3, "a refusal");
         assert.equal(displayAnswers[2], null);
         await check(
-          'window.shareError === "Opensky couldn’t see the screen." && !opening',
+          'window.shareError === "Playground Skyfall couldn’t see the screen." && !opening',
         );
       } finally {
         desktopCapturer.getSources = getSources;
@@ -1344,9 +1364,9 @@ app
     }
     // The bar and its settings follow the language of the computer.
     for (const [locale, ask, language] of [
-      ["ko-KR", "Opensky에 요청하세요…", "ko"],
-      ["zh-Hans", translate("zh-Hans", "Ask Opensky…"), "zh-Hans"],
-      ["zh-Hant", translate("zh-Hant", "Ask Opensky…"), "zh-Hant"],
+      ["ko-KR", "Playground Skyfall에 요청하세요…", "ko"],
+      ["zh-Hans", translate("zh-Hans", "Ask Playground Skyfall…"), "zh-Hans"],
+      ["zh-Hant", translate("zh-Hant", "Ask Playground Skyfall…"), "zh-Hant"],
     ]) {
       await run(
         `setUiLanguage("${locale}"); prefs.locale = "${locale}"; applyPrefs(prefs)`,
@@ -1367,7 +1387,7 @@ app
       entries({ tr: (text) => text, keys: [], settings: true }).at(-1).id,
       "quit",
     );
-    // Every window has to close first. One that refuses keeps Opensky running.
+    // Every window has to close first. One that refuses keeps Playground Skyfall running.
     const quitting = new Promise((resolve) =>
       app.once("will-quit", (event) => {
         event.preventDefault();

@@ -1,5 +1,7 @@
 /* The bar and the sheet that opens below it. See design/COMPONENTS.md. */
 #bar {
+  position: relative;
+  isolation: isolate;
   border-radius: var(--radius-sheet);
   margin: 0 auto;
   overflow: hidden;
@@ -9,21 +11,100 @@
 #command {
   align-items: center;
   display: flex;
-  gap: 9px;
-  height: 42px;
-  padding: 0 6px 0 7px;
+  gap: 6px;
+  height: 34px;
+  padding: 0 4px;
 }
 #command img {
   -webkit-app-region: drag;
+  transition: transform var(--motion-move) var(--ease-out);
   border-radius: var(--radius-small);
   flex: none;
-  height: 28px;
-  width: 28px;
+  height: 26px;
+  width: 26px;
+}
+#bar.wide #command img {
+  transform: rotate(30deg);
+}
+#command :is(#go, #stop) {
+  height: 26px;
+  width: 26px;
+  outline-offset: 1px;
+}
+#command .rnd svg {
+  width: 15px;
+}
+#command .mic {
+  background: linear-gradient(
+    145deg,
+    var(--color-fill-hover),
+    var(--color-fill)
+  );
+  color: var(--color-text);
+  box-shadow: var(--rim);
+}
+#command .mic:hover,
+#command .mic:focus-visible {
+  background: var(--color-fill-hover);
+  box-shadow:
+    var(--rim),
+    0 0 12px var(--color-glow);
+}
+/* A lighter film for the single line. Long replies use the denser sheet. */
+@media (prefers-reduced-transparency: no-preference) and (prefers-contrast: no-preference) {
+  #bar:has(#sheet[hidden] + #settings[hidden]) {
+    background:
+      linear-gradient(
+        175deg,
+        var(--color-fill-hover),
+        transparent 45%,
+        var(--color-fill)
+      ),
+      color-mix(in srgb, var(--color-surface-bottom) 83%, transparent);
+  }
+}
+#bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(
+      ellipse 75px 36px at 0 8px,
+      color-mix(in srgb, var(--color-primary) 13%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 80px 40px at 100% 10px,
+      var(--color-fill),
+      transparent
+    );
+  transition: opacity var(--motion-move);
+  opacity: 0.6;
+}
+#bar:is(.wide, .listening, :focus-within)::before {
+  opacity: 1;
+}
+#bar.listening {
+  box-shadow:
+    var(--rim),
+    inset 0 0 12px var(--color-glow);
+}
+#settings:not([hidden]) > .head,
+#sheet:not([hidden]),
+#words:not([hidden]),
+#wave:not([hidden]) {
+  animation: reveal var(--motion-move) var(--ease-out);
 }
 #prompt {
   background: none;
   border: 0;
   flex: 1;
+  padding: 0;
+  letter-spacing: -0.012em;
+  caret-color: var(--color-ice);
+  text-shadow: 0 1px 3px var(--color-shadow);
   min-width: 0;
   outline: 0;
   text-overflow: ellipsis;
@@ -43,7 +124,7 @@
 }
 #wave {
   flex: none;
-  height: 26px;
+  height: 20px;
   width: 104px;
 }
 .listening:not(.heard) #wave {
@@ -62,7 +143,9 @@
 }
 /* Always in the Tab order, but it takes no room until it’s needed. */
 #gear {
-  margin-left: -9px;
+  height: 26px;
+  outline-offset: 1px;
+  margin-left: -6px;
   opacity: 0;
   overflow: hidden;
   transition:
@@ -75,7 +158,7 @@
 #gear:focus-visible {
   margin-left: 0;
   opacity: 1;
-  width: 30px;
+  width: 26px;
 }
 #carry {
   white-space: nowrap;
@@ -122,7 +205,7 @@
 }
 .reply ol,
 .reply ul {
-  padding-left: 22px;
+  padding-left: 26px;
 }
 .reply li + li {
   margin-top: 4px;

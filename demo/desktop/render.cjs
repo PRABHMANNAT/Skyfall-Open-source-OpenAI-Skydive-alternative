@@ -11,8 +11,8 @@ const encoder = process.env.FFMPEG || "ffmpeg";
 for (const name of ["cut.html", "cut.json"])
   fs.copyFileSync(path.join(__dirname, name), path.join(dir, name));
 fs.copyFileSync(
-  path.join(__dirname, "../../assets/icon.svg"),
-  path.join(dir, "icon.svg"),
+  path.join(__dirname, "../../assets/icon.png"),
+  path.join(dir, "icon.png"),
 );
 app.setPath("userData", fs.mkdtempSync(dir + "/film-"));
 app.dock?.hide();

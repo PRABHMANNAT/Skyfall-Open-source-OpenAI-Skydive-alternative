@@ -25,16 +25,12 @@ test("every link inside the website leads somewhere", () => {
     assert.ok(ids.has(id), id);
 });
 
-test("the website offers the current version for each system", () => {
-  const downloads = links.filter((link) => link.includes("/download/"));
-  const base = `https://github.com/saadkamal/opensky/releases/download/v${version}/Opensky-${version}-`;
-  assert.deepEqual(
-    downloads,
-    ["mac-arm64.dmg", "win-x64-Setup.exe", "linux-x64.AppImage"].map(
-      (name) => base + name,
-    ),
-  );
-  assert.match(page, new RegExp(`Version ${version.replaceAll(".", "\\.")},`));
+test("the website links to Playground Skyfall source and setup for the current version", () => {
+  const repo = require("../package.json").homepage;
+  assert.ok(links.includes(repo + "/archive/refs/heads/main.zip"));
+  assert.ok(links.includes(repo + "#build-from-source"));
+  assert.ok(page.includes("Version " + version + ","));
+  assert.ok(!links.some((link) => link.includes("/releases/download/")));
 });
 
 test("the website loads nothing from other servers", () => {

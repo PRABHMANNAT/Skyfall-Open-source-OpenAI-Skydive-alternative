@@ -1,18 +1,28 @@
-/* Parts shared by every Opensky window. See design/COMPONENTS.md. */
+/* Parts shared by every Playground Skyfall window. See design/COMPONENTS.md. */
 :root {
   color-scheme: dark;
   --ui:
     -apple-system, BlinkMacSystemFont, "SF Pro Display",
     "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
   --mono: ui-monospace, "SF Mono", Consolas, monospace;
-  --surface: linear-gradient(
-    var(--color-surface-top),
-    var(--color-surface-bottom)
-  );
+  --rim:
+    inset 0 1px 0 color-mix(in srgb, var(--color-text) 36%, transparent),
+    inset 0 0 0 1px var(--color-line), inset 0 -1px 0 var(--color-fill);
+  --frost: blur(22px) saturate(85%);
+  --surface:
+    linear-gradient(
+      118deg,
+      var(--color-fill),
+      transparent 38%,
+      transparent 70%,
+      var(--color-fill)
+    ),
+    linear-gradient(var(--color-surface-top), var(--color-surface-bottom));
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   :root {
     --surface: var(--color-surface-solid);
+    --frost: none;
   }
 }
 * {
@@ -65,7 +75,27 @@ svg.i {
 }
 .surface {
   background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--color-line);
+  box-shadow: var(--rim);
+  backdrop-filter: var(--frost);
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.99);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .surface {
+    animation: reveal var(--motion-move) var(--ease-out);
+  }
+  .rnd:enabled:hover,
+  .btn:enabled:hover {
+    transform: translateY(-1px);
+  }
+  .rnd:enabled:active,
+  .btn:enabled:active {
+    transform: scale(0.94);
+  }
 }
 
 /* Buttons */
@@ -89,7 +119,13 @@ svg.i {
 .btn.pri:hover {
   background: var(--color-key-face);
 }
+.btn.pri:enabled {
+  box-shadow:
+    var(--rim),
+    0 4px 12px color-mix(in srgb, var(--color-shadow) 35%, transparent);
+}
 .btn.sec {
+  box-shadow: var(--rim);
   background: var(--color-fill);
 }
 .btn.sec:hover {
@@ -129,7 +165,10 @@ svg.i {
   flex: none;
   height: 30px;
   place-items: center;
-  transition: background var(--motion-quick);
+  transition:
+    background var(--motion-quick),
+    box-shadow var(--motion-quick),
+    transform var(--motion-quick) var(--ease-out);
   width: 30px;
 }
 .rnd:hover {
@@ -285,7 +324,7 @@ button.ln:disabled {
 }
 [aria-checked="true"] > .sw,
 [aria-checked="true"] .r > .sw {
-  background: var(--color-accent);
+  background: var(--color-ok);
 }
 [aria-checked="true"] > .sw::after,
 [aria-checked="true"] .r > .sw::after {
@@ -547,9 +586,5 @@ button.ln:disabled {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-  /* A still spinner would look broken. Let it step slowly instead. */
-  .st.go {
-    animation: turn 2.4s steps(8) infinite !important;
   }
 }
