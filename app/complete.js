@@ -1,4 +1,5 @@
 const { navigation, spoken } = require("./commands");
+const { stopListening } = require("./quick-reply");
 const { numberCommand } = require("./controls/numbers");
 
 // Are these words a whole built-in command, so Playground Skyfall can act after a short
@@ -6,6 +7,7 @@ const { numberCommand } = require("./controls/numbers");
 // “Click” can go on with “the second tab”, and typed words or a pressed key
 // may be only the start. Those wait, and so does anything for the AI.
 function complete(text, shortcuts, language) {
+  if (stopListening(text)) return true;
   if (["show", "hide"].includes(numberCommand(text, false, language)))
     return true;
   const step = shortcuts.peek(text, language);

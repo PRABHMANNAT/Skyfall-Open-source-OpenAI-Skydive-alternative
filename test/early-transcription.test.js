@@ -296,6 +296,7 @@ test("only a whole command that can’t go on skips the longer wait", () => {
   for (const text of [
     "Scroll down",
     "a little more",
+    "Stop listening",
     "Open Chrome",
     "New tab",
     "go back",
@@ -311,6 +312,7 @@ test("only a whole command that can’t go on skips the longer wait", () => {
     "Double click",
     "Click 3",
     "Type hello",
+    "Type stop listening",
     "Label the",
     "Press a",
     "Press enter",
