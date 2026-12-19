@@ -133,8 +133,8 @@ function normalizeShortcut(value) {
 // Workflows also accept these prefixes but their values are case-sensitive.
 function withoutCommandPrefix(input) {
   return input
-    .replace(/^(?:hey,?\s+)?(?:play\s*ground\s+)?sky\s*fall,?\s+/i, "")
-    .replace(/^(?:please,?\s+)?(?:can|could)\s+you\s+/i, "")
+    .replace(/^(?:hey,?\s+)?(?:play\s*ground\s+)?sky\s*fall[,.!?]?\s+/i, "")
+    .replace(/^(?:please,?\s+)?(?:can|could|would)\s+you\s+/i, "")
     .replace(/^please,?\s+/i, "");
 }
 function spoken(input) {

@@ -40,3 +40,11 @@ test("split application names from speech map to the same Windows targets", () =
   ]);
   assert.equal(local("open Whats App", "en", "linux"), undefined);
 });
+
+test("sentence breaks after the assistant name preserve negations and command boundaries", () => {
+  phrases([
+    ["Hey Skyfall. Would you please open Chrome?", open("chrome")],
+    ["Playground Skyfall! Open my documents", open("documents")],
+  ]);
+  assert.equal(win("Skyfall. Would you not open Chrome"), undefined);
+});
