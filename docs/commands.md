@@ -15,10 +15,22 @@ open downloads
 
 [Playground Skyfall 0.9.2](../README.md#download) includes [numbered navigation](#choose-a-control-by-number) and [saved workflows](#save-and-replay-a-workflow). Both work with typed commands or local Whisper on supported connections.
 
+## Try these English requests
+
+| Say or type | What to expect |
+| --- | --- |
+| `What can I say?` | Show examples without opening any apps. |
+| `What time is it?` or `What day is it?` | Read this computer's clock or calendar. A question about another time zone may use a model. |
+| `Show usage` | Count ChatGPT requests and screen images since Skyfall started. Quitting resets both. |
+| `Stop listening` | End the voice session and release the microphone. |
+| `Quick question, why do leaves change color?` | With ChatGPT, ask a general question without sharing a fresh screen. |
+
+To practice offline, start with **Decide later**. With ChatGPT and local voice, enable **Require “Ask ChatGPT”** for tighter control. Try “Open Calculator”, then “Show usage”. Both work locally. Say “Ask ChatGPT, quick question, what is compound interest?” and check usage again. Expect one extra request and no extra image.
+
 ## What runs locally?
 
 - **Typed commands.** Playground Skyfall checks the whole phrase before asking a model. Matching commands run directly. For a strict offline test, choose **Decide later** when setup asks for an AI. With a provider connected, a phrase that doesn't match can go to the model. Use **Stop** to end any live sharing session first.
-- **Voice.** When speech becomes text on your computer, Playground Skyfall checks for a built-in command before asking your AI or taking a screenshot. Try “go to the next tab” or “zoom in”. Other requests send the text and a screenshot to the AI you chose. This is how Mac and Windows start. If **Settings → Voice** says an AI hears you directly, your voice goes there first. On Linux, [start Whisper](local.md#add-voice-with-whisper), and with ChatGPT also turn on **Turn speech into text on this computer**.
+- **Voice.** When speech becomes text on your computer, Playground Skyfall checks for a built-in command before asking your AI or taking a screenshot. Try “go to the next tab” or “zoom in”. Other requests normally send the text and a screenshot to the AI you chose. The [ChatGPT voice controls](../SECURITY.md#chatgpt-voice-controls) can limit this. This is how Mac and Windows start. If **Settings → Voice** says an AI hears you directly, your voice goes there first. On Linux, [start Whisper](local.md#add-voice-with-whisper), and with ChatGPT also turn on **Turn speech into text on this computer**.
 - **Live conversation.** Google or OpenAI hears you directly and can see your screen until you stop. [Privacy details](../SECURITY.md)
 
 Spoken English can include “Hey Playground Skyfall”, “Can you”, “Could you” and “please”. For example, try “Hey Playground Skyfall, can you open Chrome?” The greeting is optional. It won't turn the microphone on. For other languages, see the [exact local phrases](../app/phrases.json) or choose a [translated README](languages/README.md).
