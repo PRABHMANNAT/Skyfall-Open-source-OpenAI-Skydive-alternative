@@ -380,6 +380,7 @@ function releaseDisplay() {
   opening = null;
 }
 function reset() {
+  clearTimeout(doneTimer);
   quietReply();
   release();
   clearTimeout(audioTimer);
@@ -388,7 +389,7 @@ function reset() {
   stream?.getTracks().forEach((t) => t.stop());
   stream = null;
   voice = audioReady = busy = waiting = false;
-  if (!["idle", "done", "paused"].includes(mode)) show("idle");
+  if (mode !== "idle") show("idle");
   refresh();
 }
 async function startVoice(automatic) {

@@ -506,3 +506,14 @@ test("unrecognized audio never plays a failure message into an open microphone",
   assert.equal(get("stop").hidden, false);
   await ui("reset");
 });
+
+test("Stop clears a completed voice turn immediately and cancels its return timer", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout", "Date"] });
+  const { get, ui } = loadBar();
+  await ui("end", { kind: "done", text: "Done" });
+  await ui("reset");
+  assert.equal(get("prompt").hidden, false);
+  await ui("status", "New request");
+  t.mock.timers.tick(5500);
+  assert.equal(get("words").textContent, "New request");
+});
