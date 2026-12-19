@@ -73,3 +73,11 @@ test("page edge phrases keep platform-specific keys", () => {
   ]);
   assert.deepEqual(local("scroll to top", "en", "darwin"), press("primary+up"));
 });
+
+test("a clipped final s can only show or hide numbers, never pick a target", () => {
+  const { numberCommand } = require("../app/controls/numbers");
+  assert.equal(numberCommand("show number"), "show");
+  assert.equal(numberCommand("hide number labels"), "hide");
+  assert.equal(numberCommand("show number 2"), undefined);
+  assert.equal(numberCommand("click number"), 0);
+});

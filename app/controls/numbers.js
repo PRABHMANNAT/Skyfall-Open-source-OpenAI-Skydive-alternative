@@ -32,8 +32,8 @@ function numberCommand(input, active = false, language) {
     if (active && /^(?:点击|點擊)/.test(phrase)) return 0;
   }
   const text = spoken(input);
-  if (/^show (?:the )?numbers$/.test(text)) return "show";
-  if (/^hide (?:the )?numbers$/.test(text)) return "hide";
+  if (/^show (?:the )?(?:numbers?|number labels)$/.test(text)) return "show";
+  if (/^hide (?:the )?(?:numbers?|number labels)$/.test(text)) return "hide";
   const match = /^click (?:number )?(.+)$/.exec(text);
   if (!match) return active && text === "click" ? 0 : undefined;
   const value = match[1].replaceAll("-", " ");
