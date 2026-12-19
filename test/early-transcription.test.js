@@ -579,3 +579,23 @@ test("a settled local shortcut encodes its command audio only once", async () =>
   assert.match(result, /^data:audio/);
   assert.equal(clips, 1);
 });
+
+test("the bundled decoder preserves a soft opening word before a louder app name", () => {
+  for (const bundled of [false, true]) {
+    const speech = new Speech(() => {}, assert.fail, null, 16000);
+    speech.useLocalTranscription(async () => "");
+    if (bundled) speech.useCommandTiming();
+    for (let i = 0; i < 100; i++) speech.push(Buffer.alloc(640));
+    const soft = Buffer.alloc(640);
+    soft.writeInt16LE(120);
+    for (let i = 0; i < 27; i++) speech.push(soft);
+    assert(!speech.active);
+    for (let i = 0; i < (bundled ? 6 : 4); i++)
+      speech.push(Buffer.alloc(640, 11));
+    assert(speech.active);
+    assert.equal(speech.parts.length, bundled ? 40 : 14);
+    if (bundled) assert.deepEqual(speech.parts.at(-33), soft);
+    speech.reset();
+    assert.equal(speech.parts.length, 0);
+  }
+});

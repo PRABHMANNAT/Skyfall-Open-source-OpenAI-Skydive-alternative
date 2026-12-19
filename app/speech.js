@@ -198,7 +198,9 @@ class Speech {
     if (!this.active && !loud) this.floor += (rms - this.floor) * 0.12;
     this.parts.push(data);
     if (!this.active) {
-      if (this.parts.length > 14) this.parts.shift();
+      // A soft first word can finish before the louder app name opens the gate.
+      // Keep up to 800 ms in memory for bundled recognition only.
+      if (this.parts.length > (this.commandAudio ? 40 : 14)) this.parts.shift();
       this.loud = loud ? this.loud + 1 : 0;
       // At low volumes a consonant can fall below the gate for a frame.
       // Require more total voiced blocks than a single bump produces.
