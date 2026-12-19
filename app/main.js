@@ -38,6 +38,7 @@ const {
   whisperLanguage,
 } = require("./languages");
 const { LocalCommands, folders, programs, validate } = require("./commands");
+const usage = { turns: 0, images: 0 };
 const { quickReply, stopListening } = require("./quick-reply");
 const { windowsApps, openWindowsApp } = require("./windows-apps");
 const Live = require("./realtime");
@@ -1848,6 +1849,10 @@ function connect() {
     },
     audioEnabled: !!config.routerAudio,
     localVoice: mode === "chatgpt" && !!config.localVoice,
+    onUsage(delta) {
+      usage.turns += delta.turns;
+      usage.images += delta.images;
+    },
     deferConnection: mode === "chatgpt",
     requireWakePhrase: mode === "chatgpt" && config.requireWakePhrase === true,
     onLocalOnly: () =>
@@ -1865,7 +1870,7 @@ function connect() {
         stop();
         return Promise.resolve("");
       }
-      const answer = quickReply(text);
+      const answer = quickReply(text, { usage });
       if (answer) {
         shortcuts.reset();
         return Promise.resolve(answer);
@@ -2232,7 +2237,7 @@ ipcMain.on("next", (event, act) => {
 async function run(input) {
   acted = false;
   if (stopListening(input)) return stop();
-  const answer = quickReply(input);
+  const answer = quickReply(input, { usage });
   if (answer && !busy && !reviewing()) {
     shortcuts.reset();
     return end("reply", answer);

@@ -6,8 +6,33 @@ function stopListening(input) {
     spoken(input),
   );
 }
-function quickReply(input, { now = new Date() } = {}) {
+function quickReply(
+  input,
+  { now = new Date(), usage = { turns: 0, images: 0 } } = {},
+) {
   const text = spoken(input);
+  if (
+    [
+      "show usage",
+      "chatgpt usage",
+      "show chatgpt usage",
+      "show chat gpt usage",
+    ].includes(text)
+  ) {
+    const { turns, images } = usage;
+    return (
+      "Since opening Skyfall, " +
+      turns +
+      " ChatGPT request" +
+      (turns === 1 ? "" : "s") +
+      " and " +
+      images +
+      " screen image" +
+      (images === 1 ? "" : "s") +
+      "."
+    );
+  }
+
   if (
     [
       "voice commands",

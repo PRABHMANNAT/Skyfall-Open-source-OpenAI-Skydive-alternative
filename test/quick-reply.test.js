@@ -34,3 +34,15 @@ test("stop listening is a whole phrase, not an instruction inside dictation", ()
   assert(!stopListening("type stop listening"));
   assert(!stopListening("do not stop listening"));
 });
+
+test("show usage reads only this app session", () => {
+  assert.match(
+    quickReply("Show usage."),
+    /0 ChatGPT requests and 0 screen images/,
+  );
+  assert.match(
+    quickReply("show chat gpt usage", { usage: { turns: 1, images: 3 } }),
+    /1 ChatGPT request and 3 screen images/,
+  );
+  assert.equal(quickReply("show usage for my whole account"), undefined);
+});
