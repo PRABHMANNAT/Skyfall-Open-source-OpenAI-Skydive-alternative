@@ -504,3 +504,15 @@ test("local command clips have a silent tail at their native sample rate", () =>
     assert(pcm.subarray(rate / 25).every((v) => v === 0));
   }
 });
+
+test("brief dropouts in quiet speech are tolerated while four-frame bumps are ignored", () => {
+  let starts = 0;
+  const s = new Speech(() => starts++, assert.fail, null, 16000);
+  s.useLocalTranscription(async () => "");
+  s.useCommandTiming();
+  for (const v of [10, 10, 10, 10, ...Array(14).fill(0)])
+    s.push(Buffer.alloc(640, v));
+  assert.equal(starts, 0);
+  for (const v of [10, 10, 0, 10, 10, 0, 10, 10]) s.push(Buffer.alloc(640, v));
+  assert.equal(starts, 1);
+});
