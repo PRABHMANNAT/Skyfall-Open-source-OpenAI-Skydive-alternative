@@ -648,3 +648,23 @@ test("requiring a voice prefix never blocks built-ins, typed input or an explici
   assert(events.includes("frame"));
   bot.close();
 });
+
+test("usage counts accepted turns and only images included in replies", async () => {
+  const counts = [],
+    frames = [screenshot("red"), screenshot("red"), screenshot("blue")];
+  const { bot } = client(Mock, {
+    frame: async () => frames.shift(),
+    onUsage: (delta) => counts.push(delta),
+  });
+  await bot.ask("mark it");
+  await bot.receive({ ...tool, id: 11 });
+  await bot.receive({ ...tool, id: 12 });
+  bot.interrupt();
+  await bot.ask("quick question: what is a noun?");
+  assert.deepEqual(counts, [
+    { turns: 1, images: 1 },
+    { turns: 0, images: 1 },
+    { turns: 1, images: 0 },
+  ]);
+  bot.close();
+});

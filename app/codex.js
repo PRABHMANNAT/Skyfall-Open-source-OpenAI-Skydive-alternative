@@ -368,6 +368,7 @@ class Subscription {
       effort: "low",
       ...(this.tier ? { serviceTierForTurn: this.tier } : {}),
     });
+    this.onUsage?.({ turns: 1, images: question ? 0 : 1 });
     if (g !== this.generation || this.closed) {
       this.abort(turn.id);
       return;
@@ -466,6 +467,7 @@ class Subscription {
         contentItems.push({ type: "inputImage", imageUrl });
       active.pending = false;
       this.server.send({ id, result: { success: true, contentItems } });
+      if (contentItems.length > 1) this.onUsage?.({ turns: 0, images: 1 });
       active.frameChanged = Boolean(hash && active.lastFrame && !unchanged);
       active.lastFrame = hash;
       this.status("Checking…");
