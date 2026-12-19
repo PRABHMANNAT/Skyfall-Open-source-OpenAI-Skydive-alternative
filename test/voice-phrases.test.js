@@ -95,3 +95,10 @@ test("common browser phrases take the local path", () => {
     ["find in page", press("primary+f")],
   ]);
 });
+
+test("page boundary commands stay local while other modified keys keep review", () => {
+  assert(navigation(win("scroll to bottom")));
+  assert(navigation(local("scroll to top", "en", "darwin")));
+  for (const chord of ["shift+up", "ctrl+delete", "enter", "primary+shift+t"])
+    assert(!navigation(press(chord)));
+});

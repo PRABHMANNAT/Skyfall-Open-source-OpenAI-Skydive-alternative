@@ -215,7 +215,7 @@ function navigation(step) {
     step?.action === "scroll" ||
     step?.action === "open" ||
     (step?.action === "press" &&
-      /^(?:primary\+[0-9tfl=-]|ctrl\+(?:shift\+)?tab|pageup|pagedown|left|right|up|down)$/.test(
+      /^(?:primary\+[0-9tfl=-]|ctrl\+(?:shift\+)?tab|ctrl\+(?:home|end)|primary\+(?:up|down)|pageup|pagedown|left|right|up|down)$/.test(
         step.text,
       ))
   );
