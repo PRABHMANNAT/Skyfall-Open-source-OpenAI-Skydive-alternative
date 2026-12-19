@@ -545,3 +545,26 @@ test("local voice opens and runs a desktop command before an account lookup fini
   await Promise.all([opening, request]);
   bot.close();
 });
+
+test("a local-only session can finish without starting any ChatGPT process", async () => {
+  let opened = 0;
+  class Counted extends Mock {
+    constructor() {
+      super();
+      opened++;
+    }
+  }
+  const { bot, events } = client(Counted, {
+    localVoice: true,
+    deferConnection: true,
+    request: async (url) =>
+      Response.json(
+        url.endsWith("/health") ? { status: "ok" } : { text: "Scroll down" },
+      ),
+  });
+  await bot.voiceReady();
+  await bot.ask(null, "data:audio/wav;base64,AA==");
+  bot.close();
+  assert.equal(opened, 0);
+  assert.deepEqual(events[0], [{ action: "scroll", dy: 600 }]);
+});

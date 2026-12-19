@@ -177,14 +177,7 @@ class Subscription {
     Object.assign(this, callbacks);
     this.generation = 0;
     this.rate = this.localVoice ? 16000 : 24000;
-    this.server = new Transport();
-    this.server.onError = (message) => this.fail(message);
-    this.server.onEvent = (msg) => {
-      const g = this.generation;
-      this.receive(msg).catch((e) => {
-        if (this.generation === g) this.fail(e.message);
-      });
-    };
+    this.Transport = Transport;
     this.speech = new Speech(
       () => {
         this.interrupt();
@@ -216,10 +209,26 @@ class Subscription {
         },
       );
     }
-    this.ready = this.start();
-    this.ready.catch((e) => this.fail(e.message));
+    if (!this.localVoice || !this.deferConnection) this.connect();
+  }
+  connect() {
+    if (!this.ready) {
+      this.ready = this.start();
+      this.ready.catch((e) => this.fail(e.message));
+    }
+    return this.ready;
   }
   async start() {
+    const Transport = this.Transport;
+    this.server = new Transport();
+    this.server.onError = (message) => this.fail(message);
+    this.server.onEvent = (msg) => {
+      const g = this.generation;
+      this.receive(msg).catch((e) => {
+        if (this.generation === g) this.fail(e.message);
+      });
+    };
+
     if (!(await this.server.account()))
       throw Error("Sign in with ChatGPT in Playground Skyfall Settings.");
     const { data } = await this.server.request("model/list");
@@ -316,7 +325,7 @@ class Subscription {
       audio = null;
     }
     if (!this.threadId) this.status("Connecting to ChatGPT…");
-    await this.ready;
+    await this.connect();
     if (this.closed || g !== this.generation) return;
     this.arm();
     this.status("Looking…");
@@ -475,7 +484,7 @@ class Subscription {
     this.voiceTurn = null;
     this.speech.reset();
     this.current = null;
-    this.server.close();
+    this.server?.close();
   }
   fail(message) {
     if (!this.closed) {
