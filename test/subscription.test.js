@@ -683,3 +683,29 @@ test("closing from the phone stops account startup before it opens a thread", as
   assert.deepEqual(bot.server.messages, []);
   assert.equal(bot.threadId, undefined);
 });
+
+test("a missed or gated utterance needs neither a connection nor a screenshot", async () => {
+  for (const text of ["", "how are you"]) {
+    let skipped = 0;
+    class Unexpected extends Mock {
+      constructor() {
+        super();
+        assert.fail("started connection");
+      }
+    }
+    const { bot } = client(Unexpected, {
+      localVoice: true,
+      deferConnection: true,
+      requireWakePhrase: true,
+      frame: assert.fail,
+      observe: assert.fail,
+      onUsage: assert.fail,
+      missed: () => skipped++,
+      onLocalOnly: () => skipped++,
+      request: async () => Response.json({ text }),
+    });
+    await bot.ask(null, "data:audio/wav;base64,AA==");
+    assert.equal(skipped, 1);
+    bot.close();
+  }
+});
