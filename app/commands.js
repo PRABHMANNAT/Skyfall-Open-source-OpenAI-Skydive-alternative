@@ -160,7 +160,9 @@ function local(input, language, platform = process.platform) {
   const text = spoken(input);
   // "Open up Safari", "open the calculator app" and "open my pictures folder".
   const open =
-    /^open (?:up )?(?:(?:my|the) )?([a-z ]+?)(?: (app|folder))?$/.exec(text);
+    /^(?:open|launch|start) (?:up )?(?:(?:my|the) )?([a-z ]+?)(?: (app|folder))?$/.exec(
+      text,
+    );
   if (open) {
     const name = appName(open[1]);
     const kind = open[2];

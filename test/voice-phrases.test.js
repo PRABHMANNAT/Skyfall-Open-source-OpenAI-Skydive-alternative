@@ -1,0 +1,31 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { local, navigation } = require("../app/commands");
+const win = (text) => local(text, "en", "win32");
+function phrases(rows) {
+  for (const [text, result] of rows) {
+    assert.deepEqual(win(text), result, text);
+    for (const extra of [
+      "don't " + text,
+      text + " then close the tab",
+      text + " if possible",
+    ])
+      assert.equal(win(extra), undefined, extra);
+  }
+}
+const open = (text) => ({ action: "open", text });
+const press = (text) => ({ action: "press", text });
+test("launch and start only accept listed application and folder names", () => {
+  phrases([
+    ["Launch Calculator", open("calculator")],
+    ["Start Google Chrome", open("chrome")],
+    ["launch my Downloads folder", open("downloads")],
+  ]);
+  for (const invalid of [
+    "start cmd",
+    "launch https://example.com",
+    "start C:/temp",
+    "start my backup",
+  ])
+    assert.equal(win(invalid), undefined);
+});
