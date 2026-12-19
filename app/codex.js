@@ -343,7 +343,7 @@ class Subscription {
     const question =
       !audio &&
       typeof text === "string" &&
-      /^quick question[,:]?\s+([\s\S]+)$/i.exec(text.trim());
+      /^quick question[,:.?]?\s+([\s\S]+)$/i.exec(text.trim());
     if (!question) this.status("Looking…");
     const url = question ? null : await this.frame();
     if (this.closed || g !== this.generation) return;

@@ -709,3 +709,13 @@ test("a missed or gated utterance needs neither a connection nor a screenshot", 
     bot.close();
   }
 });
+
+test("spoken punctuation after quick question still keeps the screen private", async () => {
+  const { bot, events } = withWhisper(
+    () => "Quick question. What is the capital of Italy?",
+  );
+  await bot.ask(null, "data:audio/wav;base64,AA==");
+  assert(!events.includes("frame"));
+  assert.equal(bot.server.messages.at(-1).p.input.length, 1);
+  bot.close();
+});
