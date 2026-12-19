@@ -95,7 +95,7 @@ function speakReply({ kind, text, notice }) {
   if (
     !prefs?.speakReplies ||
     !synth ||
-    !["reply", "done", "missed", "paused", "notice"].includes(kind)
+    !["reply", "done", "paused", "notice"].includes(kind)
   )
     return;
   const message = (kind === "notice" ? notice?.title : text)
@@ -317,6 +317,14 @@ function finish(result) {
   speakReply(result);
   if (kind === "notice") return notice(problem);
   if (kind === "paused") return show("paused", text);
+  if (kind === "missed" && voice) {
+    show("listening", text);
+    announce(text);
+    doneTimer = setTimeout(() => {
+      if (voice && mode === "listening" && said === text) show("listening");
+    }, 1200);
+    return;
+  }
   if (kind === "missed" || kind === "note") {
     show("idle");
     hint = text;

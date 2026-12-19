@@ -485,3 +485,24 @@ test("the bar takes a new request after someone took over", async () => {
   assert.equal(heard.get("prompt").value, "h");
   assert.deepEqual(heard.sent, [["stop"]]);
 });
+
+test("unrecognized audio never plays a failure message into an open microphone", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout", "Date"] });
+  const played = [];
+  const { ui, get, submit, processors } = loadBar({
+    synth: {
+      getVoices: () => [{ localService: true, lang: "en-US" }],
+      speak: (u) => played.push(u),
+      cancel() {},
+    },
+  });
+  await ui("prefs", { speakReplies: true, language: "en" });
+  await submit();
+  processors[0].port.onmessage({ data: new ArrayBuffer(960) });
+  for (let i = 0; i < 3; i++)
+    await ui("end", { kind: "missed", text: "Try again" });
+  assert.equal(played.length, 0);
+  assert.equal(get("wave").hidden, false);
+  assert.equal(get("stop").hidden, false);
+  await ui("reset");
+});
