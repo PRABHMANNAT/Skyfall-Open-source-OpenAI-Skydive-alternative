@@ -25,6 +25,7 @@ test("calendar questions use today's local weekday and date", () => {
 
 test("the local command guide never executes examples", () => {
   assert.match(quickReply("What can I say?"), /Open Calculator/);
+  assert.match(quickReply("Skyfall help"), /Show usage/);
   assert.equal(quickReply("what can I say about this page"), undefined);
 });
 
