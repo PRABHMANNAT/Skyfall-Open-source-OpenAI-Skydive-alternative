@@ -2061,7 +2061,12 @@ async function startListening(requested, automatic) {
   ui("busy", false);
   presence?.setToolTip(listeningTip());
   watchEscape();
-  return { capture: !compositor, rate: client.rate || 24000 };
+  // A local transcript, shortcut or time check needs no display stream.
+  // media() opens it on demand for the first visual request.
+  return {
+    capture: !compositor && !client.speech?.recognize,
+    rate: client.rate || 24000,
+  };
 }
 // Prepare the local CLI during typing. No microphone, frames or prompt are sent.
 ipcMain.on("warm", () => {
