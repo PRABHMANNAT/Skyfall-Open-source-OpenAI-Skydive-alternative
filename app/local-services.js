@@ -213,6 +213,7 @@ async function discover(provider, request = fetch, checkSpeech = true) {
 // Short utterances in these scripts are prone to homophones and romanization.
 // Use nouns only. An echoed hint must never be an executable command.
 const vocabulary = {
+  en: "Chrome, Calculator, Notepad, Settings, Desktop, Downloads, Documents, Space, Enter, Tab.",
   ar: "الحاسوب، الآلة الحاسبة، المتصفح، البريد، الإعدادات، التقويم.",
   hi: "डेस्कटॉप, कैलकुलेटर, ब्राउज़र, ईमेल, सेटिंग्स, कैलेंडर।",
   ja: "デスクトップ、電卓、ブラウザ、メール、設定、カレンダー。",

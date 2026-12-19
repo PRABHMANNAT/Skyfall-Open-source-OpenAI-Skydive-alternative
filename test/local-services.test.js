@@ -10,6 +10,17 @@ const {
 const ok = (data) => ({ ok: true, json: async () => data });
 const wav = "data:audio/wav;base64,UklGRg==";
 
+test("English voice hints include app names and an echoed hint is not a command", async () => {
+  const request = async (_, { body }) => {
+    const prompt = body.get("prompt");
+    assert.match(prompt, /\bChrome\b/);
+    assert.match(prompt, /\bCalculator\b/);
+    return ok({ text: prompt });
+  };
+  const signal = new AbortController().signal;
+  assert.equal(await transcribe(wav, request, signal, "en"), "");
+});
+
 test("studioModel and verifyOllama reject JSON null and non-array metadata cleanly", async () => {
   await assert.rejects(
     studioModel(async () => ok(null)),
