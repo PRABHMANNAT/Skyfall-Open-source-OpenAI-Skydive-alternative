@@ -58,3 +58,10 @@ test("spoken tab numbers and ordinals select bounded tab shortcuts", () => {
   assert.equal(win("tab ten"), undefined);
   assert.equal(win("second tab from the right"), undefined);
 });
+
+test("scroll distance can come before the direction", () => {
+  phrases([
+    ["Scroll a little down", { action: "scroll", dy: 200 }],
+    ["Scroll slightly up", { action: "scroll", dy: -200 }],
+  ]);
+});

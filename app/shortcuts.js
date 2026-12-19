@@ -68,6 +68,10 @@ function shortcut(text, platform) {
     text,
   );
   if (arrow) return press(arrow[1]);
+  const small = /^scroll (?:a little(?: bit)?|a bit|slightly) (up|down)$/.exec(
+    text,
+  );
+  if (small) return { action: "scroll", dy: small[1] === "up" ? -200 : 200 };
   const scroll =
     /^scroll (up|down)(?: (a (?:little(?: bit)?|bit)(?: more)?|more|again|\d+))?$/.exec(
       text,
