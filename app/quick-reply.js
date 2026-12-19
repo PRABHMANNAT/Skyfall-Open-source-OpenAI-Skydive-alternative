@@ -4,6 +4,17 @@ const { spoken } = require("./commands");
 function quickReply(input, { now = new Date() } = {}) {
   const text = spoken(input);
   if (
+    /^(?:what(?:'s| is) (?:today['’]s|the) date|what day is (?:it|today)|what is the date today|today['’]s date)$/.test(
+      text,
+    )
+  )
+    return now.toLocaleDateString("en-US", {
+      weekday: "long",
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+    });
+  if (
     /^(?:what(?:'s| is) the (?:current )?time|what time is it(?: now)?|tell me the time|time now)$/.test(
       text,
     )

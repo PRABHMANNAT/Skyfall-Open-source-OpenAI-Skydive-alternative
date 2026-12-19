@@ -12,3 +12,13 @@ test("time questions use the local clock only for exact requests", () => {
   ])
     assert.equal(quickReply(text), undefined);
 });
+
+test("calendar questions use today's local weekday and date", () => {
+  for (const line of [
+    "what day is it",
+    "What's today's date?",
+    "What is the date today?",
+  ])
+    assert.equal(quickReply(line, { now }), "Tuesday, February 3, 2026");
+  assert.equal(quickReply("What day is my appointment?"), undefined);
+});
