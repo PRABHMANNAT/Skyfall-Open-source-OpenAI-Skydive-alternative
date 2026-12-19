@@ -65,3 +65,11 @@ test("scroll distance can come before the direction", () => {
     ["Scroll slightly up", { action: "scroll", dy: -200 }],
   ]);
 });
+
+test("page edge phrases keep platform-specific keys", () => {
+  phrases([
+    ["jump to the top of this page", press("ctrl+home")],
+    ["go to bottom", press("ctrl+end")],
+  ]);
+  assert.deepEqual(local("scroll to top", "en", "darwin"), press("primary+up"));
+});

@@ -51,6 +51,14 @@ function shortcut(text, platform) {
   if (Object.hasOwn(navigation, text))
     return press(navigation[text][platform === "darwin" ? 0 : 1]);
   if (Object.hasOwn(keys, text)) return press(keys[text]);
+  const edge =
+    /^(?:go|scroll|jump) to (?:the )?(top|bottom)(?: of (?:the |this )?page)?$/.exec(
+      text,
+    );
+  if (edge)
+    return press(
+      navigation["scroll to the " + edge[1]][platform === "darwin" ? 0 : 1],
+    );
   const relative =
     /^(?:go|switch) to (?:the )?((?:next|previous|last) tab)$/.exec(text);
   if (relative) return press(keys[relative[1]]);
