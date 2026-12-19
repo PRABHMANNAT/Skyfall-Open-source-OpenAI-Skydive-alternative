@@ -594,3 +594,15 @@ test("a deferred connection is shared and a cancelled request cannot capture a s
   assert.equal(turns[0].p.input.at(-1).text, "real request");
   bot.close();
 });
+
+test("quick questions omit screenshots and reject desktop tools", async () => {
+  const { bot, events } = client(Mock, { observe: assert.fail });
+  await bot.ask("Quick question: what is an eclipse?");
+  const input = bot.server.messages.at(-1).p.input;
+  assert.equal(input.length, 1);
+  assert.equal(input[0].type, "text");
+  assert.match(input[0].text, /eclipse/);
+  await assert.rejects(bot.receive(tool), /quick question/);
+  assert.deepEqual(events, []);
+  bot.close();
+});

@@ -328,18 +328,29 @@ class Subscription {
     await this.connect();
     if (this.closed || g !== this.generation) return;
     this.arm();
-    this.status("Looking…");
-    const url = await this.frame();
+    const question =
+      !audio &&
+      typeof text === "string" &&
+      /^quick question[,:]?\s+([\s\S]+)$/i.exec(text.trim());
+    if (!question) this.status("Looking…");
+    const url = question ? null : await this.frame();
     if (this.closed || g !== this.generation) return;
     this.status("Thinking…");
-    const hint = this.observe && (await this.observe(url));
+    const hint = !question && this.observe && (await this.observe(url));
     if (this.closed || g !== this.generation) return;
     const input = [
-      { type: "image", url },
+      ...(question ? [] : [{ type: "image", url }]),
       ...(hint ? [{ type: "text", text: hint, text_elements: [] }] : []),
       audio
         ? { type: "audio", url: audio }
-        : { type: "text", text, text_elements: [] },
+        : {
+            type: "text",
+            text: question
+              ? "Answer this question without using tools or the screen: " +
+                question[1]
+              : text,
+            text_elements: [],
+          },
     ];
     const { turn } = await this.server.request("turn/start", {
       threadId: this.threadId,
@@ -355,6 +366,7 @@ class Subscription {
       id: turn.id,
       reply: "",
       rounds: 0,
+      textOnly: !!question,
       lastFrame: frameHash(url),
       frameChanged: false,
     };
@@ -371,6 +383,8 @@ class Subscription {
       return;
     }
     if (method === "item/tool/call") {
+      if (active.textOnly)
+        throw Error("Paused · A quick question cannot control the desktop.");
       if (active.pending || id == null || active.seen?.has(id))
         throw Error("Paused · Duplicate or overlapping tool request.");
       (active.seen ??= new Set()).add(id);
